@@ -98,7 +98,11 @@ export function BookForm({ form, email, note }: { form: Form; email: string; not
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      // FormSubmit answers 200 even when it has not delivered (for example a
+      // form whose inbox has not clicked "Activate Form" yet): only its
+      // success flag means the email went out.
+      const out = (await res.json().catch(() => null)) as { success?: string | boolean } | null;
+      if (!res.ok || String(out?.success) !== "true") throw new Error(String(res.status));
       setLockH(el.offsetHeight);
       setStatus("sent");
     } catch {

@@ -448,10 +448,7 @@ function Lane({ name, chips, side, none }: { name: string; chips: Chip[]; side: 
           ))}
         </ul>
       ) : (
-        <p className="b-lane-chips b-lane-none">
-          <span className="b-lane-dash" aria-hidden="true" />
-          <span className="v3-sr">{none}</span>
-        </p>
+        <p className="b-lane-chips b-lane-none">{none}</p>
       )}
     </div>
   );

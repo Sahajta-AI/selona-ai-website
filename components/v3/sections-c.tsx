@@ -220,6 +220,11 @@ export function Book({ s }: { s: Home["book"] }) {
                 src="/brand/selona-ball-white-desktop-2x.mp4"
                 type="video/mp4"
               />
+              <source
+                media="(max-width: 767px) and (min-resolution: 2dppx)"
+                src="/brand/selona-ball-white-mobile-2x.mp4"
+                type="video/mp4"
+              />
               <source media="(max-width: 767px)" src="/brand/selona-ball-white-mobile.mp4" type="video/mp4" />
               <source src="/brand/selona-ball-white-desktop.mp4" type="video/mp4" />
             </video>

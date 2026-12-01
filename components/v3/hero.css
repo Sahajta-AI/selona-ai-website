@@ -654,8 +654,15 @@
 .v3-demo-sum > span:last-child {
   text-wrap: balance;
 }
+/* The summary follows the last result: it fades in once that row has
+   finished (Queued out 0.16s, result in 0.26s). */
 .v3-demo-sum[data-show="true"] {
   opacity: 1;
+  transition-delay: 0.42s;
+}
+/* While a run is resolving, "Run again" steps back (still focusable). */
+.v3-demo-run[data-running] .v3-demo-again {
+  opacity: 0.35;
 }
 .v3-demo-again {
   flex: none;
@@ -673,6 +680,7 @@
   cursor: pointer;
   transition:
     color 0.2s var(--ease),
+    opacity 0.2s var(--ease),
     text-decoration-color 0.2s var(--ease);
 }
 .v3-demo-again:hover {

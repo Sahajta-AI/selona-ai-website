@@ -175,7 +175,12 @@ export function HeroDemo({ demo }: { demo: Demo }) {
           </ul>
         </div>
 
-        <div ref={panel} className="v3-demo-run" data-instant={instant ? "" : undefined}>
+        <div
+          ref={panel}
+          className="v3-demo-run"
+          data-instant={instant ? "" : undefined}
+          data-running={!instant && shown < steps.length ? "" : undefined}
+        >
           {/* Every run starts fresh: its rows are Queued at once, then
               resolve one by one (Queued fades out before the result fades in) */}
           <ol key={runs} className="v3-demo-steps">

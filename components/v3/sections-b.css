@@ -1854,15 +1854,12 @@
   background: transparent;
   color: var(--muted);
 }
-/* Nothing in this lane: a short rule where the parts would be */
+/* Nothing in this lane: say so, quietly, at the height of a chip */
 .b-lane-none {
   align-items: center;
   height: 28px;
-}
-.b-lane-dash {
-  width: 14px;
-  height: 1px;
-  background: var(--muted);
+  font-size: 13.5px;
+  color: var(--muted);
 }
 
 @media (min-width: 860px) {

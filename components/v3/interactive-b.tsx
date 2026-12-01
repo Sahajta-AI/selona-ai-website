@@ -117,7 +117,7 @@ export function CloseScreen({ s }: { s: YourWay }) {
               inert={!on}
             >
               {layout === "table" ? <TableView s={s} /> : null}
-              {layout === "mine" ? <MineView tasks={tasks} /> : null}
+              {layout === "mine" ? <MineView tasks={tasks} others={s.othersLabel} /> : null}
               {layout === "entities" ? <EntitiesView tasks={tasks} /> : null}
               {layout === "board" ? <BoardView tasks={tasks} /> : null}
             </div>
@@ -184,22 +184,42 @@ function Row({ t, check = false, owner = false }: { t: Task; check?: boolean; ow
   );
 }
 
-function MineView({ tasks }: { tasks: Task[] }) {
+// One person's tasks first, then the rest of the close with its owners, so
+// the preparer sees what their reviews wait on.
+function MineView({ tasks, others }: { tasks: Task[]; others: string }) {
   const me = tasks[0]?.owner ?? "";
   const mine = tasks.filter((t) => plain(t.owner) === plain(me));
+  const rest = tasks.filter((t) => plain(t.owner) !== plain(me));
   return (
-    <div className="b-group">
-      <p className="b-group-head">
-        <Avatar who={me} />
-        <span className="b-count" aria-hidden="true">
-          {mine.length}
-        </span>
-      </p>
-      <ul className="b-list">
-        {mine.map((t, i) => (
-          <Row key={i} t={t} check />
-        ))}
-      </ul>
+    <div className="b-groups">
+      <div className="b-group">
+        <p className="b-group-head">
+          <Avatar who={me} />
+          <span className="b-count" aria-hidden="true">
+            {mine.length}
+          </span>
+        </p>
+        <ul className="b-list">
+          {mine.map((t, i) => (
+            <Row key={i} t={t} check />
+          ))}
+        </ul>
+      </div>
+      {rest.length && plain(others) ? (
+        <div className="b-group">
+          <p className="b-group-head">
+            <span className="b-group-name">{others}</span>
+            <span className="b-count" aria-hidden="true">
+              {rest.length}
+            </span>
+          </p>
+          <ul className="b-list">
+            {rest.map((t, i) => (
+              <Row key={i} t={t} owner />
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </div>
   );
 }

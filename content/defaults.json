@@ -815,6 +815,7 @@
       },
       "progressOf": "of",
       "progressDone": "signed off",
+      "othersLabel": "Others",
       "tasks": [
         {
           "task": "Bank reconciliation · UK",
@@ -893,7 +894,7 @@
         "contextChip": "Context layer",
         "failoverChip": "Cloud failover",
         "engineersChip": "Engineers",
-        "emptyLane": "None"
+        "emptyLane": "Nothing to install"
       },
       "options": [
         {

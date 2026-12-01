@@ -293,7 +293,7 @@
 
 /* Every number has a source */
 .c-art-source {
-  grid-template-columns: auto 72px auto;
+  grid-template-columns: auto auto auto;
   justify-content: center;
   align-items: center;
 }
@@ -322,8 +322,7 @@
 }
 .c-src-link {
   position: relative;
-  justify-self: stretch;
-  width: 100%;
+  width: 72px;
   height: 1px;
   background: var(--sky);
 }
@@ -387,8 +386,8 @@
 }
 
 @container (max-width: 380px) {
-  .c-art-source {
-    grid-template-columns: auto 30px auto;
+  .c-src-link {
+    width: 30px;
   }
   .c-src-fig {
     padding: 11px 11px;
@@ -410,6 +409,27 @@
   }
   .c-src-row b {
     width: 22px;
+  }
+}
+
+@container (max-width: 260px) {
+  .c-src-link {
+    width: 22px;
+  }
+  .c-src-fig b {
+    width: 34px;
+  }
+  .c-src-fig i {
+    width: 18px;
+  }
+  .c-src-table {
+    width: 116px;
+  }
+  .c-src-row i {
+    width: 36px;
+  }
+  .c-src-row b {
+    width: 18px;
   }
 }
 
@@ -594,7 +614,7 @@
 }
 .c-ver-row.is-del b {
   background: #39445f;
-  opacity: 0.7;
+  opacity: 0.5;
 }
 .c-ver-row.is-add {
   background: rgba(110, 182, 255, 0.1);

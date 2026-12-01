@@ -56,12 +56,12 @@ function EntitiesGlyph() {
   );
 }
 
-// Twenty-five client entities, each in its own cell.
+// Twenty-five client entities, each in its own cell, rolled out one by one.
 function ClientsGlyph() {
   return (
     <span className="c-glyph-clients" aria-hidden="true">
       {Array.from({ length: 25 }, (_, i) => (
-        <span key={i} className={[0, 6, 7, 12, 13, 18, 24].includes(i) ? "is-on" : undefined} />
+        <span key={i} className={i < 8 ? "is-on" : undefined} />
       ))}
     </span>
   );

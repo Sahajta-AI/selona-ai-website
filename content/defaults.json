@@ -64,7 +64,7 @@
           ]
         },
         {
-          "title": "Who it's for",
+          "title": "Who it’s for",
           "links": [
             {
               "label": "Finance teams",
@@ -106,7 +106,7 @@
       "items": [
         {
           "q": "What is ThinkAIWork?",
-          "a": "ThinkAIWork is Selona's AI-agnostic workspace for finance teams and fractional CFOs. It turns controlled inputs into structured, auditable outputs for recurring finance work."
+          "a": "ThinkAIWork is Selona’s AI-agnostic workspace for finance teams and fractional CFOs. It turns controlled inputs into structured, auditable outputs for recurring finance work."
         },
         {
           "q": "How is it different from generic AI tools?",
@@ -167,7 +167,7 @@
           },
           {
             "label": "Draft accruals",
-            "text": "Draft November's accruals using our Excel rules"
+            "text": "Draft November’s accruals using our Excel rules"
           },
           {
             "label": "Build the board pack",
@@ -257,7 +257,7 @@
       "eyebrow": "See it think",
       "heading": "Ask in plain English.",
       "headingAccent": "Get work your auditor accepts.",
-      "answerLabel": "Selona's answer",
+      "answerLabel": "Selona’s answer",
       "items": [
         {
           "q": "Reconcile the bank for all three entities.",
@@ -281,7 +281,7 @@
           ]
         },
         {
-          "q": "Draft this month's accruals with our Excel rules.",
+          "q": "Draft this month’s accruals with our Excel rules.",
           "title": "Accruals drafted and awaiting your approval.",
           "rows": [
             {
@@ -334,12 +334,12 @@
           ]
         },
         {
-          "q": "Turn the close into this quarter's board pack.",
+          "q": "Turn the close into this quarter’s board pack.",
           "title": "Q4 board pack: results, variances and commentary.",
           "rows": [
             {
               "label": "Format",
-              "value": "Your board's house style",
+              "value": "Your board’s house style",
               "tone": "muted"
             }
           ]
@@ -354,7 +354,7 @@
               "tone": "muted"
             },
             {
-              "label": "Client's own context",
+              "label": "Client’s own context",
               "value": "Kept separate",
               "tone": "muted"
             },
@@ -409,7 +409,7 @@
         },
         {
           "value": "#1",
-          "body": "Data security and privacy is CFOs' top concern, two years running.",
+          "body": "Data security and privacy is CFOs’ top concern, two years running.",
           "highlighted": false
         },
         {
@@ -499,7 +499,7 @@
           "points": [
             "Checklist, task order and sign-offs that mirror your process",
             "Owners, due dates and status across every entity",
-            "See what's done, what's blocked and who has it"
+            "See what’s done, what’s blocked and who has it"
           ],
           "chipLabel": "November close",
           "chipStatus": "42 of 56 tasks done"
@@ -522,7 +522,7 @@
       "eyebrow": "Your close, your way",
       "heading": "A close screen built around",
       "headingAccent": "how your team actually works.",
-      "sub": "We don't hand you a fixed template. The close interface is configured to follow the way your team already closes the books.",
+      "sub": "We don’t hand you a fixed template. The close interface is configured to follow the way your team already closes the books.",
       "points": [
         "Your checklist, task order and review steps, exactly as you run them today",
         "Your entities, owners and sign-off chain, not a generic one",
@@ -669,13 +669,13 @@
       "note": "Based on the public positioning of close and ERP vendors."
     },
     "audiences": {
-      "eyebrow": "Who it's for",
+      "eyebrow": "Who it’s for",
       "heading": "For the team that closes the books,",
       "headingAccent": "and the firm that does it for them.",
       "items": [
         {
           "name": "Finance teams",
-          "body": "For CFOs and controllers at companies with $40M–$2B in revenue. Begin with one entity's monthly close, then extend to further entities, quarter-end and consolidation.",
+          "body": "For CFOs and controllers at companies with $40M–$2B in revenue. Begin with one entity’s monthly close, then extend to further entities, quarter-end and consolidation.",
           "points": [
             "Single or multi-entity close",
             "Month-end and quarter-end",
@@ -689,7 +689,7 @@
         },
         {
           "name": "Accounting firms",
-          "body": "Run every client's close from a single place, in the cloud or on premise. Each client's context remains fully separate.",
+          "body": "Run every client’s close from a single place, in the cloud or on premise. Each client’s context remains fully separate.",
           "points": [
             "First 25 client entities included",
             "Audit-ready evidence pack for every client",
@@ -734,7 +734,7 @@
       "eyebrow": "From finance leaders using Selona",
       "quotes": [
         {
-          "quote": "“I don't have to pay premium dollars to auditors anymore.”",
+          "quote": "“I don’t have to pay premium dollars to auditors anymore.”",
           "attribution": "CFO, enterprise pilot"
         },
         {
@@ -757,7 +757,7 @@
       "builtAfter": ", combining deep finance expertise with production-grade AI engineering."
     },
     "book": {
-      "heading": "Make next month's close",
+      "heading": "Make next month’s close",
       "headingAccent": "a faster one.",
       "body": "Show us one close. We will map it, build your context and deliver your first result within two weeks, with no migration and no disruption.",
       "emailLead": "Prefer email? Write to",
@@ -766,7 +766,7 @@
         "name": "Name",
         "email": "Work email",
         "emailPlaceholder": "you@company.com",
-        "role": "I'm a",
+        "role": "I’m a",
         "roles": [
           "CFO or controller",
           "Fractional CFO",
@@ -787,7 +787,7 @@
         "sending": "Sending…",
         "invalid": "Please add your name and a valid work email.",
         "error": "Something went wrong. Please email us at",
-        "successTitle": "Thank you. We'll be in touch shortly.",
+        "successTitle": "Thank you. We’ll be in touch shortly.",
         "successBody": "A member of the Selona team will email you to arrange a time."
       }
     },
@@ -807,7 +807,7 @@
           "a": "We build your context: entities, chart of accounts, Excel rules and review steps. Your first deliverable arrives within two weeks."
         },
         {
-          "q": "Who checks the AI's work?",
+          "q": "Who checks the AI’s work?",
           "a": "Your team does. Only genuine breaks reach a person, and every journal waits for approval, with the evidence linked."
         },
         {
@@ -976,7 +976,7 @@
       {
         "heading": "Calendar booking provider",
         "paragraphs": [
-          "This website links to a HubSpot Meetings booking page. If you use that link, HubSpot may process the information you provide to schedule the meeting and operate the booking flow. HubSpot's own privacy terms apply to that booking experience."
+          "This website links to a HubSpot Meetings booking page. If you use that link, HubSpot may process the information you provide to schedule the meeting and operate the booking flow. HubSpot’s own privacy terms apply to that booking experience."
         ],
         "list": []
       },

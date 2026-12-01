@@ -561,7 +561,7 @@
   opacity: 0.001;
   transform: translate3d(0, 12px, 0);
 }
-.v3-motion :is(.v3-h1, .v3-h2).v3-pre {
+.v3-motion :is(.v3-h1, .v3-h2).v3-pre:not(.v3-on) {
   filter: blur(6px);
 }
 .v3-motion .v3-on {
@@ -619,9 +619,9 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--f-display);
+  font-family: var(--f-ui);
   font-size: 15.5px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1;
   white-space: nowrap;

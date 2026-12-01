@@ -16,9 +16,8 @@ function LinkArrow() {
 
 /* ---------- 11 Who it's for ---------- */
 
-// Two audiences side by side; the firm is the night card. Each card opens with
-// a small drawing of its shape: a team's entities linked on one rail, a firm's
-// clients kept apart.
+// Two audiences side by side on one light ground, split by a single hairline:
+// the name set in the display face, a short paragraph, three points, a link.
 export function Audiences({ s }: { s: Home["audiences"] }) {
   return (
     <section id="who" className="v3-section v3-tint c-who">
@@ -26,8 +25,7 @@ export function Audiences({ s }: { s: Home["audiences"] }) {
         <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} />
         <div className="c-who-grid" data-rg>
           {s.items.map((a, i) => (
-            <article key={i} className={`c-who-card${a.highlighted ? " is-night" : ""}`}>
-              {i === 0 ? <EntitiesGlyph /> : <ClientsGlyph />}
+            <article key={i} className="c-who-col">
               <h3 className="c-who-name">{a.name}</h3>
               <p className="c-who-body">{a.body}</p>
               <ul className="c-who-points">
@@ -50,40 +48,11 @@ export function Audiences({ s }: { s: Home["audiences"] }) {
   );
 }
 
-// One entity live, three more on the same rail: a group that grows.
-function EntitiesGlyph() {
-  return (
-    <span className="c-glyph c-glyph-rail" aria-hidden="true">
-      <i className="is-on" />
-      <i />
-      <i />
-      <i />
-    </span>
-  );
-}
-
-// Clients side by side, each in its own box, rolled out one at a time.
-function ClientsGlyph() {
-  return (
-    <span className="c-glyph c-glyph-apart" aria-hidden="true">
-      <i className="is-on" />
-      <i className="is-on" />
-      <i className="is-on" />
-      <i />
-      <i />
-      <i />
-    </span>
-  );
-}
-
 /* ---------- 12 Security and control ---------- */
 
-// Four wordless drawings, one per control, in the order the content lists them:
-// where it runs, where each number comes from, who approves, which rules applied.
-const CONTROL_ART = [RunArt, SourceArt, ApproveArt, VersionArt];
-
-// The turn back to trust: one framed panel split by night hairlines into the
-// four controls, each with a small, exact drawing of the idea above its words.
+// The turn back to trust, set like a page of terms: each control is one row
+// on the night band, its name in the display face on the left and what it
+// means on the right, hairlines between. One reveal for the whole list.
 export function Control({ s }: { s: Home["control"] }) {
   return (
     <section id="security" className="v3-section v3-night c-sec">
@@ -97,122 +66,16 @@ export function Control({ s }: { s: Home["control"] }) {
             </a>
           </div>
         </div>
-        <ul className="c-sec-grid" data-rg>
-          {s.items.map((it, i) => {
-            const Art = CONTROL_ART[i % CONTROL_ART.length];
-            return (
-              <li key={i} className="c-sec-item">
-                <Art />
-                <h3 className="c-sec-name">{it.name}</h3>
-                <p className="c-sec-body">{it.body}</p>
-              </li>
-            );
-          })}
+        <ul className="c-sec-list" data-r>
+          {s.items.map((it, i) => (
+            <li key={i} className="c-sec-row">
+              <h3 className="c-sec-name">{it.name}</h3>
+              <p className="c-sec-body">{it.body}</p>
+            </li>
+          ))}
         </ul>
       </div>
     </section>
-  );
-}
-
-// Cloud or on premise: a two-way switch, set to the box on your own hardware.
-function RunArt() {
-  return (
-    <div className="c-art c-art-run" aria-hidden="true">
-      <span className="c-run-switch">
-        <span className="c-run-seg">
-          <svg viewBox="0 0 32 32">
-            <path d="M10.5 22.5h11a5 5 0 0 0 .6-9.96A6.75 6.75 0 0 0 9 14.1a4.25 4.25 0 0 0 1.5 8.4Z" />
-          </svg>
-        </span>
-        <span className="c-run-seg is-on">
-          <svg viewBox="0 0 32 32">
-            <rect x="8" y="8.5" width="16" height="6.5" rx="1.5" />
-            <rect x="8" y="17" width="16" height="6.5" rx="1.5" />
-            <path d="M11.5 11.75h4.5M11.5 20.25h4.5" />
-            <circle className="c-led" cx="20.5" cy="11.75" r="0.9" />
-            <circle className="c-led" cx="20.5" cy="20.25" r="0.9" />
-          </svg>
-        </span>
-      </span>
-    </div>
-  );
-}
-
-// Every number has a source: one figure, traced back to its row in the ledger.
-function SourceArt() {
-  return (
-    <div className="c-art c-art-source" aria-hidden="true">
-      <span className="c-src-fig">
-        <i />
-        <b />
-      </span>
-      <span className="c-src-link" />
-      <span className="c-src-table">
-        <span className="c-src-row">
-          <i />
-          <b />
-        </span>
-        <span className="c-src-row is-on">
-          <i />
-          <b />
-        </span>
-        <span className="c-src-row">
-          <i />
-          <b />
-        </span>
-      </span>
-    </div>
-  );
-}
-
-// A person approves: one item still waiting, one signed off.
-function ApproveArt() {
-  return (
-    <div className="c-art c-art-approve" aria-hidden="true">
-      <span className="c-apv-row">
-        <span className="c-apv-who" />
-        <span className="c-apv-lines">
-          <i />
-          <b />
-        </span>
-        <span className="c-apv-wait" />
-      </span>
-      <span className="c-apv-row is-on">
-        <span className="c-apv-who" />
-        <span className="c-apv-lines">
-          <i />
-          <b />
-        </span>
-        <span className="c-apv-stamp" />
-      </span>
-    </div>
-  );
-}
-
-// Your rules, versioned: a version line, and the diff that made the latest one.
-function VersionArt() {
-  return (
-    <div className="c-art c-art-version" aria-hidden="true">
-      <span className="c-ver-line">
-        <i />
-        <i />
-        <i className="is-on" />
-      </span>
-      <span className="c-ver-diff">
-        <span className="c-ver-row">
-          <b style={{ width: "58%" }} />
-        </span>
-        <span className="c-ver-row is-del">
-          <b style={{ width: "72%" }} />
-        </span>
-        <span className="c-ver-row is-add">
-          <b style={{ width: "64%" }} />
-        </span>
-        <span className="c-ver-row">
-          <b style={{ width: "40%" }} />
-        </span>
-      </span>
-    </div>
   );
 }
 
@@ -224,9 +87,7 @@ export function Proof({ s }: { s: Home["proof"] }) {
   return (
     <section id="proof" className="v3-section c-proof">
       <div className="v3-wrap">
-        <h2 className="v3-eyebrow c-proof-eyebrow" data-r>
-          {s.eyebrow}
-        </h2>
+        <h2 className="v3-eyebrow c-proof-eyebrow">{s.eyebrow}</h2>
         <div className="c-proof-quotes" data-rg>
           {s.quotes.map((q, i) => (
             <figure key={i} className="c-quote">
@@ -237,7 +98,7 @@ export function Proof({ s }: { s: Home["proof"] }) {
             </figure>
           ))}
         </div>
-        <div className="c-proof-band" data-rg>
+        <div className="c-proof-band" data-r>
           {s.stats.map((st, i) => (
             <div key={i} className="c-proof-stat">
               <p className="c-proof-value">{st.value}</p>
@@ -263,7 +124,7 @@ export function Book({ s }: { s: Home["book"] }) {
     <section id="book" className="v3-section v3-paper c-book">
       <div className="v3-wrap c-book-grid">
         <div className="c-book-copy">
-          <Heading text={s.heading} accent={s.headingAccent} className="v3-h2 c-book-title" />
+          <Heading text={s.heading} accent={s.headingAccent} serif className="v3-h2 c-book-title" />
           <p className="v3-lead c-book-body" data-r>
             {s.body}
           </p>
@@ -290,6 +151,12 @@ export function Book({ s }: { s: Home["book"] }) {
             <source src="/brand/selona-ball-white-desktop.mp4" type="video/mp4" />
           </video>
         </div>
+        {/* WCAG 2.2.2: the ball loops, so it can be stopped here too, not only
+            in the hero. Outside the hidden ball, resting at its lower right;
+            V3Motion wires every [data-motion-toggle] and keeps them in step. */}
+        <button type="button" className="c-book-still" data-motion-toggle aria-pressed="false" aria-label="Pause motion">
+          <span aria-hidden="true" className="c-book-still-icon" />
+        </button>
         <div className="c-book-side" data-r>
           <div className="c-book-card">
             <BookForm form={s.form} email={s.email} />

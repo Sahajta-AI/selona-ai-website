@@ -245,7 +245,7 @@ export function buildConnector(email: string, origin: string) {
     description:
       "Change a list on the website (use cases, problems, features, questions, price plan features, outputs, menu links…): add an item, remove one, or move one. Saves a draft only. To change the words of an item, use change_text with the item's keys.",
     inputSchema: {
-      list: z.string().describe("The list key from read_page, e.g. 'home.useCases.items'"),
+      list: z.string().describe("The list key from read_page, e.g. 'home.capabilities.items'"),
       action: z.enum(["add", "remove", "move"]),
       index: z.number().int().min(0).describe("Position of the item (0 = first). For add: the new item goes after this one and starts as a copy of it."),
       to: z.number().int().min(0).optional().describe("For move: the new position (0 = first)"),

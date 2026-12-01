@@ -1,9 +1,9 @@
 {
   "shared": {
     "meta": {
-      "title": "Selona | The Control Layer for Finance AI",
+      "title": "Selona — Privacy-first AI for the financial close",
       "titleTemplate": "%s | Selona",
-      "description": "ThinkAIWork turns company context, source files, workflows, and templates into structured, auditable outputs across the AI models your team chooses."
+      "description": "Selona runs your month-end and quarter-end close on your ERP and Excel. It learns your rules, handles the routine matching and brings only genuine breaks to a person. Run it on Selona's secure cloud or on premise."
     },
     "brand": {
       "logoSrc": "/brand/selona-logo-official.svg",
@@ -15,56 +15,68 @@
       "bookingUrl": "https://meetings-eu1.hubspot.com/rahul4",
       "enquiriesLabel": "For enquiries:"
     },
-    "nav": {
+    "header": {
       "links": [
         {
-          "label": "Platform",
-          "href": "/#control-layer"
+          "label": "How it works",
+          "href": "/#how"
         },
         {
-          "label": "Use cases",
-          "href": "/#use-cases"
+          "label": "Capabilities",
+          "href": "/#capabilities"
         },
         {
-          "label": "Pricing",
-          "href": "/pricing"
+          "label": "Deployment",
+          "href": "/#deploy"
+        },
+        {
+          "label": "For accounting firms",
+          "href": "/#who"
+        },
+        {
+          "label": "Security",
+          "href": "/#security"
         }
       ],
-      "contact": "Contact",
-      "openMenu": "Open menu",
-      "closeMenu": "Close menu",
-      "mobileLinks": [
-        {
-          "label": "Contact",
-          "href": "/contact"
-        },
-        {
-          "label": "Book a walkthrough",
-          "href": "/contact"
-        }
-      ]
+      "webinar": {
+        "label": "CFO webinar",
+        "href": "/#book"
+      },
+      "cta": {
+        "label": "Book a walkthrough",
+        "href": "/#book"
+      }
     },
-    "footer": {
-      "tagline": "ThinkAIWork by Selona — controlled AI workflows for finance teams.",
+    "siteFooter": {
+      "tagline": "Privacy-first AI for the month-end and quarter-end close. London.",
       "columns": [
         {
-          "title": "Platform",
+          "title": "Product",
           "links": [
             {
-              "label": "Problem",
-              "href": "/#problem"
+              "label": "How it works",
+              "href": "/#how"
             },
             {
-              "label": "Control layer",
-              "href": "/#control-layer"
+              "label": "Capabilities",
+              "href": "/#capabilities"
             },
             {
-              "label": "Product layers",
-              "href": "/#layers"
+              "label": "Deployment",
+              "href": "/#deploy"
+            }
+          ]
+        },
+        {
+          "title": "Who it's for",
+          "links": [
+            {
+              "label": "Finance teams",
+              "href": "/#who"
             },
             {
-              "label": "Use cases",
-              "href": "/#use-cases"
+              "label": "Accounting firms",
+              "href": "/#who"
             }
           ]
         },
@@ -72,40 +84,21 @@
           "title": "Company",
           "links": [
             {
-              "label": "Pricing",
-              "href": "/pricing"
+              "label": "Security",
+              "href": "/#security"
             },
             {
               "label": "Contact",
-              "href": "/contact"
+              "href": "/#book"
             },
             {
               "label": "Privacy",
               "href": "/privacy"
             }
           ]
-        },
-        {
-          "title": "Resources",
-          "links": [
-            {
-              "label": "FAQs",
-              "href": "/#faq"
-            },
-            {
-              "label": "Security review",
-              "href": "/security"
-            },
-            {
-              "label": "Walkthrough",
-              "href": "/contact"
-            }
-          ]
         }
       ],
-      "enquiriesTitle": "Enquiries",
-      "bottomLine": "Selona. Finance control infrastructure for AI.",
-      "privacy": "Privacy"
+      "copyright": "© 2026 Selona"
     },
     "cta": {
       "eyebrow": "SEE THE CONTROL LAYER",
@@ -150,366 +143,685 @@
     }
   },
   "home": {
-    "hero": {
-      "eyebrow": "ThinkAIWork by Selona",
-      "headline": "The control layer starting with finance AI",
-      "subheadline": "ThinkAIWork turns company context, source files, workflows, and templates into structured, auditable outputs, across the AI models your team chooses.",
-      "primary": "See how it works",
-      "secondary": "View use cases",
-      "videoSrc": "/brand/selona-loop-desktop.mp4",
-      "videoMobileSrc": "/brand/selona-loop-mobile.mp4"
-    },
-    "credibility": {
-      "label": "ThinkAIWork credibility",
-      "items": [
-        "Private beta",
-        "10 fractional CFOs",
-        "3 partner channels",
-        "Model-agnostic architecture"
-      ]
-    },
-    "showcase": {
-      "eyebrow": "Inside ThinkAIWork",
-      "lead": "See how finance workflows become structured, repeatable, and auditable.",
-      "imageSrc": "/media/thinkaiwork-context-accelerator.jpeg",
-      "imageAlt": "ThinkAIWork context accelerator workflow preview"
-    },
-    "problems": {
-      "eyebrow": "THE PROBLEM",
-      "heading": "Generic AI was not built for finance control.",
-      "intro": "Finance teams do not just need faster answers. They need repeatable context, consistent outputs, controlled costs, model flexibility, and an audit trail they can defend.",
-      "surfaceLabel": "Blank prompt surface",
-      "surfaceTitle": "Generic AI starts without finance controls.",
-      "items": [
-        {
-          "name": "Generic output",
-          "body": "No board voice, no company context, no competitive edge."
-        },
-        {
-          "name": "Context drift",
-          "body": "Institutional knowledge gets re-explained every month — then disappears again."
-        },
-        {
-          "name": "No fixed structure",
-          "body": "Different analyst, different output. No repeatability, no trust."
-        },
-        {
-          "name": "Exploding token cost",
-          "body": "The same context is resent every call, with little visibility into spend."
-        },
-        {
-          "name": "Model lock-in",
-          "body": "Prompts, workflows, and outputs become trapped inside one vendor."
-        },
-        {
-          "name": "Cluttered context",
-          "body": "Files, teams, entities, and geographies become impossible to govern."
-        }
+    "top": {
+      "eyebrow": "Privacy-first AI for the month-end and quarter-end close",
+      "headline": "Close the books faster.",
+      "headlineAccent": "With far less manual work.",
+      "sub": "Selona runs your close on your ERP and Excel. It learns your rules, handles the routine matching and brings only genuine breaks to a person. Run it on Selona's secure cloud or on premise, inside your own network.",
+      "primary": {
+        "label": "Book a close walkthrough",
+        "href": "/#book"
+      },
+      "secondary": {
+        "label": "Explore what it does",
+        "href": "/#capabilities"
+      },
+      "proofPoints": [
+        "First deliverable in two weeks",
+        "Keep your ERP",
+        "A person signs off every break"
       ],
-      "note": "The issue is not intelligence. It is the missing control structure around context, cost, evidence, and repeatability."
-    },
-    "mechanism": {
-      "eyebrow": "CONTROL LAYER",
-      "heading": "Controlled inputs in. Structured outputs out.",
-      "sub": "ThinkAIWork gives finance teams a control layer for what goes into AI, how it is used, and what comes back.",
-      "inputsEyebrow": "Controlled source",
-      "inputsTitle": "Inputs",
-      "inputBadge": "Input",
-      "inputs": [
-        "Company context",
-        "KPI definitions",
-        "Board style",
-        "Stakeholder red lines",
-        "Source files",
-        "Budget limits",
-        "Output rules"
-      ],
-      "layerEyebrow": "ThinkAIWork",
-      "layerTitle": "Control layer",
-      "layerBody": "Context, skills, templates, model rules, and budget logic sit between finance data and AI output.",
-      "layer": [
-        "Context",
-        "Versioning",
-        "Skills",
-        "Templates",
-        "Model routing"
-      ],
-      "artifacts": [
-        {
-          "label": "Version",
-          "title": "Context v2.4 approved",
-          "meta": "Reusable",
-          "tone": "blue"
-        },
-        {
-          "label": "Policy",
-          "title": "Board output template locked",
-          "meta": "Auditable",
-          "tone": "green"
-        }
-      ],
-      "outputsEyebrow": "Structured return",
-      "outputsTitle": "Outputs",
-      "outputBadge": "Output",
-      "outputs": [
-        "Board commentary",
-        "Variance analysis",
-        "VAT/GST reconciliation",
-        "Stakeholder updates",
-        "Audit-ready summaries",
-        "Forecast narratives",
-        "Management reports"
-      ]
-    },
-    "workflow": {
-      "eyebrow": "WORKFLOW PROOF",
-      "heading": "A finance workflow, end to end.",
-      "sub": "Example: VAT/GST reconciliation, grounded in source files and reusable finance context.",
-      "steps": [
-        {
-          "step": "01",
-          "label": "Source file",
-          "body": "Upload the VAT report, ledger extract, or reconciliation workbook.",
-          "imageSrc": "/product/input-data.webp",
-          "imageAlt": "ThinkAIWork input data workspace",
-          "artifact": {
-            "label": "Source",
-            "title": "Ledger extract uploaded",
-            "meta": "Linked",
-            "tone": "blue"
+      "demo": {
+        "promptLabel": "Tell Selona what to close",
+        "prompts": [
+          {
+            "label": "Reconcile the bank",
+            "text": "Reconcile the bank for all three entities and flag anything unmatched"
+          },
+          {
+            "label": "Draft accruals",
+            "text": "Draft November's accruals using our Excel rules"
+          },
+          {
+            "label": "Build the board pack",
+            "text": "Close November for all three entities and build the board pack"
           }
-        },
-        {
-          "step": "02",
-          "label": "Company context",
-          "body": "Apply entity rules, tax periods, chart of accounts, and review preferences.",
-          "imageSrc": "/product/build-context.webp",
-          "imageAlt": "ThinkAIWork company context builder",
-          "artifact": {
-            "label": "Context",
-            "title": "Entity and review rules applied",
-            "meta": "v2.4",
-            "tone": "amber"
+        ],
+        "runLabel": "See it on your books",
+        "runningLabel": "Running…",
+        "rerunLabel": "Run it again",
+        "period": "November close",
+        "ready": "Ready",
+        "inProgress": "In progress",
+        "complete": "Complete",
+        "company": "Acme Group Ltd · 3 entities",
+        "badge": "Private deployment",
+        "queued": "Queued",
+        "working": "Working…",
+        "steps": [
+          {
+            "name": "Pull",
+            "detail": "Ledger, bank, AR/AP and 14 Excel files",
+            "done": "Done"
+          },
+          {
+            "name": "Reconcile",
+            "detail": "Balances matched across 3 entities",
+            "done": "3 to review"
+          },
+          {
+            "name": "Adjust",
+            "detail": "Accruals and journals from your Excel rules",
+            "done": "Drafted"
+          },
+          {
+            "name": "Report",
+            "detail": "Close pack, variance notes, audit evidence",
+            "done": "Ready"
           }
-        },
-        {
-          "step": "03",
-          "label": "Finance skill",
-          "body": "Run the reusable reconciliation workflow with approved model routing.",
-          "imageSrc": "/product/skills-plugins.webp",
-          "imageAlt": "ThinkAIWork reusable finance skill builder",
-          "artifact": {
-            "label": "Skill",
-            "title": "VAT/GST workflow selected",
-            "meta": "Approved",
-            "tone": "navy"
-          }
-        },
-        {
-          "step": "04",
-          "label": "Auditable output",
-          "body": "Return a structured summary with source links, exceptions, and review notes.",
-          "imageSrc": "/product/auditable-output.webp",
-          "imageAlt": "ThinkAIWork auditable output summary with exceptions and source links",
-          "artifact": {
-            "label": "Output",
-            "title": "Exceptions and evidence ready",
-            "meta": "Audit",
-            "tone": "green"
-          }
-        }
-      ]
+        ],
+        "note": "Illustrative product view"
+      }
     },
-    "layers": {
-      "eyebrow": "SIX PRODUCT LAYERS",
-      "heading": "Every layer is owned by your finance team.",
-      "sub": "ThinkAIWork is not a black box. Your team defines the rules, context, workflows, templates, and outputs.",
-      "imageSrc": "/product/visual-context-builder.svg",
-      "imageAlt": "ThinkAIWork context builder product visual",
+    "integrations": {
+      "eyebrow": "Integrations",
+      "heading": "Works on the systems you already run.",
+      "sub": "No migration and no rip-and-replace. Selona connects to your existing stack, plus bank files and PDFs, and keeps your ERP as the system of record.",
+      "groups": [
+        {
+          "name": "ERP",
+          "desc": "Ledgers, journals and sub-ledgers",
+          "tools": [
+            "Xero",
+            "NetSuite",
+            "SAP",
+            "Sage",
+            "Zoho"
+          ]
+        },
+        {
+          "name": "CRM",
+          "desc": "Customers, deals and billing",
+          "tools": [
+            "HubSpot"
+          ]
+        },
+        {
+          "name": "Communication",
+          "desc": "Approvals, queries and meeting notes",
+          "tools": [
+            "Slack",
+            "Gmail",
+            "Outlook",
+            "Granola"
+          ]
+        },
+        {
+          "name": "Spreadsheets",
+          "desc": "Schedules, models and your rules",
+          "tools": [
+            "Excel"
+          ]
+        }
+      ],
+      "more": "+ more"
+    },
+    "ask": {
+      "eyebrow": "See it think",
+      "heading": "Ask in plain English.",
+      "headingAccent": "Get work your auditor accepts.",
+      "answerLabel": "Selona's answer",
       "items": [
         {
-          "step": "01",
-          "name": "Setup rules",
-          "body": "Define how ThinkAIWork should behave before any workflow runs.",
-          "visualSrc": "/product/visual-context-builder.svg",
-          "visualAlt": "Setup rules product visual"
+          "q": "Reconcile the bank for all three entities.",
+          "title": "Two entities matched. Three breaks need your review.",
+          "rows": [
+            {
+              "label": "UK Ltd",
+              "value": "Matched",
+              "tone": "good"
+            },
+            {
+              "label": "Ireland Ltd",
+              "value": "Matched",
+              "tone": "good"
+            },
+            {
+              "label": "India Pvt",
+              "value": "3 breaks to review",
+              "tone": "warn"
+            }
+          ]
         },
         {
-          "step": "02",
-          "name": "Build context",
-          "body": "Encode company voice, KPIs, policies, source files, board style, and stakeholder sensitivities.",
-          "visualSrc": "/product/visual-version-history.svg",
-          "visualAlt": "Build context product visual"
+          "q": "Draft this month's accruals with our Excel rules.",
+          "title": "Accruals drafted and awaiting your approval.",
+          "rows": [
+            {
+              "label": "Audit fee accrual",
+              "value": "Rule AF-02",
+              "tone": "muted"
+            },
+            {
+              "label": "Utilities accrual",
+              "value": "Rule UT-01",
+              "tone": "muted"
+            },
+            {
+              "label": "Approval",
+              "value": "Review",
+              "tone": "ink"
+            }
+          ]
         },
         {
-          "step": "03",
-          "name": "Version context",
-          "body": "Update sponsor priorities, board preferences, assumptions, and operating context once — then reuse everywhere.",
-          "visualSrc": "/product/visual-audit-trail.svg",
-          "visualAlt": "Version context product visual"
+          "q": "Why is marketing spend up on last month?",
+          "title": "Two campaign invoices landed in this period rather than next.",
+          "rows": [
+            {
+              "label": "Sources",
+              "value": "2 linked",
+              "tone": "ink"
+            }
+          ]
         },
         {
-          "step": "04",
-          "name": "Optimise tokens",
-          "body": "Compress and route context so recurring workflows stay inside budget.",
-          "visualSrc": "/product/visual-token-budget.svg",
-          "visualAlt": "Optimise tokens product visual"
+          "q": "Build the audit evidence pack.",
+          "title": "Evidence pack assembled, every line linked to source.",
+          "rows": [
+            {
+              "label": "Bank reconciliations",
+              "value": "Included",
+              "tone": "good"
+            },
+            {
+              "label": "Journal approvals and trail",
+              "value": "Included",
+              "tone": "good"
+            },
+            {
+              "label": "Source files",
+              "value": "Linked line by line",
+              "tone": "ink"
+            }
+          ]
         },
         {
-          "step": "05",
-          "name": "Package skills",
-          "body": "Turn repeat finance tasks into reusable workflows.",
-          "visualSrc": "/product/visual-model-routing.svg",
-          "visualAlt": "Package skills product visual"
+          "q": "Turn the close into this quarter's board pack.",
+          "title": "Q4 board pack: results, variances and commentary.",
+          "rows": [
+            {
+              "label": "Format",
+              "value": "Your board's house style",
+              "tone": "muted"
+            }
+          ]
         },
         {
-          "step": "06",
-          "name": "Control outputs",
-          "body": "Define structure, calculations, tone, evidence, and approval requirements.",
-          "visualSrc": "/product/visual-output-template.svg",
-          "visualAlt": "Control outputs product visual"
+          "q": "Set up our next client the same way.",
+          "title": "New client configured and ready to close.",
+          "rows": [
+            {
+              "label": "Firm playbook",
+              "value": "Reused",
+              "tone": "muted"
+            },
+            {
+              "label": "Client's own context",
+              "value": "Kept separate",
+              "tone": "muted"
+            },
+            {
+              "label": "New client",
+              "value": "Ready to close",
+              "tone": "good"
+            }
+          ]
         }
       ],
-      "modelFlex": "Start on Claude. Run Anthropic, OpenAI, or local models without rebuilding context.",
-      "models": [
-        "Claude",
-        "OpenAI",
-        "Local"
-      ]
+      "note": "Illustrative example. Nothing is posted without your approval."
     },
-    "useCases": {
-      "eyebrow": "USE CASES",
-      "heading": "Built for recurring finance work.",
-      "sub": "Each workflow becomes a reusable artifact, not a one-off prompt.",
-      "items": [
-        {
-          "name": "Board deck commentary",
-          "label": "Board",
-          "title": "Commentary pack",
-          "meta": "Template",
-          "tone": "blue"
-        },
-        {
-          "name": "Variance analysis",
-          "label": "Variance",
-          "title": "Driver narrative",
-          "meta": "Source",
-          "tone": "amber"
-        },
-        {
-          "name": "VAT/GST reconciliation",
-          "label": "VAT/GST",
-          "title": "Exception log",
-          "meta": "Audit",
-          "tone": "green"
-        },
-        {
-          "name": "Stakeholder updates",
-          "label": "Update",
-          "title": "Stakeholder memo",
-          "meta": "Review",
-          "tone": "navy"
-        },
-        {
-          "name": "Management accounts",
-          "label": "Accounts",
-          "title": "Close summary",
-          "meta": "Monthly",
-          "tone": "blue"
-        },
-        {
-          "name": "Forecast commentary",
-          "label": "Forecast",
-          "title": "Scenario notes",
-          "meta": "Model",
-          "tone": "amber"
-        },
-        {
-          "name": "Audit evidence packs",
-          "label": "Evidence",
-          "title": "Support pack",
-          "meta": "Linked",
-          "tone": "green"
-        },
-        {
-          "name": "CFO operating reviews",
-          "label": "Review",
-          "title": "CFO operating view",
-          "meta": "Reusable",
-          "tone": "navy"
-        }
-      ]
-    },
-    "trust": {
-      "eyebrow": "TRUST AND CONTROL",
-      "heading": "Designed for outputs you can defend.",
-      "items": [
-        "Source-linked outputs",
-        "Context versioning",
-        "Template-controlled structure",
-        "Token budget visibility",
-        "Model flexibility",
-        "Workspace access review",
-        "Approval-ready workflows",
-        "Security documentation available on request"
-      ],
-      "evidenceEyebrow": "Output evidence",
-      "evidenceTitle": "Board commentary",
-      "evidenceBadge": "Review ready",
-      "artifacts": [
-        {
-          "label": "Source",
-          "title": "Ledger extract line 184 linked",
-          "meta": "Evidence",
-          "tone": "green"
-        },
-        {
-          "label": "Template",
-          "title": "Board voice and structure locked",
-          "meta": "v1.8",
-          "tone": "blue"
-        },
-        {
-          "label": "Model",
-          "title": "Approved routing policy used",
-          "meta": "Policy",
-          "tone": "navy"
-        }
-      ],
-      "controlsEyebrow": "Control state",
-      "controls": [
-        "Source links",
-        "Version history",
-        "Access review",
-        "Approval trail"
-      ],
-      "controlsNote": "Finance teams can defend how each answer was shaped, which source was used, and what approval path it followed."
-    },
-    "beta": {
-      "eyebrow": "PRIVATE BETA",
-      "heading": "Private beta with finance operators.",
-      "sub": "ThinkAIWork is being shaped with fractional CFOs and finance teams turning recurring finance work into reusable, auditable AI workflows.",
+    "problem": {
+      "eyebrow": "The problem",
+      "heading": "The close still consumes a week or more.",
+      "headingAccent": "Every single month.",
       "stats": [
         {
-          "value": "10",
-          "label": "Fractional CFOs using the platform"
+          "value": "6.4",
+          "body": "days for the median close. The slowest quarter take more than ten.",
+          "highlighted": false
         },
         {
-          "value": "3",
-          "label": "Partner channels signed"
+          "value": "50%",
+          "body": "of finance teams need more than five business days.",
+          "highlighted": false
+        },
+        {
+          "value": "78%",
+          "body": "have corrected numbers after the close was marked complete.",
+          "highlighted": false
+        },
+        {
+          "value": "300K+",
+          "body": "US accountants and auditors left their roles in two years.",
+          "highlighted": true
         }
       ],
-      "signalEyebrow": "Early signal",
-      "feedback": "Early user feedback: ThinkAIWork gives us a clearer audit trail before external review.",
-      "testimonialsEyebrow": "Early customer testimonials",
-      "testimonials": [
+      "sources": "Sources: APQC benchmark of 2,300 organisations; Ledge, Month-End Close Benchmarks 2025; Vena Solutions survey; WSJ via Fortune, 2023."
+    },
+    "why": {
+      "eyebrow": "Why Selona is different",
+      "heading": "Finance wants AI.",
+      "headingAccent": "It also wants to know where the ledger goes.",
+      "body": "So Selona lets you choose where the AI runs. Use Selona's secure cloud, or run the AI infrastructure on premise, inside your own network. Either way, the decision about your ledger stays with you.",
+      "stats": [
         {
-          "quote": "With ThinkAIWork I can expand beyond my traditional CFO role into operations too.",
-          "attribution": "Fractional CFO, early user"
+          "value": "77%",
+          "body": "of CFOs call security and privacy a critical risk of adopting AI.",
+          "highlighted": true
         },
         {
-          "quote": "The platform truly drives a lot of value — I don’t have to pay premium dollars to auditors anymore.",
-          "attribution": "CFO, enterprise pilot"
+          "value": "#1",
+          "body": "Data security and privacy is CFOs' top concern, two years running.",
+          "highlighted": false
+        },
+        {
+          "value": "14%",
+          "body": "of CFOs fully trust AI to produce accurate accounting data unaided. That is why a person signs off every break.",
+          "highlighted": false
+        }
+      ]
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "lineOne": "Less matching.",
+      "lineTwo": "More reviewing.",
+      "sub": "The month-end and quarter-end close, executed by AI and governed by your team. Four disciplined steps, repeated with precision every period.",
+      "steps": [
+        {
+          "name": "Pull",
+          "body": "Ledgers, bank feeds, AR and AP, Excel workbooks and PDFs are taken directly from source. Nothing is re-keyed."
+        },
+        {
+          "name": "Reconcile",
+          "body": "Balances are matched automatically. Only genuine breaks reach a reviewer, with the supporting evidence attached."
+        },
+        {
+          "name": "Adjust",
+          "body": "Accruals and journals are drafted using your own Excel logic and held for your approval."
+        },
+        {
+          "name": "Report",
+          "body": "You receive the close pack, variance commentary and an audit-ready evidence file, with every figure traced to its source."
+        }
+      ]
+    },
+    "capabilities": {
+      "eyebrow": "What Selona does",
+      "heading": "Built for the work your finance team does",
+      "headingAccent": "every month.",
+      "sub": "Six parts of the close, each run on your ERP and Excel, and each checked by a person before anything is posted.",
+      "items": [
+        {
+          "title": "Journals and accruals",
+          "line": "Drafted from your rules, approved by your team.",
+          "points": [
+            "Recurring and reversing journals drafted each period",
+            "Accruals and prepayments worked out from your Excel schedules",
+            "Every journal waits for approval, with its support attached"
+          ],
+          "chipLabel": "JE-1182 · Accrued audit fee",
+          "chipStatus": "Awaiting approval"
+        },
+        {
+          "title": "Reconciliation",
+          "line": "Matches the routine items and flags the rest.",
+          "points": [
+            "Bank, balance-sheet and sub-ledger reconciliations",
+            "Matching rules learned from how your team reconciles today",
+            "Unmatched items routed to the right reviewer"
+          ],
+          "chipLabel": "Bank · 1,248 lines matched",
+          "chipStatus": "3 breaks to review"
+        },
+        {
+          "title": "Intercompany transactions",
+          "line": "Keeps every entity in step.",
+          "points": [
+            "Intercompany balances matched across entities",
+            "Mismatches, timing and FX differences flagged",
+            "Eliminations drafted for consolidation"
+          ],
+          "chipLabel": "UK and US · £12,400 apart",
+          "chipStatus": "FX timing"
+        },
+        {
+          "title": "Flux and variance analysis",
+          "line": "The story behind the numbers.",
+          "points": [
+            "Movements explained against budget, forecast and prior period",
+            "Each explanation linked to the transactions behind it",
+            "Your thresholds decide which swings get commentary"
+          ],
+          "chipLabel": "Marketing 18% over budget",
+          "chipStatus": "Two invoices early"
+        },
+        {
+          "title": "Month-end close",
+          "line": "One close screen, set up around how your team works.",
+          "points": [
+            "Checklist, task order and sign-offs that mirror your process",
+            "Owners, due dates and status across every entity",
+            "See what's done, what's blocked and who has it"
+          ],
+          "chipLabel": "November close",
+          "chipStatus": "42 of 56 tasks done"
+        },
+        {
+          "title": "Reporting and analysis",
+          "line": "From trial balance to board pack.",
+          "points": [
+            "Management accounts and close pack in your templates",
+            "Board commentary drafted from approved numbers",
+            "Audit evidence pack with every source linked"
+          ],
+          "chipLabel": "Board pack · Draft 2",
+          "chipStatus": "Ready for CFO review"
+        }
+      ],
+      "note": "Illustrative examples."
+    },
+    "yourWay": {
+      "eyebrow": "Your close, your way",
+      "heading": "A close screen built around",
+      "headingAccent": "how your team actually works.",
+      "sub": "We don't hand you a fixed template. The close interface is configured to follow the way your team already closes the books.",
+      "points": [
+        "Your checklist, task order and review steps, exactly as you run them today",
+        "Your entities, owners and sign-off chain, not a generic one",
+        "Views for preparers, reviewers and the CFO, each showing what that person needs"
+      ],
+      "views": [
+        "Controller view",
+        "My tasks",
+        "All entities",
+        "+ Your view"
+      ],
+      "columns": {
+        "task": "Task",
+        "owner": "Owner",
+        "step": "Your sign-off step",
+        "status": "Status"
+      },
+      "tasks": [
+        {
+          "task": "Bank reconciliation · UK",
+          "owner": "PS",
+          "step": "Controller review",
+          "status": "Done",
+          "tone": "done"
+        },
+        {
+          "task": "Intercompany match · UK and US",
+          "owner": "MR",
+          "step": "Treasury sign-off",
+          "status": "3 breaks",
+          "tone": "break"
+        },
+        {
+          "task": "Accruals · marketing",
+          "owner": "AK",
+          "step": "FD approval",
+          "status": "Drafted",
+          "tone": "draft"
+        },
+        {
+          "task": "Flux commentary · P&L",
+          "owner": "PS",
+          "step": "CFO review",
+          "status": "Waiting",
+          "tone": "wait"
+        }
+      ],
+      "note": "Illustrative view. Columns, steps and names follow your own close."
+    },
+    "calculator": {
+      "eyebrow": "What a faster close is worth",
+      "heading": "How much time is your close costing you?",
+      "headingAccent": "Run your numbers.",
+      "sub": "Set the sliders to reflect your close today and the close you are aiming for.",
+      "daysLabel": "Days your close takes today",
+      "targetLabel": "Days you are aiming for",
+      "peopleLabel": "People working on the close",
+      "resultIntro": "Reaching your target would give your team back roughly",
+      "yearLabel": "person-days a year",
+      "monthLabel": "person-days every month",
+      "soonerLabel": "days sooner to final numbers",
+      "cta": {
+        "label": "See it on our books",
+        "href": "/#book"
+      },
+      "note": "A simple estimate: (days today − target days) × people × 12. It is not a Selona result; your outcome depends on your close."
+    },
+    "deployment": {
+      "eyebrow": "Deployment",
+      "heading": "One context layer.",
+      "headingAccent": "Three ways to run it.",
+      "sub": "Selona learns your chart of accounts, entities, rules and review practices once. Move between deployment models as you grow, without rebuilding a thing.",
+      "bestForLabel": "Best for",
+      "options": [
+        {
+          "tag": "Cloud",
+          "name": "Platform",
+          "body": "A shared context library, ready-made close skills and a cost optimiser that keeps AI spend within budget.",
+          "bestFor": "fractional CFOs and mid-size finance teams",
+          "badge": "",
+          "highlighted": false
+        },
+        {
+          "tag": "On-prem · Hybrid",
+          "name": "AI in a Box",
+          "body": "The AI infrastructure runs on premise, inside your network. A frontier model can stand by as backup, with cloud as failover.",
+          "bestFor": "audit firms and regulated teams",
+          "badge": "Most private",
+          "highlighted": true
+        },
+        {
+          "tag": "Managed · 2-year",
+          "name": "Platform + engineers",
+          "body": "Forward-deployed engineers embed with your finance team to build the workflows unique to your business.",
+          "bestFor": "enterprise finance and outsourcing providers",
+          "badge": "",
+          "highlighted": false
+        }
+      ]
+    },
+    "compare": {
+      "eyebrow": "How Selona compares",
+      "heading": "Keep your ERP and your rules.",
+      "headingAccent": "Choose where the AI runs.",
+      "columns": [
+        "Cloud close tools",
+        "ERP replacements",
+        "Selona"
+      ],
+      "rows": [
+        {
+          "label": "Where the AI runs",
+          "cells": [
+            "Vendor cloud",
+            "Vendor cloud",
+            "Selona's cloud or on premise, your choice"
+          ]
+        },
+        {
+          "label": "Keeps your ERP and Excel",
+          "cells": [
+            "Yes",
+            "No, you migrate",
+            "Yes"
+          ]
+        },
+        {
+          "label": "Learns your own rules",
+          "cells": [
+            "Configured per tool",
+            "Rebuilt in the new system",
+            "Learns your Excel logic and keeps it"
+          ]
+        },
+        {
+          "label": "How you pay",
+          "cells": [
+            "Per-entity subscription",
+            "Full platform licence",
+            "Annual licence, sized to your entities"
+          ]
+        }
+      ],
+      "note": "Based on the public positioning of close and ERP vendors."
+    },
+    "audiences": {
+      "eyebrow": "Who it's for",
+      "heading": "For the team that closes the books,",
+      "headingAccent": "and the firm that does it for them.",
+      "items": [
+        {
+          "name": "Finance teams",
+          "body": "For CFOs and controllers at companies with $40M–$2B in revenue. Begin with one entity's monthly close, then extend to further entities, quarter-end and consolidation.",
+          "points": [
+            "Single or multi-entity close",
+            "Month-end and quarter-end",
+            "Board pack and variance commentary from the same run"
+          ],
+          "link": {
+            "label": "Book a walkthrough for your team →",
+            "href": "/#book"
+          },
+          "highlighted": false
+        },
+        {
+          "name": "Accounting firms",
+          "body": "Run every client's close from a single place, on Selona's cloud or on premise. Each client's context remains fully separate.",
+          "points": [
+            "First 25 client entities included",
+            "Audit-ready evidence pack for every client",
+            "Roll out across your practice, client by client"
+          ],
+          "link": {
+            "label": "Talk to us about your firm →",
+            "href": "/#book"
+          },
+          "highlighted": true
+        }
+      ]
+    },
+    "control": {
+      "eyebrow": "Security and control",
+      "heading": "Numbers you can defend",
+      "headingAccent": "to your auditor.",
+      "items": [
+        {
+          "name": "Cloud or on premise",
+          "body": "Run on Selona's cloud, or on premise with AI in a Box so the AI sits on hardware you control."
+        },
+        {
+          "name": "Every number has a source",
+          "body": "Each line in the close pack links back to the ledger entry or file it came from."
+        },
+        {
+          "name": "A person approves",
+          "body": "Breaks and journals wait for sign-off, and the approval trail is kept with the evidence."
+        },
+        {
+          "name": "Your rules, versioned",
+          "body": "Context and Excel logic are versioned, so you can see exactly which rules shaped each month."
+        }
+      ],
+      "certifications": "[Add certifications and the security overview here once formally documented]",
+      "link": {
+        "label": "Request security documentation →",
+        "href": "/#book"
+      }
+    },
+    "proof": {
+      "eyebrow": "From finance leaders using Selona",
+      "quotes": [
+        {
+          "quote": "“I don't have to pay premium dollars to auditors anymore.”",
+          "attribution": "CFO, enterprise pilot · [Name, company and result once approved]"
+        },
+        {
+          "quote": "“I can expand beyond my traditional CFO role into operations too.”",
+          "attribution": "Fractional CFO, early user · [Name once approved]"
+        }
+      ],
+      "stats": [
+        {
+          "value": "2,500+",
+          "label": "CFOs in our UK community"
+        },
+        {
+          "value": "2 weeks",
+          "label": "to your first deliverable"
+        }
+      ],
+      "builtBefore": "Built in London by finance and AI operators from",
+      "builtNames": "Capgemini, Deutsche Bank, Revolut and American Express",
+      "builtAfter": ", combining deep finance expertise with production-grade AI engineering."
+    },
+    "book": {
+      "heading": "Make next month's close",
+      "headingAccent": "a faster one.",
+      "body": "Show us one close. We will map it, build your context and deliver your first result within two weeks, with no migration and no disruption.",
+      "altLead": "Prefer to see it first?",
+      "webinar": {
+        "label": "Join the monthly CFO webinar",
+        "href": "/#book"
+      },
+      "emailLead": "· or email",
+      "email": "info@selona.ai",
+      "form": {
+        "name": "Name",
+        "email": "Work email",
+        "emailPlaceholder": "you@company.com",
+        "role": "I'm a",
+        "roles": [
+          "CFO or controller",
+          "Fractional CFO",
+          "Accounting or audit firm",
+          "Other"
+        ],
+        "erp": "Main ERP",
+        "erps": [
+          "Xero",
+          "NetSuite",
+          "SAP",
+          "Sage",
+          "Zoho",
+          "Mostly Excel",
+          "Other"
+        ],
+        "submit": "Book a close walkthrough",
+        "sending": "Sending…",
+        "invalid": "Please add your name and a valid work email.",
+        "error": "Something went wrong. Please email us at",
+        "successTitle": "Thank you. We'll be in touch shortly.",
+        "successBody": "A member of the Selona team will email you to arrange a time."
+      }
+    },
+    "questions": {
+      "heading": "Questions finance leaders ask us",
+      "items": [
+        {
+          "q": "Where does the AI run?",
+          "a": "Your choice: on Selona's cloud, or on premise with AI in a Box. [Confirm exactly what, if anything, reaches the backup model or cloud failover.]"
+        },
+        {
+          "q": "Which systems does Selona connect to?",
+          "a": "Your ERP (Xero, NetSuite, SAP, Sage and others), your CRM such as HubSpot, communication tools including Slack, Gmail, Outlook and Granola, and Excel, plus bank files and PDFs. You keep your ERP."
+        },
+        {
+          "q": "What does setup involve?",
+          "a": "We build your context: entities, chart of accounts, Excel rules and review steps. Your first deliverable arrives within two weeks."
+        },
+        {
+          "q": "Who checks the AI's work?",
+          "a": "Your team does. Only genuine breaks reach a person, and every journal waits for approval, with the evidence linked."
+        },
+        {
+          "q": "Can an accounting firm run it across clients?",
+          "a": "Yes. The firm plan includes the first 25 client entities, and each client keeps its own context."
         }
       ]
     }

@@ -1,33 +1,45 @@
-import { Hero } from "@/components/home/Hero";
-import { CredibilityStrip } from "@/components/home/CredibilityStrip";
-import { ProductShowcase } from "@/components/home/ProductShowcase";
-import { Problems } from "@/components/home/Problems";
-import { ControlMechanism } from "@/components/home/ControlMechanism";
-import { WorkflowProof } from "@/components/home/WorkflowProof";
-import { FinanceLayers } from "@/components/home/FinanceLayers";
-import { UseCases } from "@/components/home/UseCases";
-import { TrustSection } from "@/components/home/TrustSection";
-import { PrivateBeta } from "@/components/home/PrivateBeta";
-import { CtaBand } from "@/components/home/CtaBand";
-import { Faq } from "@/components/Faq";
 import { getContent } from "@/lib/content";
+import {
+  Ask,
+  Audiences,
+  Book,
+  Calculator,
+  Capabilities,
+  Compare,
+  Control,
+  Deployment,
+  How,
+  Integrations,
+  Problem,
+  Proof,
+  Questions,
+  Top,
+  Why,
+  YourWay,
+} from "@/components/signal/sections";
 
+// Homepage 2.0, from Rahul's "Signal" design. Every word comes from content/defaults.json
+// (home.*), so it stays editable in the editor and through the Claude connector.
 export default async function Home() {
-  const c = await getContent();
+  const { home } = await getContent();
   return (
-    <>
-      <Hero hero={c.home.hero} />
-      <CredibilityStrip />
-      <ProductShowcase showcase={c.home.showcase} />
-      <Problems />
-      <ControlMechanism />
-      <WorkflowProof />
-      <FinanceLayers />
-      <UseCases />
-      <TrustSection />
-      <PrivateBeta />
-      <CtaBand />
-      <Faq faq={c.shared.faq} email={c.shared.contact.email} enquiriesLabel={c.shared.contact.enquiriesLabel} />
-    </>
+    <div className="sg">
+      <Top top={home.top} />
+      <Integrations s={home.integrations} />
+      <Ask s={home.ask} />
+      <Problem s={home.problem} />
+      <Why s={home.why} />
+      <How s={home.how} />
+      <Capabilities s={home.capabilities} />
+      <YourWay s={home.yourWay} />
+      <Calculator s={home.calculator} />
+      <Deployment s={home.deployment} />
+      <Compare s={home.compare} />
+      <Audiences s={home.audiences} />
+      <Control s={home.control} />
+      <Proof s={home.proof} />
+      <Book s={home.book} />
+      <Questions s={home.questions} />
+    </div>
   );
 }

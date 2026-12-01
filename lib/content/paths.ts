@@ -1,5 +1,5 @@
 // Helpers shared by the site, the editor and the Claude connector.
-// A content "key" is a dotted path into the content object, e.g. "home.problems.items.2.name".
+// A content "key" is a dotted path into the content object, e.g. "home.problem.stats.2.value".
 import defaults from "@/content/defaults.json";
 
 export type Content = typeof defaults;
@@ -125,9 +125,29 @@ const WORDS: Record<string, string> = {
   bookingLink: "Booking link", code: "Error code", columns: "Columns", tagline: "Tagline", bottomLine: "Last line", brand: "Logo",
   mobileLinks: "Extra menu links on phones", inputs: "Inputs", outputs: "Outputs", layer: "Control layer parts", controls: "Controls",
   models: "Model names", modelFlex: "Model choice text", feedback: "Feedback", surfaceLabel: "Card label", surfaceTitle: "Card title",
+  // Homepage 2.0
+  header: "Top menu", siteFooter: "Bottom of the page", webinar: "Webinar link", copyright: "Copyright line",
+  top: "Top of the page", headlineAccent: "Big headline (coloured part)", headingAccent: "Heading (coloured part)",
+  proofPoints: "Small points under the buttons", demo: "Live close example", promptLabel: "Request label", prompts: "Example requests",
+  runLabel: "Run button", runningLabel: "Run button while running", rerunLabel: "Run button when finished", period: "Close name",
+  ready: "Before running", inProgress: "While running", complete: "When finished", company: "Company name", badge: "Badge",
+  queued: "Step waiting", working: "Step running", done: "Step finished", detail: "Details", integrations: "Integrations",
+  groups: "Groups", desc: "Description", tools: "Tools", more: "'More' tag", ask: "See it think", answerLabel: "Answer label",
+  rows: "Rows", problem: "The problem", sources: "Sources", why: "Why Selona is different", how: "How it works",
+  lineOne: "First big line", lineTwo: "Second big line (coloured)", capabilities: "What Selona does", line: "Short line",
+  points: "Bullet points", chipLabel: "Dark strip text", chipStatus: "Dark strip status", yourWay: "Your close, your way",
+  views: "View buttons", tasks: "Example tasks", task: "Task", owner: "Owner", status: "Status", calculator: "Time calculator",
+  daysLabel: "First slider", targetLabel: "Second slider", peopleLabel: "Third slider", resultIntro: "Result introduction",
+  yearLabel: "Words after the yearly number", monthLabel: "Words after the monthly number", soonerLabel: "Words after the days number",
+  deployment: "Deployment", options: "Options", tag: "Small label", bestFor: "Best for", bestForLabel: "'Best for' words",
+  compare: "Comparison table", cells: "Cells", audiences: "Who it's for", link: "Link", control: "Security and control",
+  certifications: "Certifications note", proof: "Quotes and numbers", quotes: "Quotes", builtBefore: "'Built by' text (start)",
+  builtNames: "'Built by' company names", builtAfter: "'Built by' text (end)", book: "Book a walkthrough", altLead: "'Prefer to see it first' words",
+  emailLead: "'Or email' words", emailPlaceholder: "Email example text", erp: "ERP question", erps: "ERP choices",
+  successTitle: "After sending (heading)", successBody: "After sending (text)", error: "When sending fails", questions: "Questions and answers",
 };
 
-/** Plain-words name for a key, for people: "home.problems.items.2.name" → "Home page › The problem › List › item 3 › Name". */
+/** Plain-words name for a key, for people: "home.problem.stats.2.value" → "Home page › The problem › Numbers › item 3 › Number". */
 export function describeKey(key: string) {
   const parts = key.split(".");
   return parts

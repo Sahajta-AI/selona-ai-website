@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
-import { CtaBand } from "@/components/home/CtaBand";
+import { CtaBand } from "@/components/CtaBand";
 import { getContent } from "@/lib/content";
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -21,7 +21,7 @@ export async function CtaBand() {
         </Reveal>
         <Reveal className="flex flex-wrap items-center justify-center gap-3">
           <PrimaryButton href="/contact">{cta.primary}</PrimaryButton>
-          <SecondaryButton href="/#control-layer" className="text-white">
+          <SecondaryButton href="/#how" className="text-white">
             {cta.secondary}
           </SecondaryButton>
         </Reveal>

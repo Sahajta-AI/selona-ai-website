@@ -9,9 +9,9 @@ type Form = Content["home"]["book"]["form"] & { nameError?: string; emailError?:
 type Status = "idle" | "sending" | "error" | "sent";
 type Bad = { name: boolean; email: boolean };
 
-// Same endpoint and recipient as the earlier site: formsubmit.co relays the
-// request to the Selona inbox.
-const FORM_RECIPIENT = "info@selona.ai";
+// Same endpoint and recipient as the live site's contact form, whose FormSubmit
+// activation is already done: formsubmit.co relays the request to this inbox.
+const FORM_RECIPIENT = "rahul@selona.ai";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function check(el: HTMLFormElement): Bad {

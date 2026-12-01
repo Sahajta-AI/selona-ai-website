@@ -13,6 +13,19 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: { absolute: meta.title }, description: meta.description };
 }
 
+// The questions section as FAQ structured data, for search and answer engines.
+function faqSchema(items: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((it) => ({
+      "@type": "Question",
+      name: it.q,
+      acceptedAnswer: { "@type": "Answer", text: it.a },
+    })),
+  };
+}
+
 // Homepage 3.0: Rahul's content and structure, Selona's colours, the water ball
 // from the July site. Every word comes from content/defaults.json (home.*), so it
 // stays editable in the editor and through the Claude connector.
@@ -37,6 +50,12 @@ export default async function Home() {
       <Proof s={home.proof} />
       <Book s={home.book} />
       <Questions s={home.questions} />
+      {editing ? null : (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(home.questions.items)).replace(/</g, "\\u003c") }}
+        />
+      )}
       {editing ? null : <V3Motion />}
     </div>
   );

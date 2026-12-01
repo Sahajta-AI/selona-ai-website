@@ -194,7 +194,7 @@ export function Book({ s }: { s: Home["book"] }) {
             </a>
           </p>
         </div>
-        <div className="c-book-side" data-r="view">
+        <div className="c-book-side">
           <div className="c-book-card">
             <BookForm form={s.form} email={s.email} note={s.privacyLine} />
           </div>
@@ -206,11 +206,10 @@ export function Book({ s }: { s: Home["book"] }) {
             <BallKnockout film="white" className="c-book-knock" />
             <video
               data-ambient
-              autoPlay
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               poster="/brand/selona-ball-white-poster.webp"
               aria-hidden
               tabIndex={-1}

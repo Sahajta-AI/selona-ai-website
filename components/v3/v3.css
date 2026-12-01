@@ -487,8 +487,14 @@
   }
 }
 .v3-in {
-  animation: v3Rise 0.8s var(--ease-out) backwards;
-  animation-delay: calc(var(--i, 0) * 70ms + 60ms);
+  animation: v3Rise 0.6s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 50ms + 40ms);
+}
+/* Sections that in-page links focus (V3Motion) take focus without a ring;
+   the ring stays for the controls inside them. */
+.v3 section[tabindex="-1"]:focus,
+.v3 main[tabindex="-1"]:focus {
+  outline: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

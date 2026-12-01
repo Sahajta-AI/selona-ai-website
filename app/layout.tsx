@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Inter, Inter_Tight, Instrument_Serif, JetBrains_Mono, Newsreader, Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { getContent, getContentVersion } from "@/lib/content";
@@ -20,6 +20,18 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"], display: "swap" });
+
+// Homepage 3.0 type: an editorial display serif for headings, a quiet grotesk
+// for reading and interface, and a mono kept for codes inside product views.
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  axes: ["opsz"],
+  style: ["normal"],
+  display: "swap",
+});
+const hanken = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin"], display: "swap" });
+const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
 const satoshi = localFont({
   variable: "--font-satoshi",
@@ -49,7 +61,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${interTight.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${satoshi.variable} h-full antialiased`}
+      className={`${inter.variable} ${interTight.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${satoshi.variable} ${newsreader.variable} ${hanken.variable} ${plexMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {children}

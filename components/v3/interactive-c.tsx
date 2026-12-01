@@ -9,8 +9,6 @@ type Form = Content["home"]["book"]["form"] & { nameError?: string; emailError?:
 type Status = "idle" | "sending" | "error" | "sent";
 type Bad = { name: boolean; email: boolean };
 
-// formsubmit.co relays the request to the Selona inbox, which the founders share.
-const FORM_RECIPIENT = "info@selona.ai";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function check(el: HTMLFormElement): Bad {
@@ -81,27 +79,22 @@ export function BookForm({ form, email, note }: { form: Form; email: string; not
     }
     const data = new FormData(el);
     const payload = {
-      _subject: "Selona close walkthrough request",
-      _template: "table",
-      _captcha: "false",
-      _replyto: String(data.get("email") || "").trim(),
-      Name: String(data.get("name") || "").trim(),
-      "Work email": String(data.get("email") || "").trim(),
-      Role: String(data.get("role") || ""),
-      "Main ERP": String(data.get("erp") || ""),
+      name: String(data.get("name") || "").trim(),
+      email: String(data.get("email") || "").trim(),
+      role: String(data.get("role") || ""),
+      erp: String(data.get("erp") || ""),
     };
     setStatus("sending");
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${FORM_RECIPIENT}`, {
+      // app/api/enquiry saves the request and emails it to info@selona.ai;
+      // only its ok flag means the email went out.
+      const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
       });
-      // FormSubmit answers 200 even when it has not delivered (for example a
-      // form whose inbox has not clicked "Activate Form" yet): only its
-      // success flag means the email went out.
-      const out = (await res.json().catch(() => null)) as { success?: string | boolean } | null;
-      if (!res.ok || String(out?.success) !== "true") throw new Error(String(res.status));
+      const out = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+      if (!res.ok || out?.ok !== true) throw new Error(String(res.status));
       setLockH(el.offsetHeight);
       setStatus("sent");
     } catch {

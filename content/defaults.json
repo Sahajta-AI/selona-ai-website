@@ -174,7 +174,7 @@
             "text": "Close November for all three entities and build the board pack"
           }
         ],
-        "runLabel": "See it on your books",
+        "runLabel": "Run the close",
         "runningLabel": "Running…",
         "rerunLabel": "Run it again",
         "period": "November close",
@@ -766,7 +766,7 @@
         "name": "Name",
         "email": "Work email",
         "emailPlaceholder": "you@company.com",
-        "role": "I’m a",
+        "role": "Your role",
         "roles": [
           "CFO or controller",
           "Fractional CFO",

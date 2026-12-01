@@ -183,7 +183,7 @@
         ],
         "runLabel": "Run the close",
         "period": "November close",
-        "complete": "Complete",
+        "complete": "Ready for review",
         "company": "Acme Group Ltd · 3 entities",
         "badge": "Private deployment",
         "steps": [
@@ -205,7 +205,7 @@
           {
             "name": "Report",
             "detail": "Close pack, variance notes, audit evidence",
-            "done": "Ready"
+            "done": "Draft ready"
           }
         ],
         "note": "Illustrative product view"

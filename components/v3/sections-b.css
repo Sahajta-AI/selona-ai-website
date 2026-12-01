@@ -32,106 +32,93 @@
 }
 
 /* ================================================================== */
-/* 06 Capabilities: an editorial grid, a hairline over each part       */
+/* 06 Capabilities: six parts of the close as editorial rows           */
 /* ================================================================== */
-/* The space between rows is each part's bottom margin, not a row gap: a
-   subgrid would carry the gap in between its own four rows. */
+/* One part per row: its name in the display serif with the one-line
+   promise under it on the left, what it does on the right. The same quiet
+   row grammar the page uses for Security, here on paper. */
 .b-caps-grid {
-  --row-gap: 36px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  column-gap: 40px;
-  margin-bottom: calc(var(--row-gap) * -1);
+  border-bottom: 1px solid var(--line);
 }
-@media (min-width: 720px) {
-  .b-caps-grid {
-    --row-gap: 56px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1100px) {
-  .b-caps-grid {
-    --row-gap: 64px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 48px;
-  }
-}
-
-/* Each part is a subgrid of four rows (title, line, points, the one table),
-   so titles, lines and lists start on shared lines across a row. */
 .b-cap {
   display: grid;
-  grid-row: span 4;
-  grid-template-rows: subgrid;
-  row-gap: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "title"
+    "line"
+    "points"
+    "extra";
   align-content: start;
-  margin-bottom: var(--row-gap);
-  padding: 28px 0 0;
-  background: none;
-  border: 0;
+  padding: 28px 0 32px;
   border-top: 1px solid var(--line);
-  border-radius: 0;
-  box-shadow: none;
+}
+@media (min-width: 900px) {
+  .b-cap {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas:
+      "title points"
+      "line points"
+      ". extra";
+    grid-template-rows: auto 1fr auto;
+    column-gap: 48px;
+    padding: 36px 0 40px;
+  }
 }
 .b-cap-title {
-  font-family: var(--f-ui);
-  font-size: clamp(19px, 1.4vw, 21px);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.012em;
+  grid-area: title;
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   color: var(--ink);
   text-wrap: balance;
 }
 .b-cap-line {
-  margin-top: 8px;
+  grid-area: line;
+  margin: 10px 0 0;
+  max-width: 28em;
   font-size: 16px;
   line-height: 1.55;
   color: var(--muted);
   text-wrap: pretty;
 }
 .b-cap-points {
+  grid-area: points;
   list-style: none;
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  margin: 18px 0 0;
+  margin: 20px 0 0;
   padding: 0;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--ink-2);
 }
 .b-cap-points > li {
-  position: relative;
-  padding-left: 18px;
+  padding: 11px 0;
   text-wrap: pretty;
 }
-/* A short dash, not a tick */
-.b-cap-points > li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.75em;
-  width: 8px;
-  height: 1px;
-  background: #b4bcc8;
+.b-cap-points > li + li {
+  border-top: 1px solid var(--line);
 }
-@media (max-width: 719px) {
-  .b-cap {
-    padding-top: 24px;
-  }
-  .b-cap-line {
+.b-cap-points > li:first-child {
+  padding-top: 0;
+}
+.b-cap-points > li:last-child {
+  padding-bottom: 0;
+}
+@media (min-width: 900px) {
+  .b-cap-points {
     margin-top: 6px;
   }
-  .b-cap-points {
-    gap: 4px;
-    margin-top: 12px;
-    font-size: 14.5px;
-    line-height: 1.45;
-  }
+}
+.b-cap > .b-recon {
+  grid-area: extra;
 }
 
 .b-caps .b-note {
-  margin-top: 40px;
+  margin-top: 28px;
 }
 
 /* Reconciliation's table: a few lines as the product lists them */
@@ -1065,10 +1052,7 @@
 .b-dep {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--paper);
-  overflow: hidden;
+  border-block: 1px solid var(--line);
 }
 @media (min-width: 860px) {
   .b-dep {
@@ -1177,11 +1161,6 @@
   fill: #5d6878;
   stroke: none;
 }
-.dg-label {
-  font-family: var(--f-ui);
-  font-size: 12.5px;
-  fill: var(--ink-2);
-}
 .dg-box {
   fill: #ffffff;
   stroke: #5d6878;
@@ -1238,12 +1217,12 @@
   color: var(--muted);
 }
 .b-dep-name {
-  margin-top: 8px;
-  font-family: var(--f-ui);
-  font-size: clamp(19px, 1.4vw, 21px);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.012em;
+  margin-top: 10px;
+  font-family: var(--f-display);
+  font-size: clamp(28px, 2.6vw, 36px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   color: var(--ink);
   text-wrap: balance;
 }

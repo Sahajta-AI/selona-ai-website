@@ -69,7 +69,7 @@
   font-size: 17px;
   line-height: 1.6;
   color: var(--ink);
-  background: var(--canvas);
+  background: var(--paper);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -115,10 +115,11 @@
 .v3-section--tight {
   padding-block: clamp(64px, 7vw, 96px);
 }
+/* One light ground for the whole page (white paper) and one dark (night):
+   light sections that meet are parted by a hairline, not a change of colour.
+   .v3-tint is kept as a name only, so older markup still reads as paper. */
 .v3-tint {
-  background: var(--tint);
-  /* The lighter grey drops under 4.5:1 on tint; small text there uses muted */
-  --subtle: var(--muted);
+  background: var(--paper);
 }
 .v3-paper {
   background: var(--paper);
@@ -127,7 +128,8 @@
   background: var(--night);
   color: var(--night-text);
 }
-.v3-rule-top {
+.v3-rule-top,
+.v3-section:not(.v3-night) + .v3-section:not(.v3-night) {
   border-top: 1px solid var(--line);
 }
 .v3-night.v3-rule-top {

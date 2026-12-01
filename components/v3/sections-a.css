@@ -564,8 +564,8 @@
     margin-top: 42px;
   }
 }
-/* Quieter figures than #problem's, set as the first column of a list, so the
-   two sections don't make the same big-number move twice in a row */
+/* Text-led: the figures sit in the grotesk as the first column of a list, so
+   the page doesn't repeat #problem's big-number move straight after it */
 .a-why-stat {
   display: grid;
   grid-template-columns: 80px minmax(0, 1fr);
@@ -582,12 +582,11 @@
   }
 }
 .a-why-value {
-  font-family: var(--f-display);
-  font-variation-settings: "opsz" 72;
-  font-weight: 400;
-  font-size: clamp(36px, 3vw, 44px);
-  line-height: 1;
-  letter-spacing: -0.025em;
+  font-family: var(--f-ui);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   font-variant-numeric: lining-nums tabular-nums;
   color: var(--night-text);
 }
@@ -645,11 +644,10 @@
 }
 
 /* The four steps. Phones: a numbered list, the number hanging in the margin.
-   From 900px: one hairline with a small ink dot where each step starts, the
-   number set quietly in front of the step's name. */
+   From 900px: four columns, each under its own hairline, the number set
+   quietly in front of the step's name. No drawn line, no dots. */
 .a-how-steps {
   --a-how-gap: 36px;
-  --a-how-dot: 7px;
   position: relative;
   list-style: none;
   margin: clamp(56px, 7vw, 104px) 0 0;
@@ -660,9 +658,6 @@
 .a-how-step {
   position: relative;
   padding-left: 34px;
-}
-.a-how-node {
-  display: none;
 }
 .a-how-n {
   position: absolute;
@@ -683,16 +678,8 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .a-how-step {
-    padding-left: 0;
-  }
-  .a-how-node {
-    position: relative;
-    z-index: 1;
-    display: block;
-    width: var(--a-how-dot);
-    height: var(--a-how-dot);
-    border-radius: 50%;
-    background: var(--ink-2);
+    padding: 22px 0 0;
+    border-top: 1px solid var(--line);
   }
   .a-how-n {
     position: static;
@@ -700,37 +687,8 @@
     min-width: 1.15em;
     margin-right: 0.35em;
   }
-  .a-how-name {
-    margin-top: 26px;
-  }
   .a-how-body {
     margin-top: 10px;
     padding-right: 8px;
   }
-  /* One thin line from the first dot to the last */
-  .a-how-steps::before {
-    content: "";
-    position: absolute;
-    top: calc(var(--a-how-dot) / 2 - 0.5px);
-    left: 0;
-    right: calc((100% - 3 * var(--a-how-gap)) / 4 - var(--a-how-dot));
-    height: 1px;
-    background: #d3d9e2;
-    transform-origin: left center;
-  }
-}
-/* It draws once, left to right, as the steps arrive (the steps' own reveal) */
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .v3-motion .a-how-steps.v3-pre::before {
-    transform: scaleX(0);
-  }
-  .v3-motion .a-how-steps.v3-pre.v3-on::before {
-    transform: none;
-    transition: transform 1.4s var(--a-ease) 0.2s;
-  }
-}
-/* "Pause motion": the line is simply there */
-.v3[data-still] .a-how-steps::before {
-  transform: none;
-  transition: none;
 }

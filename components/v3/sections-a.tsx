@@ -122,7 +122,6 @@ export function How({ s }: { s: Home["how"] }) {
         <ol className="a-how-steps" data-r>
           {s.steps.map((st, i) => (
             <li key={i} className="a-how-step">
-              <span className="a-how-node" aria-hidden="true" />
               <h3 className="v3-h3 a-how-name">
                 <span className="a-how-n" aria-hidden="true">
                   {i + 1}

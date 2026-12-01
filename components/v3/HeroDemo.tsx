@@ -9,14 +9,14 @@ type Demo = Content["home"]["top"]["demo"];
 // is a reconciliation, the accruals request is an adjustment, the board pack is
 // the report at the end of the close.
 const FOCUS = [1, 2, 3];
-// How each step's result reads: Reconcile goes to a person ("3 to review"),
-// Adjust is drafted for sign-off, the others are done.
-const TONE = ["done", "review", "active", "done"] as const;
+// How each step's result reads: Pull is done, Reconcile goes to a person
+// ("3 to review"), Adjust and Report are drafts waiting for sign-off.
+const TONE = ["done", "review", "active", "active"] as const;
 
 // The product window under the hero: a request on the left, the finished close
 // on the right. Nothing runs by itself: it is a still view of the software.
-// When the visitor picks a request (or presses the button), the step it is
-// about is highlighted and the results fade in once, together.
+// When the visitor picks a request (or presses the button), the one change is
+// the highlight moving to the step that request is about.
 export function HeroDemo({ demo }: { demo: Demo }) {
   const [pick, setPick] = useState(0);
   const [said, setSaid] = useState("");
@@ -52,19 +52,6 @@ export function HeroDemo({ demo }: { demo: Demo }) {
     const el = list.current;
     if (!el) return;
     const still = holdStill();
-    // The one change: the results column fades in again, all rows at once.
-    if (!still) {
-      el.querySelectorAll<HTMLElement>(".v3-demo-status").forEach((s) => {
-        s.getAnimations().forEach((a) => a.cancel());
-        s.animate(
-          [
-            { opacity: 0, transform: "translateY(4px)" },
-            { opacity: 1, transform: "none" },
-          ],
-          { duration: 400, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-        );
-      });
-    }
     // On phones the steps sit below the request: keep the result in sight.
     const r = el.getBoundingClientRect();
     if (r.bottom > window.innerHeight - 8 || r.top < 0) {

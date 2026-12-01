@@ -250,25 +250,8 @@
   justify-content: center;
   color: var(--ink-2);
 }
-.v3-hero-points li {
-  position: relative;
-  padding: 0 14px;
-}
-.v3-hero-points li:first-child {
-  padding-left: 0;
-}
-.v3-hero-points li:last-child {
-  padding-right: 0;
-}
-.v3-hero-points li + li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 1px;
-  height: 12px;
-  margin-top: -6px;
-  background: var(--line-2);
+.v3-hero-points {
+  gap: 4px 28px;
 }
 .v3-hero-proof {
   display: flex;
@@ -423,6 +406,10 @@
   gap: 7px;
   font-size: 13px;
   color: var(--ink-2);
+}
+/* The close is run and waiting on people: the state reads as review, not done */
+.v3-demo-state .v3-demo-dot {
+  background: var(--st-review);
 }
 .v3-demo-dot {
   flex: none;
@@ -696,13 +683,7 @@
     flex-direction: column;
     gap: 2px;
   }
-  .v3-hero-points li {
-    padding: 0;
-  }
-  .v3-hero-points li + li::before {
-    display: none;
-  }
-  .v3-hero-runs {
+    .v3-hero-runs {
     flex-direction: column;
     gap: 10px;
   }

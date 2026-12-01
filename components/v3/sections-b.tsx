@@ -9,7 +9,7 @@ type Home = Content["home"];
 const plain = (t: string) => t.replace(/[​-‍⁠-⁤﻿]/g, "").trim();
 
 /* ------------------------------------------------------------------ */
-/* 06 Capabilities: the six parts of the close, set as an editorial grid */
+/* 06 Capabilities: the six parts of the close, set as editorial rows   */
 /* ------------------------------------------------------------------ */
 
 type Item = Home["capabilities"]["items"][number];
@@ -167,14 +167,9 @@ function kinds(options: Home["deployment"]["options"]): Kind[] {
   return options.map((o) => (o.highlighted ? "box" : (rest.shift() ?? "cloud")));
 }
 
-// The first part of a tag ("On-prem · Hybrid" -> "On-prem"), and what follows
-// a "+" in a name ("Platform + engineers" -> "engineers"). Used only as small
-// labels on the figures; nothing new is written.
+// The first part of a tag ("On-prem · Hybrid" -> "On-prem"), used only as the
+// small labels either side of the network edge; nothing new is written.
 const firstPart = (t: string) => plain(t).split("·")[0]?.trim() ?? "";
-const plusPart = (t: string) => {
-  const m = /\+\s*(.+)$/.exec(plain(t));
-  return m ? m[1] : "";
-};
 
 // Every figure is drawn 1:1 in a 260 x 170 box. The line at y = 80 is the edge
 // of the customer's network: the shaded band below it (drawn in CSS across all
@@ -197,7 +192,7 @@ function Port({ x }: { x: number }) {
   return <circle className="dg-port" cx={x} cy={EDGE} r="2.75" />;
 }
 
-function DepFigure({ kind, id, label }: { kind: Kind; id: string; label?: string }) {
+function DepFigure({ kind, id }: { kind: Kind; id: string }) {
   const g = `b-sph-${id}`;
   return (
     <svg className="dg" width="260" height={FIG_H} viewBox={`0 0 260 ${FIG_H}`} aria-hidden="true" focusable="false">
@@ -219,14 +214,7 @@ function DepFigure({ kind, id, label }: { kind: Kind; id: string; label?: string
         </>
       ) : null}
 
-      {kind === "team" && label ? (
-        <>
-          <circle className="dg-end dg-end--solid" cx="130" cy="122" r="3" />
-          <text className="dg-label" x="130" y="146" textAnchor="middle">
-            {label}
-          </text>
-        </>
-      ) : null}
+      {kind === "team" ? <circle className="dg-end dg-end--solid" cx="130" cy="122" r="3" /> : null}
 
       {kind === "box" ? (
         <>
@@ -265,7 +253,7 @@ export function Deployment({ s }: { s: Home["deployment"] }) {
                     {inside}
                   </span>
                 ) : null}
-                <DepFigure kind={k[i]} id={`dep-${i}`} label={k[i] === "team" ? plusPart(o.name) : undefined} />
+                <DepFigure kind={k[i]} id={`dep-${i}`} />
               </div>
               <div className="b-dep-body">
                 <p className="b-dep-top">

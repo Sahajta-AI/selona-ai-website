@@ -182,16 +182,10 @@
           }
         ],
         "runLabel": "Run the close",
-        "runningLabel": "Running…",
-        "rerunLabel": "Run it again",
         "period": "November close",
-        "ready": "Ready",
-        "inProgress": "In progress",
         "complete": "Complete",
         "company": "Acme Group Ltd · 3 entities",
         "badge": "Private deployment",
-        "queued": "Queued",
-        "working": "Working…",
         "steps": [
           {
             "name": "Pull",

@@ -166,6 +166,30 @@
   height: 20px;
   background: var(--line-2);
 }
+.v3-hero-runs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 26px;
+}
+.v3-hero-tools {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+.v3-hero-tools li {
+  display: flex;
+  color: #34425a;
+}
+@media (max-width: 560px) {
+  .v3-hero-tools {
+    gap: 12px 22px;
+  }
+}
 @media (max-width: 760px) {
   .v3-hero-strip-rule {
     display: none;

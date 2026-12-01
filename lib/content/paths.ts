@@ -128,7 +128,7 @@ const WORDS: Record<string, string> = {
   // Homepage 2.0
   header: "Top menu", siteFooter: "Bottom of the page", webinar: "Webinar link", copyright: "Copyright line",
   top: "Top of the page", headlineAccent: "Big headline (coloured part)", headingAccent: "Heading (coloured part)",
-  proofPoints: "Small points under the buttons", demo: "Live close example", promptLabel: "Request label", prompts: "Example requests",
+  proofPoints: "Small points under the buttons", runsOn: "Label before the ERP names under the top section", demo: "Live close example", promptLabel: "Request label", prompts: "Example requests",
   runLabel: "Run button", runningLabel: "Run button while running", rerunLabel: "Run button when finished", period: "Close name",
   ready: "Before running", inProgress: "While running", complete: "When finished", company: "Company name", badge: "Badge",
   queued: "Step waiting", working: "Step running", done: "Step finished", detail: "Details", integrations: "Integrations",

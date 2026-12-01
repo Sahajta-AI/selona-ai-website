@@ -1,15 +1,18 @@
 import type { Content } from "@/lib/content/paths";
 import { Arrow } from "./parts";
 import { HeroDemo } from "./HeroDemo";
+import { ToolLogo } from "./ToolMark";
 
 type Top = Content["home"]["top"];
 type Proof = Content["home"]["proof"];
+type Integrations = Content["home"]["integrations"];
 
 // Opening of the page. The water ball from the July site sits on the right in
 // Selona blue, its ripples running out under the ledger crosses. The product
 // window rises out of the water below it.
-export function Hero({ top, proof }: { top: Top; proof: Proof }) {
+export function Hero({ top, proof, integrations }: { top: Top; proof: Proof; integrations: Integrations }) {
   const community = proof.stats[0];
+  const erp = integrations.groups[0];
   return (
     <section id="top" className="v3-hero" aria-labelledby="v3-hero-title">
       <div aria-hidden="true" className="v3-hero-crosses v3-crosses" />
@@ -63,18 +66,27 @@ export function Hero({ top, proof }: { top: Top; proof: Proof }) {
 
       <div className="v3-wrap v3-in" style={{ ["--i" as string]: 5 }}>
         <div className="v3-hero-strip">
+          {erp ? (
+            <div className="v3-hero-runs">
+              <p className="v3-label">{top.runsOn}</p>
+              <ul className="v3-hero-tools">
+                {erp.tools.map((t, i) => (
+                  <li key={i}>
+                    <ToolLogo name={t} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          <span className="v3-hero-strip-rule" aria-hidden="true" />
           {community ? (
-            <p>
+            <p className="v3-hero-community">
               <strong className="v3-hero-strip-num" data-count>
                 {community.value}
               </strong>{" "}
               {community.label}
             </p>
           ) : null}
-          <span className="v3-hero-strip-rule" aria-hidden="true" />
-          <p>
-            {proof.builtBefore} <strong>{proof.builtNames}</strong>
-          </p>
         </div>
       </div>
 

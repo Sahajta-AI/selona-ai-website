@@ -157,6 +157,7 @@
         "Keep your ERP",
         "A person signs off every break"
       ],
+      "runsOn": "Runs on",
       "demo": {
         "promptLabel": "Tell Selona what to close",
         "prompts": [

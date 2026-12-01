@@ -56,7 +56,6 @@
   line-height: 1.6;
   color: var(--ink);
   background: var(--canvas);
-  font-variant-numeric: tabular-nums;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -66,6 +65,13 @@
   .v3-chrome {
     --gutter: 32px;
   }
+}
+
+/* Figures that line up: tabular numbers only where numbers align (Inter's
+   tabular set also widens hyphens, so prose keeps proportional figures) */
+.v3 :where(.v3-stat, .v3-mono, .v3-label, table, output, [data-count]),
+.v3-chrome :where(.v3-mono, .v3-label) {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Tailwind preflight makes controls inherit the page line height */
@@ -615,6 +621,28 @@
   .v3-lift:hover {
     transform: none;
   }
+}
+
+/* Tool logos in "works with" rows */
+.v3-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-display);
+  font-size: 15.5px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.v3-tool-mark {
+  display: block;
+  flex: none;
+}
+.v3-tool--type {
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
 }
 
 /* Visually hidden, still read by screen readers */

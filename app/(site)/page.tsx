@@ -21,7 +21,7 @@ export default async function Home() {
   const editing = await isEditing();
   return (
     <div className="v3">
-      <Hero top={home.top} proof={home.proof} />
+      <Hero top={home.top} proof={home.proof} integrations={home.integrations} />
       <Integrations s={home.integrations} />
       <Ask s={home.ask} />
       <Problem s={home.problem} />

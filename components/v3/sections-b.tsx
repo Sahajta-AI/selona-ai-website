@@ -1,11 +1,10 @@
 import type { Content } from "@/lib/content/paths";
-import { Marks, SectionHead } from "./parts";
+import { SectionHead } from "./parts";
 import { CloseCalculator, CloseScreen } from "./interactive-b";
 import "./sections-b.css";
 
 type Home = Content["home"];
 
-const pad = (i: number) => String(i + 1).padStart(2, "0");
 // In the editor every text carries invisible markers; strip them only to read a value's meaning.
 const plain = (t: string) => t.replace(/[​-‍⁠-⁤﻿]/g, "").trim();
 
@@ -28,18 +27,25 @@ function broadTiles(items: Home["capabilities"]["items"]) {
   ]);
 }
 
-const MX_COLS = 13;
-const MX_CELLS = MX_COLS * 11;
-const MX_FLAGS = new Set([30, 74, 115]);
+// The state dot of a record, read from its status text: amber when a person
+// has to look at it, blue while work is under way, green when done, grey otherwise.
+type Tone = "review" | "progress" | "done" | "info";
+function recordTone(status: string): Tone {
+  const t = plain(status);
+  if (/\d+\s+of\s+\d+/i.test(t)) return "progress";
+  if (/review|approv|break|timing|mismatch/i.test(t)) return "review";
+  if (/\b(done|matched|posted|complete|reconciled)\b/i.test(t)) return "done";
+  return "info";
+}
+
+const MX_COLS = 14;
+const MX_CELLS = MX_COLS * 9;
+const MX_FLAGS = new Set([31, 66, 103]);
 function MatchField() {
   return (
     <div className="b-mx" aria-hidden="true">
       {Array.from({ length: MX_CELLS }, (_, k) => (
-        <span
-          key={k}
-          data-flag={MX_FLAGS.has(k) || undefined}
-          style={{ ["--k" as string]: (k % MX_COLS) + Math.floor(k / MX_COLS) }}
-        />
+        <span key={k} data-flag={MX_FLAGS.has(k) || undefined} />
       ))}
     </div>
   );
@@ -61,12 +67,7 @@ function ClosePlan() {
   return (
     <div className="b-plan" aria-hidden="true">
       {PLAN.map((b, k) => (
-        <span
-          key={k}
-          className="b-plan-bar"
-          data-st={b.st}
-          style={{ gridColumn: `${b.s + 1} / span ${b.w}`, ["--k" as string]: k }}
-        />
+        <span key={k} className="b-plan-bar" data-st={b.st} style={{ gridColumn: `${b.s + 1} / span ${b.w}` }} />
       ))}
       <span className="b-plan-today" />
     </div>
@@ -78,28 +79,25 @@ export function Capabilities({ s }: { s: Home["capabilities"] }) {
   return (
     <section id="capabilities" className="v3-section b-caps">
       <div className="v3-wrap">
-        <SectionHead n="06" eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} lead={s.sub} />
-        <div className="b-caps-grid" data-rg>
+        <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} lead={s.sub} />
+        <div className="b-caps-grid" data-r>
           {s.items.map((c, i) => {
             const pic = broad.get(i);
             return (
-              <article key={i} className={`b-cap b-lift${pic ? " b-cap--wide" : ""}`}>
-                <p className="b-cap-n" aria-hidden="true">
-                  {pad(i)}
-                </p>
+              <article key={i} className={`b-cap${pic ? " b-cap--wide" : ""}`}>
                 <h3 className="b-cap-title">{c.title}</h3>
                 <p className="b-cap-line">{c.line}</p>
-                <ul className="v3-ticks b-cap-points">
+                <ul className="b-cap-points">
                   {c.points.map((p, j) => (
                     <li key={j}>{p}</li>
                   ))}
                 </ul>
-                <div className="b-cap-viz">
+                <div className="b-cap-foot">
                   {pic ? <div className="b-cap-pic">{pic === "match" ? <MatchField /> : <ClosePlan />}</div> : null}
-                  <p className="b-chip">
-                    <span className="b-chip-label">{c.chipLabel}</span>
-                    <span className="b-chip-status">
-                      <span className="b-chip-dot" aria-hidden="true" />
+                  <p className="b-rec">
+                    <span className="b-rec-label">{c.chipLabel}</span>
+                    <span className="b-rec-status" data-tone={recordTone(c.chipStatus)}>
+                      <span className="b-dot" aria-hidden="true" />
                       {c.chipStatus}
                     </span>
                   </p>
@@ -124,18 +122,16 @@ export function YourWay({ s }: { s: Home["yourWay"] }) {
   return (
     <section id="yourway" className="v3-section v3-paper v3-rule-top b-yw">
       <div className="v3-wrap">
-        <SectionHead n="07" eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} lead={s.sub} />
+        <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} lead={s.sub} />
         <div className="b-yw-grid">
-          <ul className="v3-ticks b-yw-points" data-rg>
+          <ul className="b-yw-points" data-rg>
             {s.points.map((p, i) => (
               <li key={i}>{p}</li>
             ))}
           </ul>
-          <div className="b-yw-screen">
+          <div className="b-yw-screen" data-r>
             <CloseScreen s={s} />
-            <p className="v3-small b-note" data-r>
-              {s.note}
-            </p>
+            <p className="b-note b-yw-note">{s.note}</p>
           </div>
         </div>
       </div>
@@ -150,9 +146,8 @@ export function YourWay({ s }: { s: Home["yourWay"] }) {
 export function Calculator({ s }: { s: Home["calculator"] }) {
   return (
     <section id="calc" className="v3-section v3-night b-calc-sec">
-      <div aria-hidden="true" className="b-calc-crosses v3-crosses v3-crosses--night" />
       <div className="v3-wrap">
-        <SectionHead n="08" eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} serif lead={s.sub} />
+        <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} lead={s.sub} />
         <CloseCalculator s={s} />
       </div>
     </section>
@@ -164,112 +159,111 @@ export function Calculator({ s }: { s: Home["calculator"] }) {
 /* ------------------------------------------------------------------ */
 
 type Kind = "cloud" | "box" | "team";
-// The night card is the box on premise; the others are the cloud platform and
-// the platform with engineers, in the order the content gives them.
+// The highlighted option is the box on premise; the others are the cloud
+// platform and the platform with engineers, in the order the content gives them.
 function kinds(options: Home["deployment"]["options"]): Kind[] {
   const rest: Kind[] = ["cloud", "team"];
   return options.map((o) => (o.highlighted ? "box" : (rest.shift() ?? "cloud")));
 }
 
-/** Small system glyphs: the ledger (ERP, drawn as a database) and a sheet (Excel). */
+// Every figure is drawn 1:1 in a 260 x 196 box. The line at y = 92 is the edge
+// of the customer's network: the shaded band below it (drawn in CSS across all
+// three columns) is inside. Your ledger and your workbooks always sit inside.
+const EDGE = 92;
+const SYS_Y = 146;
+
+/** The ledger (ERP), drawn as a database. */
 function Ledger({ x, y }: { x: number; y: number }) {
   return (
-    <g transform={`translate(${x - 17} ${y - 18})`}>
-      <path className="dg-node" d="M0.5 5.5v25c0 2.8 7.4 5 16.5 5s16.5-2.2 16.5-5v-25" />
-      <ellipse className="dg-node dg-top" cx="17" cy="5.5" rx="16.5" ry="5" />
-      <path className="dg-ink" d="M0.5 14c0 2.8 7.4 5 16.5 5s16.5-2.2 16.5-5M0.5 22.5c0 2.8 7.4 5 16.5 5s16.5-2.2 16.5-5" />
+    <g className="dg-sys" transform={`translate(${x - 15} ${y - 17})`}>
+      <path d="M0.5 5v24c0 2.6 6.5 4.5 14.5 4.5S29.5 31.6 29.5 29V5" />
+      <ellipse cx="15" cy="5" rx="14.5" ry="4.5" />
+      <path className="dg-sys-in" d="M0.5 13c0 2.6 6.5 4.5 14.5 4.5S29.5 15.6 29.5 13M0.5 21c0 2.6 6.5 4.5 14.5 4.5S29.5 23.6 29.5 21" />
     </g>
   );
 }
+/** A workbook (Excel). */
 function Sheet({ x, y }: { x: number; y: number }) {
   return (
-    <g transform={`translate(${x - 20} ${y - 16})`}>
-      <rect className="dg-node" x="0.5" y="0.5" width="39" height="31" rx="5" />
-      <path className="dg-top" d="M1 5.5a4.5 4.5 0 0 1 4.5-4.5h29a4.5 4.5 0 0 1 4.5 4.5V10H1z" />
-      <path className="dg-ink" d="M1 10.5h38M1 20.5h38M13.5 10.5V31M26.5 10.5V31" />
+    <g className="dg-sys" transform={`translate(${x - 18} ${y - 14})`}>
+      <rect x="0.5" y="0.5" width="35" height="27" rx="4" />
+      <path className="dg-sys-in" d="M0.5 9h35M0.5 18h35M12.5 9v18.5M24 9v18.5" />
     </g>
   );
 }
-/** The AI: a small Selona sphere with a soft halo. */
+/** The AI: a small white glass sphere, like the ball at the top of the page. */
 function Sphere({ x, y, id, r = 11 }: { x: number; y: number; id: string; r?: number }) {
   return (
     <g>
-      <circle className="dg-halo" cx={x} cy={y} r={r + 10} />
-      <circle className="dg-pulse" cx={x} cy={y} r={r + 10} />
-      <circle cx={x} cy={y} r={r} fill={`url(#${id})`} />
+      <ellipse className="dg-shadow" cx={x} cy={y + r + 3} rx={r * 0.8} ry="1.8" />
+      <circle cx={x} cy={y} r={r} fill={`url(#${id})`} className="dg-sphere" />
+      <ellipse cx={x - r * 0.32} cy={y - r * 0.4} rx={r * 0.38} ry={r * 0.24} fill="#ffffff" opacity="0.95" />
     </g>
   );
 }
 function Person({ x, y }: { x: number; y: number }) {
   return (
     <g className="dg-person">
-      <circle cx={x} cy={y - 6} r="4.5" />
-      <path d={`M${x - 8.5} ${y + 9}a8.5 8.5 0 0 1 17 0`} />
+      <circle cx={x} cy={y - 7} r="4.25" />
+      <path d={`M${x - 8} ${y + 8.5}a8 8 0 0 1 16 0`} />
     </g>
   );
 }
+/** Where a line passes through the network edge. */
+function Port({ x }: { x: number }) {
+  return <circle className="dg-port" cx={x} cy={EDGE} r="2.75" />;
+}
 
-// One column of the map, drawn 1:1 in a 260 x 240 box. The network perimeter
-// runs at y = 120; everything below it is inside the customer's network.
-function DepFigure({ kind, id, closed }: { kind: Kind; id: string; closed: boolean }) {
+function DepFigure({ kind, id }: { kind: Kind; id: string }) {
   const g = `b-sph-${id}`;
   return (
-    <svg className="dg" viewBox="0 0 260 240" aria-hidden="true" focusable="false">
+    <svg className="dg" width="260" height="196" viewBox="0 0 260 196" aria-hidden="true" focusable="false">
       <defs>
-        <radialGradient id={g} cx="0.38" cy="0.32" r="0.75">
-          <stop offset="0" stopColor="#eaf4ff" />
-          <stop offset="0.35" stopColor="#8cc4ff" />
-          <stop offset="0.75" stopColor="#1d6fe8" />
-          <stop offset="1" stopColor="#0c3f96" />
+        <radialGradient id={g} cx="0.4" cy="0.34" r="0.72">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.55" stopColor="#f2f4f7" />
+          <stop offset="1" stopColor="#c6ceda" />
         </radialGradient>
       </defs>
-      {closed ? <rect className="dg-net" x="6.5" y="120.5" width="247" height="113" rx="14" /> : null}
 
-      {kind === "cloud" ? (
+      {kind === "cloud" || kind === "team" ? (
         <>
-          <rect className="dg-cloud" x="64" y="26" width="132" height="64" rx="32" />
-          <path className="dg-link" d="M44 165C44 146 130 152 130 132V74" />
-          <path className="dg-link" d="M216 167C216 146 130 152 130 132" />
-          <path className="dg-flow" d="M44 165C44 146 130 152 130 132V74" />
-          <path className="dg-flow dg-flow--2" d="M216 167C216 146 130 152 130 132V74" />
-          <circle className="dg-port" cx="130" cy="120.5" r="3.5" />
-          <Sphere x={130} y={58} id={g} />
+          <rect className="dg-cloud" x="88.5" y="22.5" width="83" height="46" rx="23" />
+          <path className="dg-link" d={`M${kind === "team" ? 48 : 60} ${SYS_Y - 18}V116a8 8 0 0 1 8 -8H122a8 8 0 0 0 8 -8V69`} />
+          <path className="dg-link" d={`M${kind === "team" ? 212 : 200} ${SYS_Y - 15}V116a8 8 0 0 0 -8 -8H138a8 8 0 0 1 -8 -8`} />
+          <Port x={130} />
+          <Sphere x={130} y={45} id={g} />
         </>
       ) : null}
 
-      {kind === "box" ? (
+      {kind === "cloud" ? (
         <>
-          <path className="dg-standby" d="M130 158V66" />
-          <circle className="dg-port" cx="130" cy="120.5" r="3.5" />
-          <circle className="dg-ghost" cx="130" cy="50" r="14" />
-          <circle className="dg-ghost-core" cx="130" cy="50" r="4" />
-          <path className="dg-link" d="M61 184H98M162 184H196" />
-          <path className="dg-flow" d="M61 184H98" />
-          <path className="dg-flow dg-flow--2" d="M196 184H162" />
-          <rect className="dg-box" x="98.5" y="158.5" width="63" height="51" rx="11" />
-          <Sphere x={130} y={184} id={g} r={10} />
-          <g className="dg-lock" transform="translate(155 152)">
-            <circle cx="6" cy="6" r="9" />
-            <rect x="2.5" y="5" width="7" height="5.5" rx="1.2" />
-            <path d="M4 5V3.6a2 2 0 0 1 4 0V5" />
-          </g>
+          <Ledger x={60} y={SYS_Y} />
+          <Sheet x={200} y={SYS_Y} />
         </>
       ) : null}
 
       {kind === "team" ? (
         <>
-          <path className="dg-link" d="M61 184H112M148 184H196" />
-          <path className="dg-flow" d="M61 184H112" />
-          <path className="dg-flow dg-flow--2" d="M196 184H148" />
-          <path className="dg-tie" d="M98 156L117 172M162 156L143 172" />
-          <Person x={92} y={146} />
-          <Person x={168} y={146} />
-          <Sphere x={130} y={184} id={g} />
+          <Ledger x={48} y={SYS_Y} />
+          <Sheet x={212} y={SYS_Y} />
+          <Person x={113} y={SYS_Y + 2} />
+          <Person x={147} y={SYS_Y + 2} />
         </>
       ) : null}
 
-      <Ledger x={44} y={184} />
-      <Sheet x={216} y={184} />
+      {kind === "box" ? (
+        <>
+          <circle className="dg-standby-node" cx="130" cy="45" r="9.5" />
+          <path className="dg-standby" d={`M130 55.5V${SYS_Y - 26}`} />
+          <Port x={130} />
+          <path className="dg-link" d={`M75 ${SYS_Y}H98M162 ${SYS_Y}H182`} />
+          <rect className="dg-box" x="98.5" y={SYS_Y - 25.5} width="63" height="51" rx="10" />
+          <Sphere x={130} y={SYS_Y - 1} id={g} r={10} />
+          <Ledger x={60} y={SYS_Y} />
+          <Sheet x={200} y={SYS_Y} />
+        </>
+      ) : null}
     </svg>
   );
 }
@@ -279,40 +273,22 @@ export function Deployment({ s }: { s: Home["deployment"] }) {
   return (
     <section id="deploy" className="v3-section b-dep-sec">
       <div className="v3-wrap">
-        <SectionHead n="09" eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} lead={s.sub} />
-
-        <div className="b-stage v3-marks" data-r aria-hidden="true">
-          <Marks corners={["tl", "tr", "bl", "br"]} />
-          <div className="b-stage-crosses v3-crosses" />
-          <svg className="b-stage-net" aria-hidden="true" focusable="false">
-            <rect x="0" y="0" width="100%" height="100%" rx="16" />
-          </svg>
-          <div className="b-stage-cols">
-            {s.options.map((o, i) => (
-              <div key={i} className={`b-stage-col${o.highlighted ? " is-hl" : ""}`}>
-                <DepFigure kind={k[i]} id={`stage-${i}`} closed={false} />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="b-dep-grid" data-rg>
+        <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} lead={s.sub} />
+        <div className="b-dep" data-r>
           {s.options.map((o, i) => (
-            <article key={i} className={`b-dep b-lift${o.highlighted ? " b-dep--hl" : ""}`}>
+            <article key={i} className={`b-dep-col${o.highlighted ? " is-hl" : ""}`} style={{ ["--edge" as string]: `${EDGE}px` }}>
               <div className="b-dep-fig">
-                <div className="b-dep-fig-crosses v3-crosses" aria-hidden="true" />
-                <DepFigure kind={k[i]} id={`card-${i}`} closed />
+                <DepFigure kind={k[i]} id={`dep-${i}`} />
               </div>
               <div className="b-dep-body">
-                <div className="b-dep-top">
-                  <p className="b-dep-tag">{o.tag}</p>
+                <p className="b-dep-top">
+                  <span className="b-dep-tag">{o.tag}</span>
                   {plain(o.badge) ? <span className="b-dep-badge">{o.badge}</span> : null}
-                </div>
+                </p>
                 <h3 className="b-dep-name">{o.name}</h3>
                 <p className="b-dep-text">{o.body}</p>
                 <p className="b-dep-best">
-                  <span className="b-dep-best-label">{s.bestForLabel}</span>
-                  <span className="b-dep-best-text">{o.bestFor}</span>
+                  <span className="b-dep-best-label">{s.bestForLabel}</span> <span className="b-dep-best-text">{o.bestFor}</span>
                 </p>
               </div>
             </article>
@@ -340,8 +316,9 @@ export function Compare({ s }: { s: Home["compare"] }) {
   return (
     <section id="compare" className="v3-section v3-paper v3-rule-top b-cmp-sec">
       <div className="v3-wrap">
-        <SectionHead n="10" eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} />
+        <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} />
         <div className="b-cmp" data-r>
+          {/* Explicit roles keep the table a table when phones restack its rows. */}
           <table className="b-cmp-table" role="table">
             <colgroup>
               <col className="b-cmp-c0" />
@@ -354,7 +331,6 @@ export function Compare({ s }: { s: Home["compare"] }) {
                 <td className="b-cmp-corner" aria-hidden="true" />
                 {s.columns.map((c, i) => (
                   <th key={i} scope="col" role="columnheader" className={i === last ? "is-us" : undefined}>
-                    {i === last ? <span className="b-cmp-mark" aria-hidden="true" /> : null}
                     {c}
                   </th>
                 ))}
@@ -371,7 +347,6 @@ export function Compare({ s }: { s: Home["compare"] }) {
                     return (
                       <td key={ci} role="cell" className={ci === last ? "is-us" : undefined}>
                         <span className="b-cmp-col" aria-hidden="true">
-                          {ci === last ? <span className="b-cmp-mark" /> : null}
                           {s.columns[ci]}
                         </span>
                         <span className="b-cmp-val">

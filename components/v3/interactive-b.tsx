@@ -2,14 +2,14 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import type { Content } from "@/lib/content/paths";
-import { Arrow, Marks } from "./parts";
 
 type Home = Content["home"];
 type YourWay = Home["yourWay"];
 type Task = YourWay["tasks"][number];
 
 // In the editor every text carries invisible markers. They are stripped only to
-// compare values (who owns a task, which tone it has), never for what is shown.
+// compare values (who owns a task, which tone it has, which entity it is for),
+// never for what is shown.
 const plain = (t: string) => t.replace(/[​-‍⁠-⁤﻿]/g, "").trim();
 
 /* ------------------------------------------------------------------ */
@@ -21,9 +21,17 @@ const TONES = ["wait", "draft", "break", "done"] as const;
 type Tone = (typeof TONES)[number];
 const toneOf = (t: string): Tone => ((TONES as readonly string[]).includes(t) ? (t as Tone) : "wait");
 
-// Each view arranges the same tasks differently: the controller's table, one
-// person's checklist, a board by status, and a list grouped by owner.
-const LAYOUTS = ["table", "mine", "board", "owners"] as const;
+// Each tab arranges the same tasks its own way, in the order the views are
+// named: the controller's table, one person's checklist, the tasks grouped by
+// entity, and a board by status (the view a team would set up for itself).
+const LAYOUTS = ["table", "mine", "entities", "board"] as const;
+
+// The entity is what follows the "·" in a task ("Bank reconciliation · UK").
+function entityOf(task: string) {
+  const t = plain(task);
+  const at = t.lastIndexOf("·");
+  return at < 0 ? "" : t.slice(at + 1).trim();
+}
 
 function Avatar({ who }: { who: string }) {
   let h = 0;
@@ -34,7 +42,7 @@ function Avatar({ who }: { who: string }) {
 function Status({ t }: { t: Task }) {
   return (
     <span className="b-st" data-tone={toneOf(t.tone)}>
-      <span className="b-st-dot" aria-hidden="true" />
+      <span className="b-dot" aria-hidden="true" />
       {t.status}
     </span>
   );
@@ -47,8 +55,6 @@ export function CloseScreen({ s }: { s: YourWay }) {
   const tasks = s.tasks;
   const total = tasks.length;
   const done = tasks.filter((t) => toneOf(t.tone) === "done").length;
-  const order = (t: Task) => TONES.indexOf(toneOf(t.tone));
-  const progress = [...tasks].sort((a, b) => order(b) - order(a));
 
   function onKey(e: KeyboardEvent<HTMLDivElement>) {
     const n = s.views.length;
@@ -64,10 +70,9 @@ export function CloseScreen({ s }: { s: YourWay }) {
   }
 
   return (
-    <div className="b-screen v3-marks" data-r>
-      <Marks corners={["tl", "tr", "bl", "br"]} />
-      <div className="b-screen-bar">
-        <div className="b-seg" role="tablist" aria-label={s.eyebrow} onKeyDown={onKey}>
+    <div className="b-app">
+      <div className="b-app-bar">
+        <div className="b-tabs" role="tablist" aria-label={s.eyebrow} onKeyDown={onKey}>
           {s.views.map((v, i) => (
             <button
               key={i}
@@ -80,38 +85,32 @@ export function CloseScreen({ s }: { s: YourWay }) {
               aria-selected={i === view}
               aria-controls="b-view-panel"
               tabIndex={i === view ? 0 : -1}
-              className={`b-seg-btn${i === s.views.length - 1 && s.views.length > 2 ? " is-add" : ""}`}
+              className="b-tab"
               onClick={() => setView(i)}
             >
               {v}
             </button>
           ))}
         </div>
-        <div className="b-screen-progress" aria-hidden="true">
-          <span className="b-prog">
-            {progress.map((t, i) => (
-              <span key={i} data-tone={toneOf(t.tone)} />
-            ))}
-          </span>
-          <span className="b-prog-n">
+        <div className="b-app-progress" aria-hidden="true">
+          <span className="b-app-meter" style={{ ["--p" as string]: total ? done / total : 0 } as CSSProperties} />
+          <span className="b-app-count">
             {done}/{total}
           </span>
         </div>
       </div>
 
-      <div id="b-view-panel" role="tabpanel" aria-labelledby={`b-view-tab-${view}`} className="b-screen-body" data-layout={layout}>
-        <div key={view} className="b-screen-view">
+      <div id="b-view-panel" role="tabpanel" tabIndex={0} aria-labelledby={`b-view-tab-${view}`} className="b-app-body">
+        <div key={view} className="b-app-view">
           {layout === "table" ? <TableView s={s} /> : null}
           {layout === "mine" ? <MineView tasks={tasks} /> : null}
+          {layout === "entities" ? <EntitiesView tasks={tasks} /> : null}
           {layout === "board" ? <BoardView tasks={tasks} /> : null}
-          {layout === "owners" ? <OwnersView tasks={tasks} /> : null}
         </div>
       </div>
     </div>
   );
 }
-
-const rowStyle = (i: number) => ({ ["--i" as string]: i }) as CSSProperties;
 
 function TableView({ s }: { s: YourWay }) {
   // Explicit roles keep the table a table when narrow screens restack its rows.
@@ -135,7 +134,7 @@ function TableView({ s }: { s: YourWay }) {
       </thead>
       <tbody role="rowgroup">
         {s.tasks.map((t, i) => (
-          <tr key={i} role="row" className="b-in" style={rowStyle(i)}>
+          <tr key={i} role="row">
             <th scope="row" role="rowheader" className="b-tbl-task">
               {t.task}
             </th>
@@ -155,29 +154,67 @@ function TableView({ s }: { s: YourWay }) {
   );
 }
 
+function Row({ t, check = false, owner = false }: { t: Task; check?: boolean; owner?: boolean }) {
+  return (
+    <li className={`b-li${check ? " b-li--check" : ""}`} data-tone={toneOf(t.tone)}>
+      {check ? <span className="b-check" aria-hidden="true" /> : null}
+      <span className="b-li-main">
+        <span className="b-li-task">{t.task}</span>
+        <span className="b-li-step">{t.step}</span>
+      </span>
+      {owner ? <Avatar who={t.owner} /> : null}
+      <Status t={t} />
+    </li>
+  );
+}
+
 function MineView({ tasks }: { tasks: Task[] }) {
   const me = tasks[0]?.owner ?? "";
   const mine = tasks.filter((t) => plain(t.owner) === plain(me));
   return (
-    <div className="b-mine">
-      <p className="b-group-head b-in" style={rowStyle(0)}>
+    <div className="b-group">
+      <p className="b-group-head">
         <Avatar who={me} />
         <span className="b-count" aria-hidden="true">
-          {mine.length}/{tasks.length}
+          {mine.length}
         </span>
       </p>
       <ul className="b-list">
         {mine.map((t, i) => (
-          <li key={i} className="b-li b-in" data-tone={toneOf(t.tone)} style={rowStyle(i + 1)}>
-            <span className="b-check" aria-hidden="true" />
-            <span className="b-li-main">
-              <span className="b-li-task">{t.task}</span>
-              <span className="b-li-step">{t.step}</span>
-            </span>
-            <Status t={t} />
-          </li>
+          <Row key={i} t={t} check />
         ))}
       </ul>
+    </div>
+  );
+}
+
+function EntitiesView({ tasks }: { tasks: Task[] }) {
+  const groups: { name: string; items: Task[] }[] = [];
+  for (const t of tasks) {
+    const name = entityOf(t.task);
+    const g = groups.find((x) => x.name === name);
+    if (g) g.items.push(t);
+    else groups.push({ name, items: [t] });
+  }
+  return (
+    <div className="b-groups">
+      {groups.map((g, gi) => (
+        <div key={gi} className="b-group">
+          {g.name ? (
+            <p className="b-group-head">
+              <span className="b-group-name">{g.name}</span>
+              <span className="b-count" aria-hidden="true">
+                {g.items.length}
+              </span>
+            </p>
+          ) : null}
+          <ul className="b-list">
+            {g.items.map((t, i) => (
+              <Row key={i} t={t} owner />
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }
@@ -186,8 +223,8 @@ function BoardView({ tasks }: { tasks: Task[] }) {
   const cols = TONES.map((tone) => ({ tone, items: tasks.filter((t) => toneOf(t.tone) === tone) })).filter((c) => c.items.length);
   return (
     <ul className="b-board">
-      {cols.map((c, ci) => (
-        <li key={c.tone} className="b-col b-in" style={rowStyle(ci)}>
+      {cols.map((c) => (
+        <li key={c.tone} className="b-col">
           <p className="b-col-head">
             <Status t={c.items[0]} />
             <span className="b-count" aria-hidden="true">
@@ -212,67 +249,15 @@ function BoardView({ tasks }: { tasks: Task[] }) {
   );
 }
 
-function OwnersView({ tasks }: { tasks: Task[] }) {
-  const groups: { who: string; items: Task[] }[] = [];
-  for (const t of tasks) {
-    const g = groups.find((x) => plain(x.who) === plain(t.owner));
-    if (g) g.items.push(t);
-    else groups.push({ who: t.owner, items: [t] });
-  }
-  let n = 0;
-  return (
-    <div className="b-owners">
-      {groups.map((g, gi) => (
-        <div key={gi} className="b-group">
-          <span className="b-group-av b-in" style={rowStyle(n)}>
-            <Avatar who={g.who} />
-          </span>
-          <ul className="b-list">
-            {g.items.map((t, i) => (
-              <li key={i} className="b-li b-in" data-tone={toneOf(t.tone)} style={rowStyle(n++)}>
-                <span className="b-li-main">
-                  <span className="b-li-task">{t.task}</span>
-                  <span className="b-li-step">{t.step}</span>
-                </span>
-                <Status t={t} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* 08 Calculator: three sliders and the person-days they give back     */
 /* ------------------------------------------------------------------ */
 
 const fmt = (n: number) => n.toLocaleString("en-GB");
 
-/** A number that glides to its new value (instant with reduced motion). */
-function Tween({ value }: { value: number }) {
-  const [shown, setShown] = useState(value);
-  const from = useRef(value);
-  useEffect(() => {
-    const start = from.current;
-    if (start === value) return;
-    const dur = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 420;
-    const t0 = performance.now();
-    let raf = 0;
-    const step = (t: number) => {
-      const k = dur === 0 ? 1 : Math.min(1, (t - t0) / dur);
-      const eased = 1 - Math.pow(1 - k, 3);
-      const v = Math.round(start + (value - start) * eased);
-      from.current = v;
-      setShown(v);
-      if (k < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [value]);
-  return <>{fmt(shown)}</>;
-}
+const DAYS_MIN = 2;
+const DAYS_MAX = 15;
+const PEOPLE_MAX = 30;
 
 function Slider({
   id,
@@ -280,121 +265,120 @@ function Slider({
   value,
   min,
   max,
+  scaleMax = max,
   onChange,
 }: {
   id: string;
   label: string;
   value: number;
   min: number;
+  /** The highest value the visitor can pick now. */
   max: number;
+  /** The end of the drawn scale; the input only covers min..max of it. */
+  scaleMax?: number;
   onChange: (v: number) => void;
 }) {
-  const p = (value - min) / (max - min);
-  const ticks = max - min + 1;
+  const span = Math.max(1, scaleMax - min);
+  const style = {
+    ["--p" as string]: (value - min) / span,
+    ["--f" as string]: (max - min) / span,
+  } as CSSProperties;
   return (
     <div className="b-slider">
       <div className="b-slider-top">
         <label htmlFor={id} className="b-slider-label">
           {label}
         </label>
-        <output htmlFor={id} className="b-slider-val">
+        <span className="b-slider-val" aria-hidden="true">
           {value}
-        </output>
+        </span>
       </div>
-      <div className="b-range" style={{ ["--p" as string]: p } as CSSProperties}>
-        <div className="b-range-track" aria-hidden="true">
-          <span className="b-range-fill" />
-        </div>
-        <div className="b-range-ticks" aria-hidden="true">
-          {Array.from({ length: ticks }, (_, i) => (
-            <span key={i} data-on={min + i <= value} />
-          ))}
-        </div>
+      <div className="b-range" style={style}>
+        <span className="b-range-track" aria-hidden="true" />
+        <span className="b-range-open" aria-hidden="true" />
+        <span className="b-range-fill" aria-hidden="true" />
         <input id={id} type="range" min={min} max={max} step={1} value={value} onChange={(e) => onChange(Number(e.target.value))} />
       </div>
       <div className="b-range-scale" aria-hidden="true">
         <span>{min}</span>
-        <span>{max}</span>
+        <span>{scaleMax}</span>
       </div>
     </div>
   );
 }
 
+type Calc = { days: number; target: number; people: number };
+
 export function CloseCalculator({ s }: { s: Home["calculator"] }) {
-  const [days, setDays] = useState(7);
-  const [targetRaw, setTarget] = useState(2);
-  const [people, setPeople] = useState(4);
+  // One state: the target can never reach today's days, so the result is never 0.
+  const [c, setC] = useState<Calc>({ days: 8, target: 4, people: 5 });
   const [said, setSaid] = useState("");
   const touched = useRef(false);
 
-  const target = Math.min(targetRaw, days);
-  const sooner = Math.max(0, days - target);
-  const month = sooner * people;
+  const sooner = c.days - c.target;
+  const month = sooner * c.people;
   const year = month * 12;
 
-  // Screen readers hear the result once the visitor stops moving a slider.
+  // Screen readers hear one summary once the visitor stops moving a slider.
   useEffect(() => {
     if (!touched.current) return;
     const t = setTimeout(() => {
       setSaid(`${s.resultIntro} ${fmt(year)} ${s.yearLabel}. ${fmt(month)} ${s.monthLabel}. ${sooner} ${s.soonerLabel}.`);
-    }, 650);
+    }, 700);
     return () => clearTimeout(t);
   }, [year, month, sooner, s.resultIntro, s.yearLabel, s.monthLabel, s.soonerLabel]);
 
-  const set = (fn: (v: number) => void) => (v: number) => {
+  const update = (fn: (p: Calc, v: number) => Calc) => (v: number) => {
     touched.current = true;
-    fn(v);
+    setC((p) => fn(p, v));
   };
+  const setDays = update((p, v) => ({ ...p, days: v, target: Math.min(p.target, v - 1) }));
+  const setTarget = update((p, v) => ({ ...p, target: Math.max(1, Math.min(v, p.days - 1)) }));
+  const setPeople = update((p, v) => ({ ...p, people: v }));
 
   return (
-    <div className="b-calc v3-marks" data-r>
-      <Marks corners={["tl", "tr", "bl", "br"]} />
+    <div className="b-calc" data-r>
       <div className="b-calc-controls">
-        <Slider id="b-calc-days" label={s.daysLabel} value={days} min={2} max={15} onChange={set(setDays)} />
-        <Slider id="b-calc-target" label={s.targetLabel} value={target} min={1} max={10} onChange={set(setTarget)} />
-        <Slider id="b-calc-people" label={s.peopleLabel} value={people} min={1} max={25} onChange={set(setPeople)} />
+        <Slider id="b-calc-days" label={s.daysLabel} value={c.days} min={DAYS_MIN} max={DAYS_MAX} onChange={setDays} />
+        <Slider
+          id="b-calc-target"
+          label={s.targetLabel}
+          value={c.target}
+          min={1}
+          max={c.days - 1}
+          scaleMax={DAYS_MAX - 1}
+          onChange={setTarget}
+        />
+        <Slider id="b-calc-people" label={s.peopleLabel} value={c.people} min={1} max={PEOPLE_MAX} onChange={setPeople} />
       </div>
 
       <div className="b-calc-result">
         <p className="b-calc-intro">{s.resultIntro}</p>
         <p className="b-calc-big">
-          <span aria-hidden="true">
-            <Tween value={year} />
-          </span>
-          <span className="v3-sr">{fmt(year)}</span>
+          <span className="b-calc-num">{fmt(year)}</span>
+          <span className="b-calc-big-label">{s.yearLabel}</span>
         </p>
-        <p className="b-calc-big-label">{s.yearLabel}</p>
         <dl className="b-calc-sub">
           <div>
             <dt>{s.monthLabel}</dt>
-            <dd>
-              <span aria-hidden="true">
-                <Tween value={month} />
-              </span>
-              <span className="v3-sr">{fmt(month)}</span>
-            </dd>
+            <dd>{fmt(month)}</dd>
           </div>
           <div>
             <dt>{s.soonerLabel}</dt>
-            <dd>
-              <span aria-hidden="true">
-                <Tween value={sooner} />
-              </span>
-              <span className="v3-sr">{sooner}</span>
-            </dd>
+            <dd>{sooner}</dd>
           </div>
         </dl>
-        <div className="b-calc-cta">
-          <a href={s.cta.href} className="v3-btn v3-btn--lg">
-            {s.cta.label}
-            <Arrow />
-          </a>
-        </div>
-        <p className="b-calc-note">{s.note}</p>
-        <p className="v3-sr" aria-live="polite">
-          {said}
-        </p>
       </div>
+
+      <div className="b-calc-actions">
+        <a href={s.cta.href} className="v3-btn">
+          {s.cta.label}
+        </a>
+        <p className="b-calc-note">{s.note}</p>
+      </div>
+      <p className="v3-sr" aria-live="polite">
+        {said}
+      </p>
     </div>
   );
 }

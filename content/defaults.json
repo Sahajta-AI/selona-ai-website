@@ -375,7 +375,7 @@
       "stats": [
         {
           "value": "6.4",
-          "body": "days for the median close. The slowest quarter take more than ten.",
+          "body": "days for the median close. The slowest quartile takes more than ten.",
           "highlighted": false
         },
         {

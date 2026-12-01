@@ -237,7 +237,7 @@ export function HowSteps({ steps }: { steps: Steps }) {
       {steps.map((st, i) => {
         const state = run > i ? "done" : run === i ? "running" : "queued";
         return (
-          <li key={i} className="a-how-step" data-state={state} style={{ ["--k" as string]: i }}>
+          <li key={i} className="a-how-step" data-state={state}>
             <span className="a-how-node" aria-hidden="true">
               <span className="a-how-num">{pad(i + 1)}</span>
             </span>

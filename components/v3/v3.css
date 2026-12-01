@@ -103,6 +103,8 @@
 }
 .v3-tint {
   background: var(--tint);
+  /* The lighter grey drops under 4.5:1 on tint; small text there uses muted */
+  --subtle: var(--muted);
 }
 .v3-paper {
   background: var(--paper);
@@ -215,7 +217,7 @@
   color: var(--night-muted);
 }
 .v3-label--blue {
-  color: var(--blue);
+  color: var(--blue-press);
 }
 .v3-night .v3-label--blue {
   color: var(--sky);
@@ -239,7 +241,8 @@
   font-size: 12.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--blue);
+  /* Small blue text uses the pressed blue: AA on paper, canvas and tint */
+  color: var(--blue-press);
 }
 .v3-eyebrow-n {
   color: var(--subtle);
@@ -575,12 +578,14 @@
     opacity 0.6s var(--ease-out) var(--d, 0ms),
     transform 0.6s var(--ease-out) var(--d, 0ms);
 }
-.v3-motion section .v3-eyebrow::after {
-  transform: scaleX(0);
-  transition: transform 1s var(--ease-out) 0.15s;
-}
-.v3-motion section.v3-seen .v3-eyebrow::after {
-  transform: scaleX(1);
+@media (prefers-reduced-motion: no-preference) {
+  .v3-motion section .v3-eyebrow::after {
+    transform: scaleX(0);
+    transition: transform 1s var(--ease-out) 0.15s;
+  }
+  .v3-motion section.v3-seen .v3-eyebrow::after {
+    transform: scaleX(1);
+  }
 }
 /* Hero entrance plays on first paint, CSS only */
 @keyframes v3Rise {

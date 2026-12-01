@@ -163,6 +163,13 @@
 .v3-night .v3-accent {
   color: var(--sky);
 }
+/* Plain continuation of a heading: same face, quieter colour */
+.v3-cont {
+  color: #6b7484;
+}
+.v3-night .v3-cont {
+  color: #95a0b3;
+}
 .v3-lead {
   font-size: clamp(18px, 1.35vw, 20px);
   line-height: 1.55;
@@ -543,38 +550,24 @@
     box-shadow 0.35s var(--ease),
     border-color 0.35s var(--ease);
 }
-.v3-motion .v3-lift::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: -1;
-  opacity: 0;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(110, 182, 255, 0.14), transparent 60%);
-  transition: opacity 0.35s var(--ease);
-}
 @media (hover: hover) and (pointer: fine) {
   .v3-lift:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     box-shadow: var(--shadow-2);
-  }
-  .v3-motion .v3-lift:hover::after {
-    opacity: 1;
   }
 }
 
 /* ---------- Motion: scroll reveals (set up by V3Motion) ---------- */
 .v3-motion .v3-pre {
   opacity: 0.001;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 14px, 0);
 }
 .v3-motion .v3-on {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.8s var(--ease-out) var(--d, 0ms),
-    transform 0.9s var(--ease-out) var(--d, 0ms);
+    opacity 0.6s var(--ease-out) var(--d, 0ms),
+    transform 0.6s var(--ease-out) var(--d, 0ms);
 }
 .v3-motion section .v3-eyebrow::after {
   transform: scaleX(0);
@@ -587,7 +580,7 @@
 @keyframes v3Rise {
   from {
     opacity: 0.001;
-    transform: translate3d(0, 20px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
@@ -595,8 +588,8 @@
   }
 }
 .v3-in {
-  animation: v3Rise 1s var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 90ms + 80ms);
+  animation: v3Rise 0.8s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 60ms);
 }
 @keyframes v3Pulse {
   0%,

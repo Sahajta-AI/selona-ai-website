@@ -3,11 +3,13 @@ import { Arrow } from "./parts";
 import { HeroDemo } from "./HeroDemo";
 
 type Top = Content["home"]["top"];
+type Proof = Content["home"]["proof"];
 
 // Opening of the page. The water ball from the July site sits on the right in
 // Selona blue, its ripples running out under the ledger crosses. The product
 // window rises out of the water below it.
-export function Hero({ top }: { top: Top }) {
+export function Hero({ top, proof }: { top: Top; proof: Proof }) {
+  const community = proof.stats[0];
   return (
     <section id="top" className="v3-hero" aria-labelledby="v3-hero-title">
       <div aria-hidden="true" className="v3-hero-crosses v3-crosses" />
@@ -41,7 +43,7 @@ export function Hero({ top }: { top: Top }) {
         </div>
 
         <div className="v3-hero-ball" aria-hidden="true">
-          <div className="v3-hero-ball-drift" data-drift="1">
+          <div className="v3-hero-ball-layer">
             <video
               data-ambient
               autoPlay
@@ -59,7 +61,24 @@ export function Hero({ top }: { top: Top }) {
         </div>
       </div>
 
-      <div className="v3-wrap v3-hero-product v3-in" style={{ ["--i" as string]: 5 }}>
+      <div className="v3-wrap v3-in" style={{ ["--i" as string]: 5 }}>
+        <div className="v3-hero-strip">
+          {community ? (
+            <p>
+              <strong className="v3-hero-strip-num" data-count>
+                {community.value}
+              </strong>{" "}
+              {community.label}
+            </p>
+          ) : null}
+          <span className="v3-hero-strip-rule" aria-hidden="true" />
+          <p>
+            {proof.builtBefore} <strong>{proof.builtNames}</strong>
+          </p>
+        </div>
+      </div>
+
+      <div className="v3-wrap v3-hero-product v3-in" style={{ ["--i" as string]: 6 }}>
         <HeroDemo demo={top.demo} />
       </div>
     </section>

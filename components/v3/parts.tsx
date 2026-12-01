@@ -10,16 +10,22 @@ export function Eyebrow({ n, children }: { n?: string; children: ReactNode }) {
   );
 }
 
-/** A display heading: the plain part, then the serif italic accent. */
+/**
+ * A display heading: the plain part, then its continuation. The continuation is
+ * a quieter grey by default; the serif italic accent is kept for four moments on
+ * the page (hero, problem, calculator, closing call to action), pass `serif`.
+ */
 export function Heading({
   text,
   accent,
+  serif = false,
   as: Tag = "h2",
   className = "v3-h2",
   style,
 }: {
   text: string;
   accent?: string;
+  serif?: boolean;
   as?: "h1" | "h2" | "h3";
   className?: string;
   style?: CSSProperties;
@@ -30,7 +36,7 @@ export function Heading({
       {accent ? (
         <>
           {" "}
-          <span className="v3-accent">{accent}</span>
+          <span className={serif ? "v3-accent" : "v3-cont"}>{accent}</span>
         </>
       ) : null}
     </Tag>
@@ -43,6 +49,7 @@ export function SectionHead({
   eyebrow,
   heading,
   accent,
+  serif = false,
   lead,
   center = false,
   style,
@@ -51,6 +58,7 @@ export function SectionHead({
   eyebrow?: string;
   heading: string;
   accent?: string;
+  serif?: boolean;
   lead?: ReactNode;
   center?: boolean;
   style?: CSSProperties;
@@ -59,7 +67,7 @@ export function SectionHead({
     <div className={center ? "v3-head v3-head--center" : "v3-head"} style={style}>
       <div>
         {eyebrow ? <Eyebrow n={n}>{eyebrow}</Eyebrow> : null}
-        <Heading text={heading} accent={accent} />
+        <Heading text={heading} accent={accent} serif={serif} />
       </div>
       {lead ? (
         <p className="v3-lead" data-r>

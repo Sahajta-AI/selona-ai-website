@@ -28,7 +28,8 @@
   max-width: 660px;
 }
 .v3-hero-title {
-  margin-top: 26px;
+  margin-top: 24px;
+  font-size: clamp(44px, 6vw, 80px);
 }
 .v3-hero-line {
   display: block;
@@ -37,17 +38,17 @@
   padding-right: 0.06em; /* italic overhang */
 }
 .v3-hero-sub {
-  margin-top: 26px;
+  margin-top: 24px;
   max-width: 560px;
 }
 .v3-hero-ctas {
-  margin-top: 34px;
+  margin-top: 32px;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 .v3-hero-proof {
-  margin-top: 34px;
+  margin-top: 30px;
   padding: 0;
   list-style: none;
   display: flex;
@@ -91,11 +92,10 @@
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(249, 250, 252, 0.96) 42%, rgba(249, 250, 252, 0.6) 70%, rgba(249, 250, 252, 0) 100%);
 }
-.v3-hero-ball-drift {
+.v3-hero-ball-layer {
   position: absolute;
   inset: 0;
   mix-blend-mode: multiply;
-  will-change: transform;
 }
 .v3-hero-ball video {
   position: absolute;
@@ -133,11 +133,50 @@
   }
 }
 
+/* Proof strip: community size and the team's pedigree, right under the fold line */
+.v3-hero-strip {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(32px, 4vw, 48px);
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.v3-hero-strip p {
+  margin: 0;
+}
+.v3-hero-strip strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.v3-hero-strip-num {
+  font-family: var(--f-display);
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.v3-hero-strip-rule {
+  width: 1px;
+  height: 20px;
+  background: var(--line-2);
+}
+@media (max-width: 760px) {
+  .v3-hero-strip-rule {
+    display: none;
+  }
+}
+
 /* Product window */
 .v3-hero-product {
   position: relative;
   z-index: 2;
-  margin-top: clamp(40px, 5vw, 72px);
+  margin-top: clamp(28px, 3.5vw, 48px);
 }
 .v3-demo {
   display: grid;

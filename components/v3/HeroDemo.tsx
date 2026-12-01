@@ -27,17 +27,21 @@ export function HeroDemo({ demo }: { demo: Demo }) {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let wait: ReturnType<typeof setTimeout> | undefined;
+    // Reduced motion: show the finished close straight away, nothing ticking.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      wait = setTimeout(() => setRun(total), 0);
+      return () => clearTimeout(wait);
+    }
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         io.disconnect();
         wait = setTimeout(() => {
           if (!touched.current) startRun();
-        }, 1400);
+        }, 900);
       },
-      { threshold: 0.45 },
+      { threshold: 0.12 },
     );
     io.observe(el);
     return () => {

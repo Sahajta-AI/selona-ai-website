@@ -4,10 +4,9 @@ import { useEffect } from "react";
 
 // Motion layer for Homepage 3.0. It only adds movement to what the page already
 // shows: blocks fade up as they scroll in ([data-r] for one element, [data-rg]
-// for a group whose children stagger), numbers count up ([data-count]), cards
-// carry a soft light that follows the pointer (.v3-lift), the hero ball drifts
-// with the pointer ([data-drift]) and the header settles into glass once the
-// page scrolls. Transform and opacity only. Nothing moves for visitors who ask
+// for a group whose children stagger), numbers count up ([data-count]), ambient
+// videos pause off screen, and the header settles into glass once the page
+// scrolls. No parallax and no cursor effects: motion shows the product working. Transform and opacity only. Nothing moves for visitors who ask
 // for reduced motion. Not mounted inside the editor, so editable text is never
 // rewritten there.
 export function V3Motion() {
@@ -88,47 +87,6 @@ export function V3Motion() {
         countIo.disconnect();
         so.disconnect();
       });
-
-      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        const onMove = (ev: PointerEvent) => {
-          const card = (ev.target as HTMLElement).closest<HTMLElement>(".v3-lift");
-          if (!card) return;
-          const r = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${ev.clientX - r.left}px`);
-          card.style.setProperty("--my", `${ev.clientY - r.top}px`);
-        };
-        root.addEventListener("pointermove", onMove, { passive: true });
-        cleanups.push(() => root.removeEventListener("pointermove", onMove));
-
-        // The ball drifts a few pixels toward the pointer, eased each frame.
-        const drifters = Array.from(root.querySelectorAll<HTMLElement>("[data-drift]"));
-        if (drifters.length) {
-          let tx = 0;
-          let ty = 0;
-          let x = 0;
-          let y = 0;
-          let raf = 0;
-          const tick = () => {
-            x += (tx - x) * 0.06;
-            y += (ty - y) * 0.06;
-            for (const d of drifters) {
-              const k = Number(d.dataset.drift || 1);
-              d.style.transform = `translate3d(${(x * k).toFixed(2)}px, ${(y * k).toFixed(2)}px, 0)`;
-            }
-            raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.05 ? requestAnimationFrame(tick) : 0;
-          };
-          const onPointer = (ev: PointerEvent) => {
-            tx = (ev.clientX / window.innerWidth - 0.5) * 18;
-            ty = (ev.clientY / window.innerHeight - 0.5) * 12;
-            if (!raf) raf = requestAnimationFrame(tick);
-          };
-          window.addEventListener("pointermove", onPointer, { passive: true });
-          cleanups.push(() => {
-            window.removeEventListener("pointermove", onPointer);
-            cancelAnimationFrame(raf);
-          });
-        }
-      }
     }
 
     // Pause background videos while they are off screen.

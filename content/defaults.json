@@ -36,12 +36,19 @@
         {
           "label": "Security",
           "href": "/#security"
+        },
+        {
+          "label": "Questions",
+          "href": "/#faq"
         }
       ],
       "cta": {
         "label": "Book a walkthrough",
         "href": "/#book"
-      }
+      },
+      "menu": "Menu",
+      "close": "Close",
+      "skip": "Skip to content"
     },
     "siteFooter": {
       "tagline": "Privacy-first AI for the month-end and quarter-end close. London.",

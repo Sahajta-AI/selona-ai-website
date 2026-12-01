@@ -126,6 +126,7 @@ const WORDS: Record<string, string> = {
   mobileLinks: "Extra menu links on phones", inputs: "Inputs", outputs: "Outputs", layer: "Control layer parts", controls: "Controls",
   models: "Model names", modelFlex: "Model choice text", feedback: "Feedback", surfaceLabel: "Card label", surfaceTitle: "Card title",
   // Homepage 2.0
+  nameError: "Message when the name is missing", emailError: "Message when the email is not valid",
   menu: "Menu button", close: "Close button", skip: "Skip link (for keyboard users)",
   header: "Top menu", siteFooter: "Bottom of the page", webinar: "Webinar link", copyright: "Copyright line",
   top: "Top of the page", headlineAccent: "Big headline (coloured part)", headingAccent: "Heading (coloured part)",

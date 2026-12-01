@@ -793,6 +793,8 @@
         "submit": "Book a close walkthrough",
         "sending": "Sending…",
         "invalid": "Please add your name and a valid work email.",
+        "nameError": "Please add your name.",
+        "emailError": "Please enter a valid work email, like you@company.com.",
         "error": "Something went wrong. Please email us at",
         "successTitle": "Thank you. We’ll be in touch shortly.",
         "successBody": "A member of the Selona team will email you to arrange a time."

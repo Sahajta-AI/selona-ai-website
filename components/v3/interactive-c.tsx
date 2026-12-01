@@ -2,9 +2,10 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import type { Content } from "@/lib/content/paths";
-import { Arrow } from "./parts";
 
-type Form = Content["home"]["book"]["form"];
+// Per-field messages are read when the content has them (nameError, emailError);
+// until then the one combined message is shown, only where a field is wrong.
+type Form = Content["home"]["book"]["form"] & { nameError?: string; emailError?: string };
 type Status = "idle" | "sending" | "error" | "sent";
 type Bad = { name: boolean; email: boolean };
 
@@ -21,10 +22,19 @@ function check(el: HTMLFormElement): Bad {
   };
 }
 
+function ErrorLine({ id, children }: { id: string; children: string }) {
+  return (
+    <p id={id} className="c-field-err">
+      <span aria-hidden="true" className="c-field-err-icon" />
+      {children}
+    </p>
+  );
+}
+
 // The walkthrough request form for the closing section. Nothing is flagged
 // while someone is still typing: fields are checked on submit, and after that
-// first try each one clears as soon as it is fixed. The message is tied to the
-// fields it is about, and sending, failure and success are announced politely.
+// first try each one clears as soon as it is fixed. Each message sits under the
+// field it is about, and sending, failure and success are announced politely.
 export function BookForm({ form, email }: { form: Form; email: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [bad, setBad] = useState<Bad>({ name: false, email: false });
@@ -38,10 +48,16 @@ export function BookForm({ form, email }: { form: Form; email: string }) {
     email: `${uid}-email`,
     role: `${uid}-role`,
     erp: `${uid}-erp`,
-    err: `${uid}-err`,
-    done: `${uid}-done`,
+    nameErr: `${uid}-name-err`,
+    emailErr: `${uid}-email-err`,
   };
-  const invalid = bad.name || bad.email;
+
+  // Separate messages when the content has both; otherwise the combined one,
+  // written once under the last wrong field when both are wrong.
+  const split = Boolean(form.nameError && form.emailError);
+  const nameMsg = split ? (form.nameError as string) : form.invalid;
+  const emailMsg = split ? (form.emailError as string) : form.invalid;
+  const shared = !split && bad.name && bad.email;
 
   useEffect(() => {
     if (status === "sent") doneRef.current?.focus();
@@ -97,9 +113,11 @@ export function BookForm({ form, email }: { form: Form; email: string }) {
       {status === "sent" ? (
         <div className="c-form-done" style={lockH ? { minHeight: lockH } : undefined}>
           <span className="c-form-done-mark" aria-hidden="true">
-            <span />
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M7 12.5l3.2 3.2L17 9" />
+            </svg>
           </span>
-          <h3 id={ids.done} ref={doneRef} tabIndex={-1} className="c-form-done-title">
+          <h3 ref={doneRef} tabIndex={-1} className="c-form-done-title">
             {form.successTitle}
           </h3>
           <p className="c-form-done-body">{form.successBody}</p>
@@ -115,6 +133,9 @@ export function BookForm({ form, email }: { form: Form; email: string }) {
           <div className="c-field" data-bad={bad.name || undefined}>
             <label htmlFor={ids.name} className="c-field-label">
               {form.name}
+              <span aria-hidden="true" className="c-req">
+                *
+              </span>
             </label>
             <input
               id={ids.name}
@@ -123,13 +144,17 @@ export function BookForm({ form, email }: { form: Form; email: string }) {
               autoComplete="name"
               required
               aria-invalid={bad.name || undefined}
-              aria-describedby={bad.name ? ids.err : undefined}
+              aria-describedby={bad.name ? (shared ? ids.emailErr : ids.nameErr) : undefined}
               className="c-input"
             />
+            {bad.name && !shared ? <ErrorLine id={ids.nameErr}>{nameMsg}</ErrorLine> : null}
           </div>
           <div className="c-field" data-bad={bad.email || undefined}>
             <label htmlFor={ids.email} className="c-field-label">
               {form.email}
+              <span aria-hidden="true" className="c-req">
+                *
+              </span>
             </label>
             <input
               id={ids.email}
@@ -142,58 +167,50 @@ export function BookForm({ form, email }: { form: Form; email: string }) {
               required
               placeholder={form.emailPlaceholder}
               aria-invalid={bad.email || undefined}
-              aria-describedby={bad.email ? ids.err : undefined}
+              aria-describedby={bad.email ? ids.emailErr : undefined}
               className="c-input"
             />
+            {bad.email ? <ErrorLine id={ids.emailErr}>{emailMsg}</ErrorLine> : null}
           </div>
-          {invalid ? (
-            <p id={ids.err} className="c-form-msg c-form-msg--bad">
-              <span aria-hidden="true" className="c-form-msg-icon" />
-              {form.invalid}
-            </p>
-          ) : null}
-          <div className="c-field">
-            <label htmlFor={ids.role} className="c-field-label">
-              {form.role}
-            </label>
-            <span className="c-select">
-              <select id={ids.role} name="role" className="c-input">
-                {form.roles.map((r, i) => (
-                  <option key={i}>{r}</option>
-                ))}
-              </select>
-            </span>
-          </div>
-          <div className="c-field">
-            <label htmlFor={ids.erp} className="c-field-label">
-              {form.erp}
-            </label>
-            <span className="c-select">
-              <select id={ids.erp} name="erp" className="c-input">
-                {form.erps.map((r, i) => (
-                  <option key={i}>{r}</option>
-                ))}
-              </select>
-            </span>
+          <div className="c-form-pair">
+            <div className="c-field">
+              <label htmlFor={ids.role} className="c-field-label">
+                {form.role}
+              </label>
+              <span className="c-select">
+                <select id={ids.role} name="role" className="c-input">
+                  {form.roles.map((r, i) => (
+                    <option key={i}>{r}</option>
+                  ))}
+                </select>
+              </span>
+            </div>
+            <div className="c-field">
+              <label htmlFor={ids.erp} className="c-field-label">
+                {form.erp}
+              </label>
+              <span className="c-select">
+                <select id={ids.erp} name="erp" className="c-input">
+                  {form.erps.map((r, i) => (
+                    <option key={i}>{r}</option>
+                  ))}
+                </select>
+              </span>
+            </div>
           </div>
           <button type="submit" className="v3-btn v3-btn--lg c-form-submit" aria-disabled={sending || undefined}>
-            {sending ? (
-              <>
-                <span aria-hidden="true" className="c-spin" />
-                {form.sending}
-              </>
-            ) : (
-              <>
-                {form.submit}
-                <Arrow />
-              </>
-            )}
+            {sending ? <span aria-hidden="true" className="c-spin" /> : null}
+            {sending ? form.sending : form.submit}
           </button>
           {status === "error" ? (
-            <p className="c-form-msg c-form-msg--bad c-form-msg--end">
-              <span aria-hidden="true" className="c-form-msg-icon" />
+            <p className="c-form-fail">
+              <span aria-hidden="true" className="c-field-err-icon" />
               <span>
-                {form.error} <a href={`mailto:${email}`}>{email}</a>.
+                {form.error}{" "}
+                <a href={`mailto:${email}`} className="c-form-fail-link">
+                  {email}
+                </a>
+                .
               </span>
             </p>
           ) : null}

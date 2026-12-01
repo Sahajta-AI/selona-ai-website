@@ -27,15 +27,9 @@
     align-items: start;
   }
 }
+/* The heading uses the shared h2 scale (.v3-h2); only its measure is set here */
 .a-int-h {
-  font-family: var(--f-display);
-  font-variation-settings: "opsz" 72;
-  font-weight: 400;
-  font-size: clamp(32px, 3.3vw, 46px);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-  max-width: 13ch;
+  max-width: 11em;
 }
 .a-int-sub {
   margin-top: 20px;
@@ -75,22 +69,23 @@
 }
 @media (min-width: 1280px) {
   .a-int-matrix {
-    --a-int-col: 240px;
+    --a-int-col: 272px;
     --a-int-gap: 40px;
   }
 }
 .a-int-name {
   font-family: var(--f-ui);
-  font-size: 15px;
+  font-size: clamp(19px, 1.4vw, 21px);
   font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
   color: var(--ink);
+  text-wrap: balance;
 }
 .a-int-desc {
-  margin-top: 3px;
-  font-size: 14px;
-  line-height: 1.45;
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 1.55;
   color: var(--muted);
   text-wrap: pretty;
 }
@@ -143,15 +138,16 @@
 .a-int-more {
   margin-top: 16px;
   padding-left: calc(var(--a-int-col) + var(--a-int-gap));
-  font-size: 14px;
-  line-height: 1.4;
-  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--subtle);
 }
 
 /* =========================================================
    02 Ask: requests and the answer panel
    ========================================================= */
-/* The heading's continuation starts its own line */
+/* Both headings are two sentences: the second starts its own line. Run on,
+   they strand "Get" and "It" at the end of a line. */
 .a-ask .v3-cont,
 .a-why .v3-cont {
   display: block;
@@ -176,21 +172,22 @@
   min-width: 0;
   border-top: 1px solid var(--line-2);
 }
+/* The picked request is marked by a pale blue tint and ink text only */
 .a-ask-q {
   position: relative;
   display: flex;
   align-items: center;
   width: 100%;
   min-height: 62px;
-  padding: 16px 18px 16px 22px;
+  padding: 16px 20px;
   border: 0;
   border-bottom: 1px solid var(--line-2);
   background: transparent;
   color: var(--muted);
-  font-size: 16.5px;
+  font-size: 16px;
   font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  line-height: 1.5;
+  letter-spacing: -0.008em;
   text-align: left;
   text-wrap: pretty;
   cursor: pointer;
@@ -198,26 +195,12 @@
     color 0.25s var(--a-ease),
     background-color 0.25s var(--a-ease);
 }
-.a-ask-q::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: -1px;
-  bottom: -1px;
-  width: 2px;
-  background: var(--blue);
-  transform: scaleY(0);
-  transition: transform 0.4s var(--a-ease);
-}
 .a-ask-q:hover {
   color: var(--ink);
 }
 .a-ask-q[aria-selected="true"] {
   color: var(--ink);
-  background: var(--paper);
-}
-.a-ask-q[aria-selected="true"]::before {
-  transform: none;
+  background: #f3f7fd;
 }
 .a-ask-q:focus-visible {
   outline-offset: -2px;
@@ -248,17 +231,12 @@
     min-height: 80px;
     padding: 14px 16px;
     border: 1px solid var(--line-2);
-    border-radius: 14px;
+    border-radius: var(--r-md);
     background: var(--paper);
-    font-size: 15.5px;
     scroll-snap-align: start;
   }
-  .a-ask-q::before {
-    display: none;
-  }
   .a-ask-q[aria-selected="true"] {
-    border-color: var(--ink);
-    box-shadow: inset 0 0 0 0.5px var(--ink);
+    background: #f3f7fd;
   }
   .a-ask-q:focus-visible {
     outline-offset: 2px;
@@ -282,11 +260,9 @@
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   background: var(--paper);
-  box-shadow:
-    0 1px 2px rgba(12, 20, 36, 0.04),
-    0 16px 40px -20px rgba(12, 20, 36, 0.14);
+  box-shadow: var(--shadow-card);
 }
 .a-ask-card:focus-visible {
   outline-offset: 4px;
@@ -315,19 +291,19 @@
 .a-ask-title {
   margin-top: 6px;
   font-family: var(--f-ui);
-  font-size: clamp(18px, 1.45vw, 20px);
+  font-size: clamp(19px, 1.4vw, 21px);
   font-weight: 600;
-  line-height: 1.38;
-  letter-spacing: -0.014em;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
   color: var(--ink);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 /* The result as a small bordered table, as the product lists it */
 .a-ask-table {
   width: 100%;
   margin-top: 18px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--r-md);
   border-collapse: separate;
   border-spacing: 0;
   font-size: 14.5px;
@@ -346,9 +322,40 @@
   padding: 12px 16px 12px 12px;
   text-align: right;
 }
+/* Narrow phones: each row is a line that lets its status drop below the
+   label when both don't fit, instead of squeezing the label onto two lines */
+@media (max-width: 379px) {
+  .a-ask-res {
+    padding-inline: 18px;
+  }
+  .a-ask-table,
+  .a-ask-table tbody {
+    display: block;
+  }
+  .a-ask-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 12px;
+    padding: 10px 14px;
+  }
+  .a-ask-table tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  .a-ask-table tr + tr > * {
+    border-top: 0;
+  }
+  .a-ask-table th,
+  .a-ask-table td {
+    padding: 2px 0;
+  }
+  .a-ask-table td {
+    margin-left: auto;
+  }
+}
 
-/* Values: status text with a 6px dot. Green only for done or matched, amber
-   only for needs review. */
+/* Values: status text with a 6px dot from the shared status tokens. The word
+   stays ink, except "needs review", which is the one coloured word. */
 .a-tone {
   display: inline-flex;
   align-items: center;
@@ -370,13 +377,13 @@
   border-radius: 50%;
 }
 .a-tone--good::before {
-  background: var(--green);
+  background: var(--st-done);
 }
 .a-tone--warn {
-  color: var(--amber);
+  color: var(--st-review-text);
 }
 .a-tone--warn::before {
-  background: #d08a1e;
+  background: var(--st-review);
 }
 .a-tone--muted {
   color: var(--muted);
@@ -422,8 +429,8 @@
 
 .a-ask-note {
   font-size: 13.5px;
-  line-height: 1.45;
-  color: var(--muted);
+  line-height: 1.5;
+  color: var(--subtle);
 }
 
 /* =========================================================
@@ -455,25 +462,27 @@
     padding-top: 28px;
   }
 }
+/* The shared big-number scale. All four figures are ink: the calculator's
+   result further down is the page's one blue number. */
 .a-prob-value {
   font-family: var(--f-display);
   font-variation-settings: "opsz" 72;
   font-weight: 400;
-  font-size: clamp(60px, 5.8vw, 88px);
+  font-size: clamp(48px, 5vw, 72px);
   line-height: 0.95;
   letter-spacing: -0.03em;
-  font-variant-numeric: lining-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--ink);
 }
 .a-prob-stat[data-hi] .a-prob-value {
-  color: var(--blue);
+  color: var(--ink);
 }
 .a-prob-body {
-  margin-top: 20px;
+  margin-top: 18px;
   max-width: 28ch;
   font-size: 16px;
   line-height: 1.55;
-  color: var(--ink-2);
+  color: var(--muted);
   text-wrap: pretty;
 }
 /* Phones: figure left, line right, like the rows of an exhibit. The figure
@@ -491,20 +500,30 @@
     padding: 22px 0 26px;
   }
   .a-prob-value {
-    font-size: 44px;
     line-height: 0.9;
   }
   .a-prob-body {
     margin-top: 0;
-    font-size: 15.5px;
+  }
+}
+/* Narrow phones: the figure sits above its line, so the line keeps a measure */
+@media (max-width: 379px) {
+  .a-prob-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .a-prob-stat {
+    display: block;
+  }
+  .a-prob-body {
+    margin-top: 12px;
   }
 }
 .a-prob-sources {
   margin-top: clamp(48px, 6vw, 88px);
   max-width: 880px;
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--subtle);
   text-wrap: pretty;
 }
 
@@ -545,36 +564,35 @@
     margin-top: 42px;
   }
 }
+/* Quieter figures than #problem's, set as the first column of a list, so the
+   two sections don't make the same big-number move twice in a row */
 .a-why-stat {
   display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
+  grid-template-columns: 80px minmax(0, 1fr);
   gap: 20px;
   align-items: start;
-  padding: 26px 0 28px;
+  padding: 24px 0 26px;
   border-bottom: 1px solid var(--night-line);
 }
 @media (min-width: 640px) {
   .a-why-stat {
-    grid-template-columns: 148px minmax(0, 1fr);
-    gap: 28px;
-    padding: 30px 0 32px;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 24px;
+    padding: 28px 0 30px;
   }
 }
 .a-why-value {
   font-family: var(--f-display);
   font-variation-settings: "opsz" 72;
   font-weight: 400;
-  font-size: clamp(46px, 4.4vw, 64px);
-  line-height: 0.92;
-  letter-spacing: -0.03em;
-  font-variant-numeric: lining-nums;
+  font-size: clamp(36px, 3vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--night-text);
 }
-.a-why-stat[data-hi] .a-why-value {
-  color: var(--sky);
-}
 .a-why-text {
-  padding-top: 3px;
+  padding-top: 2px;
   max-width: 34ch;
   font-size: 16px;
   line-height: 1.55;
@@ -600,27 +618,38 @@
   font-family: var(--f-display);
   font-variation-settings: "opsz" 72;
   font-weight: 400;
-  font-size: clamp(50px, 13vw, 64px);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  font-size: clamp(40px, 11vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+/* "More reviewing." needs 272.1px at 40px and a 320px phone gives it 272px */
+@media (max-width: 359px) {
+  .a-how-h {
+    font-size: 38px;
+  }
 }
 @media (min-width: 768px) {
   .a-how-h {
-    font-size: clamp(72px, 7.4vw, 116px);
+    font-size: clamp(56px, 5.6vw, 80px);
   }
 }
-/* lineTwo: the heading's quieter continuation, on its own line */
+/* lineTwo: the second sentence starts its own line, so each line is one
+   short sentence and never a single word */
 .a-how-h > span {
   display: block;
 }
 .a-how-sub {
   max-width: 360px;
-  padding-bottom: 0.5em;
+  padding-bottom: 0.4em;
 }
 
+/* The four steps. Phones: a numbered list, the number hanging in the margin.
+   From 900px: one hairline with a small ink dot where each step starts, the
+   number set quietly in front of the step's name. */
 .a-how-steps {
   --a-how-gap: 36px;
-  --a-how-node: 30px;
+  --a-how-dot: 7px;
   position: relative;
   list-style: none;
   margin: clamp(56px, 7vw, 104px) 0 0;
@@ -630,47 +659,22 @@
 }
 .a-how-step {
   position: relative;
-  display: grid;
-  grid-template-columns: var(--a-how-node) minmax(0, 1fr);
-  column-gap: 20px;
-  align-items: start;
+  padding-left: 34px;
 }
 .a-how-node {
-  position: relative;
-  z-index: 1;
-  grid-row: span 2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--a-how-node);
-  height: var(--a-how-node);
-  border: 1px solid #c9d0db;
-  border-radius: 50%;
-  background: var(--paper);
-  font-family: var(--f-ui);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-2);
+  display: none;
 }
-.a-how-name {
-  padding-top: 3px;
+.a-how-n {
+  position: absolute;
+  left: 0;
+  font-variant-numeric: tabular-nums;
+  color: #7a8394;
 }
 .a-how-body {
   margin-top: 8px;
   max-width: 34ch;
+  line-height: 1.55;
   text-wrap: pretty;
-}
-/* Phones: a vertical line between the nodes */
-.a-how-step:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  left: calc(var(--a-how-node) / 2);
-  top: var(--a-how-node);
-  bottom: calc(var(--a-how-gap) * -1);
-  width: 1px;
-  background: #d3d9e2;
 }
 
 @media (min-width: 900px) {
@@ -679,26 +683,37 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .a-how-step {
-    display: block;
+    padding-left: 0;
   }
-  .a-how-step:not(:last-child)::before {
-    display: none;
+  .a-how-node {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: var(--a-how-dot);
+    height: var(--a-how-dot);
+    border-radius: 50%;
+    background: var(--ink-2);
+  }
+  .a-how-n {
+    position: static;
+    display: inline-block;
+    min-width: 1.15em;
+    margin-right: 0.35em;
   }
   .a-how-name {
     margin-top: 26px;
-    padding-top: 0;
   }
   .a-how-body {
     margin-top: 10px;
     padding-right: 8px;
   }
-  /* One thin line from the first node to the last */
+  /* One thin line from the first dot to the last */
   .a-how-steps::before {
     content: "";
     position: absolute;
-    top: calc(var(--a-how-node) / 2);
-    left: calc(var(--a-how-node) / 2);
-    right: calc((100% - 3 * var(--a-how-gap)) / 4 - var(--a-how-node) / 2);
+    top: calc(var(--a-how-dot) / 2 - 0.5px);
+    left: 0;
+    right: calc((100% - 3 * var(--a-how-gap)) / 4 - var(--a-how-dot));
     height: 1px;
     background: #d3d9e2;
     transform-origin: left center;
@@ -713,4 +728,9 @@
     transform: none;
     transition: transform 1.4s var(--a-ease) 0.2s;
   }
+}
+/* "Pause motion": the line is simply there */
+.v3[data-still] .a-how-steps::before {
+  transform: none;
+  transition: none;
 }

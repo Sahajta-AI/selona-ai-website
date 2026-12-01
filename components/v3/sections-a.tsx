@@ -15,7 +15,7 @@ export function Integrations({ s }: { s: Home["integrations"] }) {
       <div className="v3-wrap a-int-grid">
         <div className="a-int-copy">
           <Eyebrow>{s.eyebrow}</Eyebrow>
-          <Heading text={s.heading} className="a-int-h" />
+          <Heading text={s.heading} className="v3-h2 a-int-h" />
           <p className="v3-body a-int-sub" data-r>
             {s.sub}
           </p>
@@ -105,8 +105,9 @@ export function Why({ s }: { s: Home["why"] }) {
   );
 }
 
-// 05 How: one big two-line statement, then the four steps of the close on a
-// single thin line. The line draws once as the section arrives; nothing ticks.
+// 05 How: a two-sentence statement, then the four steps of the close on a
+// single hairline with a small dot where each starts. The line draws once as
+// the section arrives; nothing ticks.
 export function How({ s }: { s: Home["how"] }) {
   return (
     <section id="how" className="v3-section v3-paper a-how">
@@ -121,10 +122,13 @@ export function How({ s }: { s: Home["how"] }) {
         <ol className="a-how-steps" data-r>
           {s.steps.map((st, i) => (
             <li key={i} className="a-how-step">
-              <span className="a-how-node" aria-hidden="true">
-                {i + 1}
-              </span>
-              <h3 className="v3-h3 a-how-name">{st.name}</h3>
+              <span className="a-how-node" aria-hidden="true" />
+              <h3 className="v3-h3 a-how-name">
+                <span className="a-how-n" aria-hidden="true">
+                  {i + 1}
+                </span>
+                {st.name}
+              </h3>
               <p className="v3-body a-how-body">{st.body}</p>
             </li>
           ))}

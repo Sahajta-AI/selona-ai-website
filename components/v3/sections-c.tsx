@@ -1,6 +1,7 @@
 import type { Content } from "@/lib/content/paths";
 import { Heading, SectionHead } from "./parts";
 import { BookForm } from "./interactive-c";
+import { BallKnockout } from "./BallKnockout";
 import "./sections-c.css";
 
 type Home = Content["home"];
@@ -175,9 +176,11 @@ export function Proof({ s }: { s: Home["proof"] }) {
 /* ---------- 14 Book ---------- */
 
 // The closing moment, a bookend to the hero: the words and the form, then
-// the white glass ball on the page's axis in a stage under both columns. The
-// form overlaps the film's empty sky, never its ripples. On phones the film
-// comes after the form.
+// the white glass ball on the page's axis in a stage under both columns, on
+// the hero's squared paper. The paper is the stage's own: it starts on a grid
+// line below the form and the words, and ends on the next section's hairline.
+// The film's empty sky slides up under the form, never its ripples. On phones
+// the film comes after the form.
 export function Book({ s }: { s: Home["book"] }) {
   return (
     <section id="book" className="v3-section v3-paper c-book">
@@ -198,6 +201,9 @@ export function Book({ s }: { s: Home["book"] }) {
         </div>
         <div className="c-book-stage">
           <div className="c-book-ball" aria-hidden="true">
+            {/* Paper under the sphere only: the grid runs up to the glass and
+                stops, the ripples stay printed on the squares. */}
+            <BallKnockout film="white" className="c-book-knock" />
             <video
               data-ambient
               autoPlay
@@ -219,9 +225,9 @@ export function Book({ s }: { s: Home["book"] }) {
             </video>
           </div>
           {/* WCAG 2.2.2: the ball loops, so it can be stopped here too. The
-              hero's rule: the stage's lower right, on the content edge, clear
-              of the sphere and its ripples. V3Motion keeps every
-              [data-motion-toggle] in step. */}
+              hero's rule: centred in the paper's last square, bottom right on
+              the content edge, clear of the sphere and its ripples. V3Motion
+              keeps every [data-motion-toggle] in step. */}
           <button type="button" className="c-book-still" data-motion-toggle aria-pressed="false" aria-label="Pause motion">
             <span aria-hidden="true" className="c-book-still-icon" />
           </button>

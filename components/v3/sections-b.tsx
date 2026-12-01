@@ -233,9 +233,10 @@ function IntercompanyView({ f }: { f: Frags["intercompany"] }) {
         </div>
       </div>
       <p className="b-fx-pad b-fx-cause">{f.cause}</p>
-      <p className="b-fx-foot">
+      <div className="b-fx-foot b-fx-trail">
         <Status tone="draft">{f.elimination}</Status>
-      </p>
+        <p>{f.routed}</p>
+      </div>
     </div>
   );
 }
@@ -287,8 +288,7 @@ function Tick() {
 }
 
 // The close calendar: six working days, the tasks due each day with their
-// owners, today marked. Wide enough, it is a 3 x 2 calendar; narrow, a list
-// of days. Text colour carries each task's state: done recedes, today's work
+// owners, today marked. Wide enough, it is a 3 x 2 calendar; narrow, 2 x 3. Text colour carries each task's state: done recedes, today's work
 // is in ink, a break is amber, what is still to come is in the second ink.
 function CalendarView({ f }: { f: Frags["monthEnd"] }) {
   return (
@@ -434,17 +434,25 @@ function lanes(kind: Kind, m: DepMap): { cloud: Chip[]; network: Chip[] } {
   };
 }
 
-function Lane({ name, chips, side }: { name: string; chips: Chip[]; side: "cloud" | "network" }) {
+// A lane with nothing in it says so: a dash, read aloud as "None".
+function Lane({ name, chips, side, none }: { name: string; chips: Chip[]; side: "cloud" | "network"; none: string }) {
   return (
     <div className="b-lane" data-side={side}>
       <p className="b-lane-name">{name}</p>
-      <ul className="b-lane-chips">
-        {chips.map((c, i) => (
-          <li key={i} className="b-chip" data-standby={c.standby ? "" : undefined}>
-            {c.label}
-          </li>
-        ))}
-      </ul>
+      {chips.length ? (
+        <ul className="b-lane-chips">
+          {chips.map((c, i) => (
+            <li key={i} className="b-chip" data-standby={c.standby ? "" : undefined}>
+              {c.label}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="b-lane-chips b-lane-none">
+          <span className="b-lane-dash" aria-hidden="true" />
+          <span className="v3-sr">{none}</span>
+        </p>
+      )}
     </div>
   );
 }
@@ -462,8 +470,8 @@ export function Deployment({ s }: { s: Home["deployment"] }) {
             const l = lanes(k[i], s.map);
             return (
               <article key={i} className="b-dep-col">
-                <Lane side="cloud" name={s.map.cloudLane} chips={l.cloud} />
-                <Lane side="network" name={s.map.networkLane} chips={l.network} />
+                <Lane side="cloud" name={s.map.cloudLane} chips={l.cloud} none={s.map.emptyLane} />
+                <Lane side="network" name={s.map.networkLane} chips={l.network} none={s.map.emptyLane} />
                 <p className="b-dep-top">
                   <span className="b-dep-tag">{o.tag}</span>
                   {plain(o.badge) ? <span className="b-dep-badge">{o.badge}</span> : null}
@@ -498,7 +506,7 @@ export function Compare({ s }: { s: Home["compare"] }) {
   const last = s.columns.length - 1;
   return (
     <section id="compare" className="v3-section v3-section--tight v3-paper v3-rule-top b-cmp-sec">
-      <div className="v3-wrap b-split">
+      <div className="v3-wrap">
         <SectionHead size="compact" heading={s.heading} accent={s.headingAccent} />
         <div className="b-cmp">
           {/* Explicit roles keep the table a table when phones restack its rows. */}

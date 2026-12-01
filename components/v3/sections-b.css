@@ -33,9 +33,9 @@
   background: var(--st-active);
 }
 
-/* Compact bands (Deployment, Compare): the heading in a left column beside
-   the content, on the same 4 / 8 split as Integrations, once the content
-   (three options, a four-column table) has room beside it */
+/* Deployment, a compact band: the heading in a left column beside the
+   three options, on the same 4 / 8 split as Integrations, once they have
+   room beside it */
 .b-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -171,9 +171,20 @@
 }
 .b-cap-shot > .b-fx {
   flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
   border-bottom: 0;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
+}
+/* When a row-mate is taller, the spare height goes above the view's foot
+   (its status line, buttons or note), never into a blank band under it;
+   a calendar or a board pack grows its own body instead */
+.b-cap-shot > .b-fx > :is(.b-fx-foot, .b-fx-why, .b-fx-actions):last-child {
+  margin-top: auto;
+}
+.b-cap-shot > .b-fx > :is(.b-cal, .b-fx-pack-body) {
+  flex: 1 0 auto;
 }
 
 @media (min-width: 768px) {
@@ -642,6 +653,12 @@
   }
 }
 
+/* The foot: what was drafted, then who it went to */
+.b-fx-trail {
+  display: grid;
+  gap: 6px;
+  padding-block: 11px 14px;
+}
 /* Why the difference arose, under the sheet */
 .b-fx-cause {
   border-top: 1px solid var(--line);
@@ -656,7 +673,8 @@
 .b-sh-flux .b-sh-c {
   padding-inline: 10px;
 }
-/* Variance: pounds, with the percentage beside them (under them when narrow) */
+/* Variance: pounds, with the percentage under them at every width, so the
+   sheet keeps one height beside its row-mates */
 .b-sh-var {
   display: flex;
   flex-direction: column;
@@ -670,13 +688,6 @@
 .b-sh-flux .b-sh-row[data-tone="review"] :is(.b-sh-var, .b-sh-pct) {
   color: var(--st-review-text);
   font-weight: 500;
-}
-@container (min-width: 400px) {
-  .b-sh-var {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 8px;
-  }
 }
 .b-fx-why {
   border-top: 1px solid var(--line);
@@ -695,8 +706,9 @@
   }
 }
 
-/* Close calendar: six working days as a 3 x 2 calendar; a list of days
-   when the view is narrow. Today has a 2px ink rule along its top. */
+/* Close calendar: six working days as a 3 x 2 calendar, or 2 x 3 when the
+   view is narrower (a third of the sheet, a phone), so a day is never too
+   tight for its task names. Today has a 2px ink rule along its top. */
 .b-cal {
   list-style: none;
   margin: 0;
@@ -706,7 +718,7 @@
 }
 .b-cal-day {
   min-width: 0;
-  padding: 10px 8px 14px;
+  padding: 10px 12px 14px;
   border-top: 1px solid var(--line);
 }
 .b-cal-day:nth-child(-n + 3) {
@@ -714,6 +726,27 @@
 }
 .b-cal-day:not(:nth-child(3n + 1)) {
   border-left: 1px solid var(--line);
+}
+@container (max-width: 419px) {
+  .b-cal {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .b-cal-day {
+    padding: 8px 12px 10px;
+  }
+  .b-cal-day:nth-child(3) {
+    border-top: 1px solid var(--line);
+  }
+  .b-cal-day:not(:nth-child(3n + 1)) {
+    border-left: 0;
+  }
+  .b-cal-day:nth-child(even) {
+    border-left: 1px solid var(--line);
+  }
+  .b-cal-tasks {
+    margin-top: 8px;
+    gap: 5px;
+  }
 }
 .b-cal-day[data-today] {
   background: #f7f9fb;
@@ -785,43 +818,6 @@
   color: var(--st-review-text);
   font-weight: 500;
 }
-/* Narrow: one row per day, the day on the left, its tasks under each other */
-@container (max-width: 329px) {
-  .b-cal {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .b-cal-day,
-  .b-cal-day:nth-child(-n + 3) {
-    display: grid;
-    grid-template-columns: 58px minmax(0, 1fr);
-    gap: 10px;
-    padding: 10px 12px;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-  .b-cal-day:first-child {
-    border-top: 0;
-  }
-  .b-cal-head {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 6px;
-    padding-top: 2px;
-  }
-  .b-cal-tasks {
-    margin: 0;
-  }
-}
-/* A tablet's half row: the day's tasks run on, one line a day */
-@container (min-width: 310px) and (max-width: 329px) {
-  .b-cal-tasks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px 14px;
-  }
-}
-
 /* Board pack */
 .b-fx-pack-body {
   display: grid;
@@ -1038,13 +1034,24 @@
   }
 }
 
-/* Each view is as tall as its own rows: no empty panel under a short one */
+/* Every view sits in the same grid cell and only the chosen one shows, so
+   the window is as tall as its tallest view at every width and switching
+   views never moves what is below it */
 .b-app-body {
+  display: grid;
   padding: 4px 8px 10px;
   border-radius: 0 0 var(--r-lg) var(--r-lg);
 }
-.b-app-body:focus-visible {
-  outline-offset: -3px;
+.b-app-view {
+  grid-area: 1 / 1;
+  min-width: 0;
+  border-radius: var(--r-md);
+}
+.b-app-view:not([data-on]) {
+  visibility: hidden;
+}
+.b-app-view:focus-visible {
+  outline-offset: 0;
 }
 @keyframes bView {
   from {
@@ -1056,7 +1063,7 @@
     transform: none;
   }
 }
-.b-app-view {
+.b-app-view[data-on] {
   animation: bView 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
@@ -1343,14 +1350,29 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* Phones: the columns side by side in a row that scrolls sideways, the
+   next one showing at the edge, so the board is as tall as its longest
+   column rather than all four stacked */
 @container (max-width: 440px) {
   .b-board {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
     gap: 8px;
+    padding-bottom: 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 4px;
+    scrollbar-width: none;
+  }
+  .b-board::-webkit-scrollbar {
+    display: none;
   }
   .b-col {
     gap: 6px;
     padding: 8px;
+    scroll-snap-align: start;
   }
   .b-tcard {
     gap: 10px;
@@ -1815,7 +1837,7 @@
   height: 28px;
   padding: 0 10px;
   border: 1px solid var(--line-2);
-  border-radius: var(--r-sm);
+  border-radius: 3px;
   background: var(--paper);
   font-size: 13px;
   font-weight: 500;
@@ -1823,12 +1845,24 @@
   color: var(--ink-2);
   white-space: nowrap;
 }
-/* On standby only: a dashed outline, no ground */
+/* On standby only: a dotted outline, no ground */
 .b-chip[data-standby] {
-  border-style: dashed;
-  border-color: #b9c1cd;
+  border-style: dotted;
+  /* a dotted line carries half the ink of a solid one: a step darker so it
+     reads at the same weight */
+  border-color: color-mix(in srgb, var(--muted) 50%, var(--line-2));
   background: transparent;
   color: var(--muted);
+}
+/* Nothing in this lane: a short rule where the parts would be */
+.b-lane-none {
+  align-items: center;
+  height: 28px;
+}
+.b-lane-dash {
+  width: 14px;
+  height: 1px;
+  background: var(--muted);
 }
 
 @media (min-width: 860px) {
@@ -1909,17 +1943,12 @@
   align-items: center;
   min-height: 24px;
 }
-/* "Most private": a small outlined tag */
+/* "Most private": plain words, a step darker and heavier than the tag */
 .b-dep-badge {
   display: inline-flex;
   align-items: center;
-  height: 24px;
-  padding: 0 10px;
-  border: 1px solid var(--line-2);
-  border-radius: var(--r-pill);
-  font-size: 12.5px;
+  min-height: 24px;
   font-weight: 500;
-  line-height: 1;
   color: var(--ink-2);
   white-space: nowrap;
 }
@@ -1956,15 +1985,25 @@
 /* ================================================================== */
 /* 10 Compare                                                          */
 /* ================================================================== */
+/* The heading above the table, each sentence on its own line; the table
+   takes the full content width so its answers keep to one or two lines. */
+.b-cmp-sec .v3-cont {
+  display: block;
+}
+.b-cmp-sec .v3-head + * {
+  margin-top: clamp(36px, 4vw, 56px);
+}
 /* No tinted column: Selona's column is marked by a 2px ink rule over its
    heading and set in ink; the other answers are grey. */
 .b-cmp-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
   font-size: 15px;
   line-height: 1.45;
 }
+/* Four equal columns, so the three answers line up as a scale */
 .b-cmp-c0 {
   width: 25%;
 }

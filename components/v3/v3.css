@@ -61,13 +61,14 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   --gutter: 24px;
-  /* Content width: 22 squares of 56px, so Rahul's squared paper registers on
-     the content edges (see .v3-hero-field). */
-  --wrap: 1232px;
-  /* The ledger lattice: the content width cut into --cols equal squares,
-     centred on the page, so a line always falls on both content edges. */
+  /* The ledger lattice: --cols whole-pixel squares, centred on the page.
+     The content width is exactly that many squares (22 of 56px at full
+     width), so a line always falls on both content edges and every line
+     lands on a pixel. Gutters take up the leftover pixels. */
+  --wrap-max: 1232px;
   --cols: 8;
-  --cell: calc(min(var(--wrap), var(--v3-vw, 100vw) - var(--gutter) * 2) / var(--cols));
+  --cell: round(down, calc(min(var(--wrap-max), var(--v3-vw, 100vw) - var(--gutter) * 2) / var(--cols)), 1px);
+  --wrap: calc(var(--cell) * var(--cols));
   --grid: #e9edf2;
 }
 

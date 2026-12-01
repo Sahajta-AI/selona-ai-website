@@ -34,6 +34,7 @@ export function HeroDemo({ demo }: { demo: Demo }) {
   const [shown, setShown] = useState(ALL);
   const [instant, setInstant] = useState(false);
   const [said, setSaid] = useState<number | null>(null);
+  const [runs, setRuns] = useState(0);
   const root = useRef<HTMLDivElement | null>(null);
   const panel = useRef<HTMLDivElement | null>(null);
   const engine = useRef<{ play: (i: number, byVisitor: boolean) => void } | null>(null);
@@ -83,6 +84,7 @@ export function HeroDemo({ demo }: { demo: Demo }) {
       if (byVisitor) setSaid(null);
       setInstant(false);
       setShown(0);
+      setRuns((r) => r + 1);
       const n = demo.log[i]?.run.length ?? 0;
       for (let k = 1; k <= n; k++) {
         later(() => {
@@ -174,8 +176,9 @@ export function HeroDemo({ demo }: { demo: Demo }) {
         </div>
 
         <div ref={panel} className="v3-demo-run" data-instant={instant ? "" : undefined}>
-          {/* A new instruction is a new run: its rows start fresh, Queued */}
-          <ol key={pick} className="v3-demo-steps">
+          {/* Every run starts fresh: its rows are Queued at once, then
+              resolve one by one (Queued fades out before the result fades in) */}
+          <ol key={runs} className="v3-demo-steps">
             {steps.map((s, k) => (
               <li key={k} className="v3-demo-step" data-state={k < shown ? "done" : "queued"} data-tone={s.tone}>
                 <span className="v3-demo-dot" aria-hidden="true" />
@@ -184,13 +187,16 @@ export function HeroDemo({ demo }: { demo: Demo }) {
                   <span className="v3-demo-q" aria-hidden="true">
                     {demo.queued}
                   </span>
-                  <span className="v3-demo-v">{s.result}</span>
+                  <span className="v3-demo-v">
+                    {s.ref ? <span className="v3-demo-ref">{s.ref}</span> : null}
+                    <span>{s.result}</span>
+                  </span>
                 </span>
               </li>
             ))}
           </ol>
           <div className="v3-demo-foot">
-            <p key={pick} className="v3-demo-sum" data-show={shown >= steps.length}>
+            <p key={runs} className="v3-demo-sum" data-show={shown >= steps.length}>
               <span className="v3-demo-dot" aria-hidden="true" />
               <span>{active?.summary}</span>
             </p>
@@ -205,68 +211,4 @@ export function HeroDemo({ demo }: { demo: Demo }) {
       </p>
     </div>
   );
-}
-
-// Where the sphere's top sits in each frame of the ball film (pixels of the
-// 968px-tall master; the 1x and phone cuts share its timing). The ball rises
-// and settles on the water once a loop. Measured from the frames.
-const TOPS = [
-  112, 112, 112, 112, 112, 112, 112, 111, 111, 111, 111, 110, 110, 109, 108, 108, 108, 107, 107, 105, 105, 104, 104,
-  104, 103, 103, 102, 101, 100, 100, 99, 97, 96, 96, 95, 94, 92, 92, 92, 91, 90, 90, 88, 88, 88, 87, 86, 85, 84, 84,
-  84, 84, 84, 84, 84, 84, 84, 84, 84, 84, 84, 84, 84, 84, 85, 85, 86, 87, 88, 88, 88, 90, 91, 91, 92, 93, 94, 95, 96,
-  96, 97, 98, 99, 100, 100, 101, 102, 103, 104, 104, 104, 105, 106, 107, 107, 108, 108, 108, 109, 110, 110, 111, 111,
-  111, 111, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 113, 113, 113, 113, 113, 113, 113, 113,
-];
-const FILM_H = 968;
-const RADIUS = 280; // the sphere is 560px across on the 2560px master
-const FPS = 30000 / 1001;
-
-// A disc of paper behind the glass sphere, so the squared paper runs up to the
-// ball and stops there (the film multiplies onto the paper, so without it the
-// grid would print through the glass). It follows the ball frame by frame.
-export function BallKnockout() {
-  const ref = useRef<HTMLSpanElement | null>(null);
-  useEffect(() => {
-    const disc = ref.current;
-    const video = disc?.parentElement?.querySelector("video");
-    if (!disc || !video) return;
-    const place = (t: number) => {
-      const f = Math.round(t * FPS) % TOPS.length;
-      disc.style.setProperty("--ball-y", ((TOPS[f] + RADIUS) / FILM_H).toFixed(4));
-    };
-    if (typeof video.requestVideoFrameCallback === "function") {
-      let handle = 0;
-      const onFrame: VideoFrameRequestCallback = (_now, meta) => {
-        place(meta.mediaTime);
-        handle = video.requestVideoFrameCallback(onFrame);
-      };
-      handle = video.requestVideoFrameCallback(onFrame);
-      return () => video.cancelVideoFrameCallback(handle);
-    }
-    // Older browsers: follow the clock while it plays.
-    let raf = 0;
-    const tick = () => {
-      place(video.currentTime);
-      raf = window.requestAnimationFrame(tick);
-    };
-    const on = () => {
-      window.cancelAnimationFrame(raf);
-      raf = window.requestAnimationFrame(tick);
-    };
-    const off = () => {
-      window.cancelAnimationFrame(raf);
-      place(video.currentTime);
-    };
-    video.addEventListener("play", on);
-    video.addEventListener("pause", off);
-    video.addEventListener("seeked", off);
-    if (!video.paused) on();
-    return () => {
-      window.cancelAnimationFrame(raf);
-      video.removeEventListener("play", on);
-      video.removeEventListener("pause", off);
-      video.removeEventListener("seeked", off);
-    };
-  }, []);
-  return <span ref={ref} className="v3-hero-knock" aria-hidden="true" />;
 }

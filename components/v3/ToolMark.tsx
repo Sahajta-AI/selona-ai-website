@@ -32,7 +32,7 @@ const WORDMARKS = new Set(["sap", "sage"]);
 
 // Optical size against the row height: dense wordmarks sit a little smaller,
 // round marks a touch larger, so the row reads as one weight.
-const SCALE: Record<string, number> = { sap: 0.86, sage: 1.08, gmail: 0.86, slack: 0.94 };
+const SCALE: Record<string, number> = { sap: 1.04, sage: 1.08, gmail: 0.86, slack: 0.94 };
 
 // Editor markers are zero-width characters; their presence means the page is
 // open in the editor, where the name must stay visible to be clickable.

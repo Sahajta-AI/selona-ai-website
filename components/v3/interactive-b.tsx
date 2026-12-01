@@ -50,7 +50,6 @@ function Status({ t }: { t: Task }) {
 export function CloseScreen({ s }: { s: YourWay }) {
   const [view, setView] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const layout = LAYOUTS[view % LAYOUTS.length];
   const tasks = s.tasks;
   const total = tasks.length;
   const done = tasks.filter((t) => toneOf(t.tone) === "done").length;
@@ -82,7 +81,7 @@ export function CloseScreen({ s }: { s: YourWay }) {
               type="button"
               role="tab"
               aria-selected={i === view}
-              aria-controls="b-view-panel"
+              aria-controls={`b-view-panel-${i}`}
               tabIndex={i === view ? 0 : -1}
               className="b-tab"
               onClick={() => setView(i)}
@@ -99,13 +98,31 @@ export function CloseScreen({ s }: { s: YourWay }) {
         </p>
       </div>
 
-      <div id="b-view-panel" role="tabpanel" tabIndex={0} aria-labelledby={`b-view-tab-${view}`} className="b-app-body">
-        <div key={view} className="b-app-view">
-          {layout === "table" ? <TableView s={s} /> : null}
-          {layout === "mine" ? <MineView tasks={tasks} /> : null}
-          {layout === "entities" ? <EntitiesView tasks={tasks} /> : null}
-          {layout === "board" ? <BoardView tasks={tasks} /> : null}
-        </div>
+      {/* Every view is laid out in the same place and only the chosen one is
+          shown, so the window is always as tall as its tallest view and
+          switching views never moves the page. */}
+      <div className="b-app-body">
+        {s.views.map((_, i) => {
+          const on = i === view;
+          const layout = LAYOUTS[i % LAYOUTS.length];
+          return (
+            <div
+              key={i}
+              id={`b-view-panel-${i}`}
+              role="tabpanel"
+              tabIndex={on ? 0 : -1}
+              aria-labelledby={`b-view-tab-${i}`}
+              className="b-app-view"
+              data-on={on ? "" : undefined}
+              inert={!on}
+            >
+              {layout === "table" ? <TableView s={s} /> : null}
+              {layout === "mine" ? <MineView tasks={tasks} /> : null}
+              {layout === "entities" ? <EntitiesView tasks={tasks} /> : null}
+              {layout === "board" ? <BoardView tasks={tasks} /> : null}
+            </div>
+          );
+        })}
       </div>
     </div>
   );

@@ -173,6 +173,8 @@ const WORDS: Record<string, string> = {
   map: "Where each part runs (diagram)", cloudLane: "Cloud row name", networkLane: "Your network row name",
   modelChip: "'AI model' box", contextChip: "'Context layer' box",
   failoverChip: "'Cloud failover' box", engineersChip: "'Engineers' box", cause: "Why the difference arose",
+  // Round 5 (Builder B): an empty lane in the deployment diagram
+  emptyLane: "Empty row (read aloud)",
 };
 
 /** Plain-words name for a key, for people: "home.problem.stats.2.value" → "Home page › The problem › Numbers › item 3 › Number". */

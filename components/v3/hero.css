@@ -146,9 +146,12 @@
   .v3-hero-field::before {
     display: none;
   }
+  /* The paper comes up out of the page over its first square, so the
+     stage never reads as a boxed panel. */
   .v3-hero-stage::before {
     display: block;
-    top: -1px; /* the first line, whole even when a square is fractional */
+    -webkit-mask-image: linear-gradient(transparent, #000 var(--cell));
+    mask-image: linear-gradient(transparent, #000 var(--cell));
   }
 }
 
@@ -187,18 +190,19 @@
   object-fit: cover;
 }
 /* Clean paper behind the glass sphere only, a pixel wider than it, so no
-   grid line crosses the ball. HeroDemo's BallKnockout moves it with the
-   film (--ball-y: the sphere's centre, as a share of the film's height). */
+   grid line crosses the ball. BallKnockout sets the sphere's place and size
+   as shares of the film frame and moves it with the film: --ball-x and
+   --ball-d of the film's width, --ball-y (live) of its height. */
 .v3-hero-knock {
   position: absolute;
   top: 0;
   left: 50%;
-  width: calc(var(--w) * 0.21875 + 2px);
+  width: calc(var(--w) * var(--ball-d) + 2px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--paper);
   pointer-events: none;
-  transform: translate(calc(-50% + var(--w) * 0.00176), calc(var(--film-h) * var(--ball-y, 0.405) - 50%));
+  transform: translate(calc(-50% + var(--w) * (var(--ball-x) - 0.5)), calc(var(--film-h) * var(--ball-y) - 50%));
 }
 .v3-hero-stage-ui {
   position: relative;
@@ -458,19 +462,22 @@
   background: var(--tint);
   color: var(--ink);
 }
-.v3-demo-when,
-.v3-demo-who {
+/* Mono only for timestamps and references; initials are text */
+.v3-demo-when {
+  grid-area: when;
   font-family: var(--f-mono);
   font-feature-settings: "zero" 0;
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
-.v3-demo-when {
-  grid-area: when;
-}
 .v3-demo-who {
   grid-area: who;
+  min-width: 22px; /* every request starts on one line down the list */
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
 }
 .v3-demo-req {
   grid-area: req;
@@ -532,26 +539,45 @@
 }
 .v3-demo-res > span {
   grid-area: 1 / 1;
-  transition: opacity 0.26s var(--ease-out);
 }
 .v3-demo-q {
   font-size: 13px;
   color: var(--muted);
 }
+/* Results read as figures, not a console: the grotesk at 500 with tabular
+   numbers; a journal reference keeps the mono, in the muted grey */
 .v3-demo-v {
-  font-family: var(--f-mono);
-  font-feature-settings: "zero" 0;
-  font-size: 13px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.006em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: var(--ink-2);
 }
+.v3-demo-ref {
+  font-family: var(--f-mono);
+  font-feature-settings: "zero" 0;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
 .v3-demo-step[data-tone="review"] .v3-demo-v {
   color: var(--st-review-text);
 }
+/* One after the other, never both at once: Queued fades out (0.16s), then
+   the result and its dot colour fade in (0.26s). */
 .v3-demo-step[data-state="queued"] .v3-demo-v,
 .v3-demo-step[data-state="done"] .v3-demo-q {
   opacity: 0;
+  transition: opacity 0.16s ease-out;
+}
+.v3-demo-step[data-state="done"] .v3-demo-v,
+.v3-demo-step[data-state="queued"] .v3-demo-q {
+  transition: opacity 0.26s var(--ease-out) 0.16s;
 }
 /* A 6px dot: grey while queued, then its result's colour (a crossfade) */
 .v3-demo-dot {
@@ -574,7 +600,7 @@
   border-radius: inherit;
   background: var(--st-done);
   opacity: 0;
-  transition: opacity 0.26s var(--ease-out);
+  transition: opacity 0.16s ease-out;
 }
 .v3-demo-step[data-tone="review"] .v3-demo-dot::after {
   background: var(--st-review);
@@ -584,6 +610,7 @@
 }
 .v3-demo-step[data-state="done"] .v3-demo-dot::after {
   opacity: 1;
+  transition: opacity 0.26s var(--ease-out) 0.16s;
 }
 /* Narrow: the figures go under the step name */
 @container (max-width: 439px) {
@@ -655,10 +682,21 @@
 .v3-demo-again:focus-visible {
   outline-offset: -4px;
 }
-/* Back to Queued at once (before its first run), with no fade */
+/* Back to Queued at once (before its first run), with no fade; and the
+   end state at once when motion is reduced or paused mid-run. */
 .v3-demo-run[data-instant] *,
 .v3-demo-run[data-instant] *::after {
   transition: none !important;
+}
+.v3[data-still] .v3-demo-run *,
+.v3[data-still] .v3-demo-run *::after {
+  transition-delay: 0s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v3-demo-run *,
+  .v3-demo-run *::after {
+    transition-delay: 0s !important;
+  }
 }
 
 /* ---------- Phones and tablets ---------- */

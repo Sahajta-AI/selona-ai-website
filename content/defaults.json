@@ -178,22 +178,22 @@
             "who": "MR",
             "request": "Reconcile the bank for all three entities and flag anything unmatched",
             "run": [
-              { "name": "Pull the statements", "result": "3 accounts, 456 lines", "tone": "done" },
-              { "name": "Match to the ledger", "result": "453 of 456 lines matched", "tone": "done" },
-              { "name": "Check what is left", "result": "Largest break £3,200.00", "tone": "review" },
-              { "name": "Flag for a person", "result": "3 to review", "tone": "review" }
+              { "name": "Pull the statements", "ref": "", "result": "3 accounts, 456 lines", "tone": "done" },
+              { "name": "Match to the ledger", "ref": "", "result": "453 of 456 matched", "tone": "done" },
+              { "name": "Check what is left", "ref": "", "result": "Largest break £3,200.00", "tone": "review" },
+              { "name": "Flag for a person", "ref": "", "result": "3 to review", "tone": "review" }
             ],
-            "summary": "Ready for review: 3 lines with P. Shah"
+            "summary": "Ready for review: 3 lines with M. Rao"
           },
           {
             "when": "09:47",
             "who": "PS",
             "request": "Draft November’s accruals using our Excel rules",
             "run": [
-              { "name": "Read your Excel rules", "result": "14 rules", "tone": "done" },
-              { "name": "Check open purchase orders", "result": "38 checked, 2 to accrue", "tone": "done" },
-              { "name": "Draft the journals", "result": "JNL-1142, JNL-1143", "tone": "draft" },
-              { "name": "Send for approval", "result": "£22,620.00 awaiting approval", "tone": "review" }
+              { "name": "Read your Excel rules", "ref": "", "result": "14 rules", "tone": "done" },
+              { "name": "Check open purchase orders", "ref": "", "result": "38 checked, 2 to accrue", "tone": "done" },
+              { "name": "Draft the journals", "ref": "JNL-1142, JNL-1143", "result": "2 drafted", "tone": "draft" },
+              { "name": "Send for approval", "ref": "", "result": "£22,620.00 awaiting approval", "tone": "review" }
             ],
             "summary": "Ready for approval: 2 journals with P. Shah"
           },
@@ -202,10 +202,10 @@
             "who": "JD",
             "request": "Close November for all three entities and build the board pack",
             "run": [
-              { "name": "Consolidate the entities", "result": "3 trial balances in GBP", "tone": "done" },
-              { "name": "Eliminate intercompany", "result": "JNL-1150 drafted", "tone": "draft" },
-              { "name": "Compare with budget", "result": "3 variances over 10%", "tone": "review" },
-              { "name": "Draft the pack", "result": "Board pack drafted", "tone": "draft" }
+              { "name": "Consolidate the entities", "ref": "", "result": "3 trial balances in GBP", "tone": "done" },
+              { "name": "Eliminate intercompany", "ref": "JNL-1150", "result": "Drafted", "tone": "draft" },
+              { "name": "Compare with budget", "ref": "", "result": "3 variances over 10%", "tone": "review" },
+              { "name": "Draft the pack", "ref": "", "result": "Board pack drafted", "tone": "draft" }
             ],
             "summary": "Ready for review: board pack and 3 variance notes"
           }
@@ -364,7 +364,7 @@
         },
         {
           "q": "Turn the close into this quarter’s board pack.",
-          "title": "Board pack drafted for the quarter to December.",
+          "title": "November board pack drafted, with commentary.",
           "rows": [
             {
               "label": "Revenue, November",
@@ -631,7 +631,7 @@
               "tone": "done"
             }
           ],
-          "routed": "Sent to PS with the bank line and three near matches"
+          "routed": "Sent to MR with the bank line and three near matches"
         },
         "intercompany": {
           "title": "Acme UK and Acme India",
@@ -656,7 +656,8 @@
           "diffLabel": "FX difference",
           "diff": "1,216.09",
           "cause": "Invoiced on 3 Nov at INR/GBP 107.42, revalued at 106.90 on 30 Nov.",
-          "elimination": "Elimination JNL-1150 drafted for consolidation"
+          "elimination": "Elimination JNL-1150 drafted for consolidation",
+          "routed": "Sent to AK for treasury sign-off"
         },
         "flux": {
           "title": "Acme UK, November against budget",
@@ -728,8 +729,7 @@
               "highlighted": true,
               "tasks": [
                 { "task": "FX reval", "owner": "AK", "tone": "draft" },
-                { "task": "Payroll accrual", "owner": "PS", "tone": "review" },
-                { "task": "Flux review", "owner": "MR", "tone": "draft" }
+                { "task": "Payroll accrual", "owner": "PS", "tone": "review" }
               ]
             },
             {
@@ -892,7 +892,8 @@
         "modelChip": "AI model",
         "contextChip": "Context layer",
         "failoverChip": "Cloud failover",
-        "engineersChip": "Engineers"
+        "engineersChip": "Engineers",
+        "emptyLane": "None"
       },
       "options": [
         {

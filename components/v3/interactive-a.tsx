@@ -109,6 +109,11 @@ export function AskDemo({ s }: { s: AskContent }) {
               <div key={i} className="a-ask-layer a-ask-answer" data-on={i === cur} aria-hidden={i !== cur}>
                 <h3 className="a-ask-title">{item.title}</h3>
                 <table className="a-ask-table">
+                  <colgroup>
+                    <col className="a-ask-col-l" />
+                    <col />
+                    <col className="a-ask-col-v" />
+                  </colgroup>
                   <tbody>
                     {item.rows.map((r, j) => (
                       <tr key={j} data-tone={r.tone}>

@@ -314,9 +314,11 @@
 }
 /* The answer as a small ledger, in the bento's sheet style: Hanken labels,
    Plex Mono figures right-aligned behind a column hairline, a heavy rule
-   over a total. */
+   over a total. The columns are fixed, so label, detail and figure stay
+   put when another answer crossfades in. */
 .a-ask-table {
   width: 100%;
+  table-layout: fixed;
   margin-top: 16px;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
@@ -324,6 +326,13 @@
   border-spacing: 0;
   font-size: 13.5px;
   line-height: 1.4;
+}
+.a-ask-col-l {
+  width: 36%;
+}
+/* As wide as the widest figure, "£22,620.00" in 12.5px Plex Mono */
+.a-ask-col-v {
+  width: 108px;
 }
 .a-ask-table tr + tr > * {
   border-top: 1px solid var(--line);
@@ -343,7 +352,6 @@
   color: var(--muted);
 }
 .a-ask-v {
-  width: 1%;
   border-left: 1px solid var(--line);
   font-family: var(--f-mono);
   font-feature-settings: "zero" 0;
@@ -423,6 +431,11 @@
   .a-ask-table tbody {
     display: block;
   }
+  .a-ask-table colgroup {
+    display: none;
+  }
+  /* Stacked, the label holds the left edge and the figure the right, so
+     an auto figure column moves nothing visible between answers */
   .a-ask-table tr {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

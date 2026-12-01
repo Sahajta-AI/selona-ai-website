@@ -1,7 +1,8 @@
 import { preload } from "react-dom";
 import type { Content } from "@/lib/content/paths";
 import { Arrow } from "./parts";
-import { BallKnockout, HeroDemo } from "./HeroDemo";
+import { BallKnockout } from "./BallKnockout";
+import { HeroDemo } from "./HeroDemo";
 
 type Top = Content["home"]["top"];
 
@@ -42,7 +43,7 @@ export function Hero({ top }: { top: Top }) {
         <div className="v3-hero-stage v3-in" style={{ ["--i" as string]: 2 }}>
           {/* Paper under the sphere only: the grid runs up to the glass and
               stops, the ripples stay printed on the paper. */}
-          <BallKnockout />
+          <BallKnockout film="glass" className="v3-hero-knock" />
           <div className="v3-hero-ball" aria-hidden="true">
             <video
               data-ambient
@@ -57,6 +58,11 @@ export function Hero({ top }: { top: Top }) {
               <source
                 media="(min-width: 768px) and (min-resolution: 2dppx)"
                 src="/brand/selona-ball-glass-desktop-2x.mp4"
+                type="video/mp4"
+              />
+              <source
+                media="(max-width: 767px) and (min-resolution: 2dppx)"
+                src="/brand/selona-ball-glass-mobile-2x.mp4"
                 type="video/mp4"
               />
               <source

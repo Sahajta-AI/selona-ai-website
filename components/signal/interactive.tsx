@@ -7,14 +7,39 @@ type Home = Content["home"];
 const ACCENT = "#6EB6FF";
 
 /* Hero: pick a request, press run, and watch the four close steps complete. */
-export function CloseRunDemo({ demo }: { demo: Home["top"]["demo"] }) {
+export function CloseRunDemo({ demo, autoPlay = false }: { demo: Home["top"]["demo"]; autoPlay?: boolean }) {
   const [chip, setChip] = useState(0);
   const [run, setRun] = useState(-1);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
+  const root = useRef<HTMLDivElement | null>(null);
+  const touched = useRef(false);
+
   useEffect(() => () => {
     if (timer.current) clearInterval(timer.current);
   }, []);
+
+  // Play the close once by itself, shortly after the panel is first on screen,
+  // unless the visitor has already pressed something.
+  useEffect(() => {
+    if (!autoPlay || !root.current) return;
+    let wait: ReturnType<typeof setTimeout> | undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        wait = setTimeout(() => {
+          if (!touched.current) startRun();
+        }, 1600);
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(root.current);
+    return () => {
+      io.disconnect();
+      if (wait) clearTimeout(wait);
+    };
+  }, [autoPlay]);
 
   function startRun() {
     if (timer.current) clearInterval(timer.current);
@@ -31,6 +56,7 @@ export function CloseRunDemo({ demo }: { demo: Home["top"]["demo"] }) {
   }
 
   function pick(i: number) {
+    touched.current = true;
     if (timer.current) clearInterval(timer.current);
     timer.current = null;
     setChip(i);
@@ -42,7 +68,7 @@ export function CloseRunDemo({ demo }: { demo: Home["top"]["demo"] }) {
   const dayLabel = run >= 4 ? demo.complete : run < 0 ? demo.ready : demo.inProgress;
 
   return (
-    <div style={{ flex: "1 1 480px", minWidth: 0, display: "flex", flexDirection: "column", gap: 14 }}>
+    <div ref={root} className="sg-hero-in" style={{ ["--i" as string]: 2, flex: "1 1 480px", minWidth: 0, display: "flex", flexDirection: "column", gap: 14 }}>
       <div style={{ background: "#FFFFFF", border: "1px solid #D9DEE6", borderRadius: 8, padding: "18px 20px" }}>
         <p className="sg-mono sg-upper" style={{ margin: 0, fontSize: 12, letterSpacing: "0.06em", color: "#6B7484" }}>
           {demo.promptLabel}
@@ -58,7 +84,11 @@ export function CloseRunDemo({ demo }: { demo: Home["top"]["demo"] }) {
           </div>
           <button
             type="button"
-            onClick={startRun}
+            className="sg-press"
+            onClick={() => {
+              touched.current = true;
+              startRun();
+            }}
             style={{
               cursor: "pointer",
               fontFamily: "inherit",
@@ -116,7 +146,7 @@ export function CloseRunDemo({ demo }: { demo: Home["top"]["demo"] }) {
                 }}
               >
                 <span
-                  className="sg-mono"
+                  className={`sg-mono sg-dot${done ? " is-done" : ""}`}
                   style={{
                     width: 30,
                     height: 30,
@@ -136,7 +166,7 @@ export function CloseRunDemo({ demo }: { demo: Home["top"]["demo"] }) {
                   <p style={{ margin: 0, fontWeight: 600 }}>{s.name}</p>
                   <p style={{ margin: "2px 0 0", fontSize: 14, color: "#9AA0AA" }}>{s.detail}</p>
                 </div>
-                <span className="sg-mono sg-upper" style={{ fontSize: 12, color: statusColor }}>
+                <span className={`sg-mono sg-upper${active ? " sg-live" : ""}`} style={{ fontSize: 12, color: statusColor, transition: "color .3s ease" }}>
                   {done ? s.done : active ? demo.working : demo.queued}
                 </span>
               </div>
@@ -157,7 +187,7 @@ export function AskDemo({ ask }: { ask: Home["ask"] }) {
   const cur = ask.items[current] ?? ask.items[0];
   return (
     <div style={{ marginTop: 52, display: "flex", flexWrap: "wrap", gap: 24, alignItems: "stretch" }}>
-      <div role="group" aria-label="Example requests" style={{ flex: "1 1 380px", minWidth: 0, display: "flex", flexDirection: "column", gap: 10 }}>
+      <div role="group" aria-label="Example requests" data-rg style={{ flex: "1 1 380px", minWidth: 0, display: "flex", flexDirection: "column", gap: 10 }}>
         {ask.items.map((a, i) => {
           const on = i === current;
           return (
@@ -166,6 +196,7 @@ export function AskDemo({ ask }: { ask: Home["ask"] }) {
               type="button"
               aria-pressed={on}
               onClick={() => setCurrent(i)}
+              className="sg-ask"
               style={{
                 textAlign: "left",
                 cursor: "pointer",
@@ -186,6 +217,7 @@ export function AskDemo({ ask }: { ask: Home["ask"] }) {
         })}
       </div>
       <div
+        key={current}
         className="sg-in"
         aria-live="polite"
         style={{
@@ -218,7 +250,8 @@ export function AskDemo({ ask }: { ask: Home["ask"] }) {
           {cur.rows.map((r, i) => (
             <div
               key={i}
-              style={{ display: "flex", justifyContent: "space-between", gap: 12, background: "#F9FAFC", borderRadius: 6, padding: "12px 14px", fontSize: 15 }}
+              className="sg-row-in"
+              style={{ ["--i" as string]: i, display: "flex", justifyContent: "space-between", gap: 12, background: "#F9FAFC", borderRadius: 6, padding: "12px 14px", fontSize: 15 }}
             >
               <span>{r.label}</span>
               <span style={{ fontWeight: 600, color: ROW_TONE[r.tone] ?? "#0C1424" }}>{r.value}</span>
@@ -244,7 +277,7 @@ export function CloseViews({ yourWay }: { yourWay: Home["yourWay"] }) {
   const th = { padding: "10px 12px", fontWeight: 500 } as const;
   const td = { padding: "14px 12px" } as const;
   return (
-    <div style={{ flex: "1 1 560px", minWidth: 0, background: "#FFFFFF", border: "1px solid #D9DEE6", borderRadius: 8, padding: 22 }}>
+    <div data-r style={{ flex: "1 1 560px", minWidth: 0, background: "#FFFFFF", border: "1px solid #D9DEE6", borderRadius: 8, padding: 22 }}>
       <div role="group" aria-label="Close views" style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 16 }}>
         {yourWay.views.map((label, i) => (
           <button key={i} type="button" className="sg-toggle" aria-pressed={i === tab} onClick={() => setTab(i)} style={{ fontWeight: 600 }}>
@@ -262,11 +295,11 @@ export function CloseViews({ yourWay }: { yourWay: Home["yourWay"] }) {
               <th scope="col" style={th}>{yourWay.columns.status}</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody key={tab}>
             {yourWay.tasks.map((r, i) => {
               const tone = TASK_TONE[r.tone] ?? TASK_TONE.wait;
               return (
-                <tr key={i} style={{ borderTop: "1px solid #E4E8EF" }}>
+                <tr key={i} className="sg-row-in" style={{ ["--i" as string]: i, borderTop: "1px solid #E4E8EF" }}>
                   <td style={{ ...td, fontWeight: 600 }}>{r.task}</td>
                   <td style={td}>
                     <span
@@ -318,7 +351,7 @@ export function CloseCalculator({ calc, children }: { calc: Home["calculator"]; 
     <div className="sg-wrap" style={{ display: "flex", flexWrap: "wrap", gap: 56, alignItems: "center" }}>
       <div style={{ flex: "1 1 420px", minWidth: 0 }}>
         {children}
-        <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
+        <div data-rg style={{ display: "flex", flexDirection: "column", gap: 26 }}>
           {sliders.map((s) => (
             <div key={s.id}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 12, marginBottom: 10 }}>
@@ -341,30 +374,30 @@ export function CloseCalculator({ calc, children }: { calc: Home["calculator"]; 
 
 function CalculatorResult({ calc, monthDays, daysSaved }: { calc: Home["calculator"]; monthDays: number; daysSaved: number }) {
   return (
-    <div className="sg-panel" aria-live="polite" style={{ flex: "1 1 440px", minWidth: 0, padding: 40 }}>
+    <div className="sg-panel" data-r aria-live="polite" style={{ flex: "1 1 440px", minWidth: 0, padding: 40 }}>
       <p style={{ margin: 0, fontSize: 15, color: "#A3A9B3" }}>{calc.resultIntro}</p>
       <p
         className="sg-display"
         style={{ margin: "10px 0 0", fontWeight: 700, fontSize: "clamp(72px, 9vw, 124px)", lineHeight: 1, letterSpacing: "-0.05em", color: ACCENT }}
       >
-        {monthDays * 12}
+        <Tween value={monthDays * 12} />
       </p>
       <p style={{ margin: "6px 0 0", fontSize: 20, fontWeight: 600 }}>{calc.yearLabel}</p>
       <div style={{ marginTop: 28, paddingTop: 24, borderTop: "1px solid #2D3546", display: "flex", flexWrap: "wrap", gap: 32 }}>
         <div>
           <p className="sg-display" style={{ margin: 0, fontWeight: 700, fontSize: 34 }}>
-            {monthDays}
+            <Tween value={monthDays} />
           </p>
           <p style={{ margin: "2px 0 0", fontSize: 14, color: "#A3A9B3" }}>{calc.monthLabel}</p>
         </div>
         <div>
           <p className="sg-display" style={{ margin: 0, fontWeight: 700, fontSize: 34 }}>
-            {daysSaved}
+            <Tween value={daysSaved} />
           </p>
           <p style={{ margin: "2px 0 0", fontSize: 14, color: "#A3A9B3" }}>{calc.soonerLabel}</p>
         </div>
       </div>
-      <a href={calc.cta.href} className="sg-btn-accent" style={{ marginTop: 32 }}>
+      <a href={calc.cta.href} className="sg-btn-accent sg-press" style={{ marginTop: 32 }}>
         {calc.cta.label}
       </a>
       <p style={{ margin: "18px 0 0", fontSize: 12, color: "#8B919C" }}>{calc.note}</p>
@@ -414,7 +447,7 @@ export function BookForm({ form, email }: { form: Home["book"]["form"]; email: s
 
   if (status === "sent") {
     return (
-      <div role="status" style={{ background: "#F9FAFC", color: "#0C1424", borderRadius: 8, padding: 34 }}>
+      <div role="status" className="sg-in" style={{ background: "#F9FAFC", color: "#0C1424", borderRadius: 8, padding: 34 }}>
         <p className="sg-display" style={{ margin: "0 0 8px", fontSize: 26, fontWeight: 700 }}>
           {form.successTitle}
         </p>
@@ -457,6 +490,7 @@ export function BookForm({ form, email }: { form: Home["book"]["form"]; email: s
       <button
         type="submit"
         disabled={status === "sending"}
+        className="sg-press"
         style={{
           cursor: status === "sending" ? "wait" : "pointer",
           marginTop: 8,
@@ -485,4 +519,28 @@ export function BookForm({ form, email }: { form: Home["book"]["form"]; email: s
       ) : null}
     </form>
   );
+}
+
+/* A number that glides to its new value (instant with reduced motion). */
+function Tween({ value }: { value: number }) {
+  const [shown, setShown] = useState(value);
+  const from = useRef(value);
+  useEffect(() => {
+    const start = from.current;
+    if (start === value) return;
+    const dur = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 380;
+    const t0 = performance.now();
+    let raf = 0;
+    const step = (t: number) => {
+      const k = dur === 0 ? 1 : Math.min(1, (t - t0) / dur);
+      const eased = 1 - Math.pow(1 - k, 3);
+      const v = Math.round(start + (value - start) * eased);
+      from.current = v;
+      setShown(v);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return <>{shown}</>;
 }

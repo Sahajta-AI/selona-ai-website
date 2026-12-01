@@ -1,4 +1,6 @@
-import { getContent } from "@/lib/content";
+import { getContent, isEditing } from "@/lib/content";
+import { SignalMotion } from "@/components/signal/SignalMotion";
+import "@/components/signal/motion.css";
 import {
   Ask,
   Audiences,
@@ -22,6 +24,7 @@ import {
 // (home.*), so it stays editable in the editor and through the Claude connector.
 export default async function Home() {
   const { home } = await getContent();
+  const editing = await isEditing();
   return (
     <div className="sg">
       <Top top={home.top} />
@@ -40,6 +43,7 @@ export default async function Home() {
       <Proof s={home.proof} />
       <Book s={home.book} />
       <Questions s={home.questions} />
+      {editing ? null : <SignalMotion />}
     </div>
   );
 }

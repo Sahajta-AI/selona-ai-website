@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 /** "01 / Integrations": section number, then the label, then a rule. */
 export function Eyebrow({ n, children, style }: { n: string; children: ReactNode; style?: CSSProperties }) {
   return (
-    <p className="sg-eye" style={style}>
+    <p className="sg-eye" data-r style={style}>
       <span className="sg-eye-num">{n} /</span> {children}
     </p>
   );
@@ -24,7 +24,7 @@ export function Heading({
   style?: CSSProperties;
 }) {
   return (
-    <h2 className="sg-h2" style={{ fontSize: size, maxWidth, ...style }}>
+    <h2 className="sg-h2" data-r style={{ fontSize: size, maxWidth, ...style }}>
       {text}
       {accent ? (
         <>
@@ -36,9 +36,9 @@ export function Heading({
   );
 }
 
-export function SectionNote({ children, style }: { children: ReactNode; style?: CSSProperties }) {
+export function SectionNote({ children, style, ...rest }: { children: ReactNode; style?: CSSProperties; "data-r"?: boolean }) {
   return (
-    <p className="sg-note" style={style}>
+    <p className="sg-note" style={style} {...rest}>
       {children}
     </p>
   );

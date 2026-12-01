@@ -5,7 +5,7 @@ import type { Content } from "@/lib/content/paths";
 // Top bar from the Homepage 2.0 design: logo, section links, webinar and walkthrough buttons.
 export function SiteHeader({ header, brand }: { header: Content["shared"]["header"]; brand: Content["shared"]["brand"] }) {
   return (
-    <header className="sg-chrome" style={{ padding: "0 24px", borderBottom: "1px solid #E4E8EF", background: "#F9FAFC", color: "#0C1424" }}>
+    <header className="sg-chrome sg-header" style={{ padding: "0 24px", borderBottom: "1px solid #E4E8EF", background: "#F9FAFC", color: "#0C1424" }}>
       <nav
         aria-label="Main"
         style={{

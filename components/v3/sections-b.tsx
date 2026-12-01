@@ -29,8 +29,8 @@ function broadTiles(items: Home["capabilities"]["items"]) {
 }
 
 const MX_COLS = 13;
-const MX_CELLS = MX_COLS * 8;
-const MX_FLAGS = new Set([22, 57, 89]);
+const MX_CELLS = MX_COLS * 11;
+const MX_FLAGS = new Set([30, 74, 115]);
 function MatchField() {
   return (
     <div className="b-mx" aria-hidden="true">
@@ -49,9 +49,11 @@ function MatchField() {
 const PLAN = [
   { s: 0, w: 1, st: "done" },
   { s: 0, w: 2, st: "done" },
+  { s: 1, w: 1, st: "done" },
   { s: 1, w: 2, st: "done" },
-  { s: 2, w: 2, st: "now" },
   { s: 2, w: 1, st: "now" },
+  { s: 2, w: 2, st: "now" },
+  { s: 3, w: 1, st: "next" },
   { s: 3, w: 2, st: "next" },
   { s: 4, w: 1, st: "next" },
 ];
@@ -304,7 +306,7 @@ export function Deployment({ s }: { s: Home["deployment"] }) {
               <div className="b-dep-body">
                 <div className="b-dep-top">
                   <p className="b-dep-tag">{o.tag}</p>
-                  {o.badge ? <span className="b-dep-badge">{o.badge}</span> : null}
+                  {plain(o.badge) ? <span className="b-dep-badge">{o.badge}</span> : null}
                 </div>
                 <h3 className="b-dep-name">{o.name}</h3>
                 <p className="b-dep-text">{o.body}</p>

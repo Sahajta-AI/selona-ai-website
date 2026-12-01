@@ -224,12 +224,9 @@ function OwnersView({ tasks }: { tasks: Task[] }) {
     <div className="b-owners">
       {groups.map((g, gi) => (
         <div key={gi} className="b-group">
-          <p className="b-group-head b-in" style={rowStyle(n++)}>
+          <span className="b-group-av b-in" style={rowStyle(n)}>
             <Avatar who={g.who} />
-            <span className="b-count" aria-hidden="true">
-              {g.items.length}
-            </span>
-          </p>
+          </span>
           <ul className="b-list">
             {g.items.map((t, i) => (
               <li key={i} className="b-li b-in" data-tone={toneOf(t.tone)} style={rowStyle(n++)}>

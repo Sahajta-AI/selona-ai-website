@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 
-/** "01 / Integrations": section number, the label, then a short rule. */
+/** The section label above a heading. It arrives with its heading, not on its own. */
 export function Eyebrow({ n, children }: { n?: string; children: ReactNode }) {
   return (
-    <p className="v3-eyebrow" data-r>
+    <p className="v3-eyebrow">
       {n ? <span className="v3-eyebrow-n">{n} /</span> : null}
       <span>{children}</span>
     </p>
@@ -11,9 +11,9 @@ export function Eyebrow({ n, children }: { n?: string; children: ReactNode }) {
 }
 
 /**
- * A display heading: the plain part, then its continuation. The continuation is
- * a quieter grey by default; the serif italic accent is kept for four moments on
- * the page (hero, problem, calculator, closing call to action), pass `serif`.
+ * A display heading: the plain part, then its continuation, in one colour.
+ * `serif` marks the continuation as .v3-accent (the quieter grey second line),
+ * kept for the two ends of the page.
  */
 export function Heading({
   text,
@@ -69,11 +69,7 @@ export function SectionHead({
         {eyebrow ? <Eyebrow n={n}>{eyebrow}</Eyebrow> : null}
         <Heading text={heading} accent={accent} serif={serif} />
       </div>
-      {lead ? (
-        <p className="v3-lead" data-r>
-          {lead}
-        </p>
-      ) : null}
+      {lead ? <p className="v3-lead">{lead}</p> : null}
     </div>
   );
 }

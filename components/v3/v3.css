@@ -1,10 +1,10 @@
 /* Homepage 3.0 design system.
-   Selona's own colours (ink, Selona blue, sky, tint) on a calm canvas, Rahul's
-   type (Inter Tight display, Instrument Serif accent, JetBrains Mono labels) and
-   his ledger grid, now drawn as fine crosses. The water ball from the July site
-   opens and closes the page.
-   Rules: one accent colour per view, hairlines over shadows, numbers in mono or
-   tabular figures, motion on transform and opacity only. */
+   Selona's own colours (ink, Selona blue, sky, tint) on white paper, Newsreader
+   for headings and big numbers, Hanken Grotesk for everything people read or
+   press, IBM Plex Mono only inside product views. The white glass ball from the
+   July site opens and closes the page.
+   Rules: Selona blue is a sparing accent, hairlines over shadows, tabular
+   figures for numbers, motion on transform and opacity only, slow and rare. */
 
 .v3,
 .v3-chrome {
@@ -39,10 +39,21 @@
   --f-serif: var(--f-display);
   --f-mono: var(--font-plex-mono), ui-monospace, monospace;
 
-  /* Shape and motion */
+  /* Status in product views: dots, and the darker text colours that pass AA */
+  --st-done: #1f9d6b;
+  --st-review: #d4891c;
+  --st-wait: #a3acba;
+  --st-active: var(--blue);
+  --st-done-text: var(--green);
+  --st-review-text: var(--amber);
+
+  /* Shape and motion: three radii (small controls, cards, large frames) plus pills */
   --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 18px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+  /* The one raised-surface shadow (product windows, the calculator, the form) */
+  --shadow-card: 0 1px 2px rgba(12, 20, 36, 0.04), 0 24px 56px -28px rgba(12, 20, 36, 0.18);
   --shadow-1: 0 1px 2px rgba(12, 20, 36, 0.04), 0 2px 8px rgba(12, 20, 36, 0.04);
   --shadow-2: 0 1px 2px rgba(12, 20, 36, 0.05), 0 12px 32px -8px rgba(12, 20, 36, 0.12);
   --shadow-3: 0 2px 4px rgba(12, 20, 36, 0.04), 0 32px 80px -24px rgba(12, 20, 36, 0.28);
@@ -162,12 +173,11 @@
 .v3-night .v3-accent {
   color: #95a0b3;
 }
-/* Plain continuation of a heading: same face, quieter colour */
+/* Plain continuation of a heading: one colour with the rest of it. Only the
+   hero and the closing Book section keep the quieter second line (.v3-accent,
+   .c-book-title), so the two ends of the page rhyme. */
 .v3-cont {
-  color: #6b7484;
-}
-.v3-night .v3-cont {
-  color: #95a0b3;
+  color: inherit;
 }
 .v3-lead {
   font-size: clamp(18px, 1.35vw, 20px);
@@ -335,13 +345,9 @@
 }
 .v3-btn-arrow {
   display: inline-flex;
-  width: 22px;
-  height: 22px;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
-  background: var(--sky);
-  color: var(--ink);
+  color: currentColor;
   font-size: 13px;
   transition: transform 0.25s var(--ease);
 }
@@ -482,11 +488,15 @@
   letter-spacing: -0.03em;
 }
 
-/* "Pause motion": everything that loops holds still */
+/* "Pause motion": nothing moves. Animations jump to their end state (pausing
+   them would freeze one-shot entrances on their invisible first frame). */
 .v3[data-still] *,
 .v3[data-still] *::before,
 .v3[data-still] *::after {
-  animation-play-state: paused !important;
+  animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
 }
 
 /* Visually hidden, still read by screen readers */

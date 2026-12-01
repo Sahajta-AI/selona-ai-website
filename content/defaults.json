@@ -486,7 +486,7 @@
             "Mismatches, timing and FX differences flagged",
             "Eliminations drafted for consolidation"
           ],
-          "chipLabel": "UK and US · £12,400 apart",
+          "chipLabel": "UK and India · £12,400 apart",
           "chipStatus": "FX timing"
         },
         {
@@ -556,21 +556,21 @@
           "tone": "done"
         },
         {
-          "task": "Intercompany match · UK and US",
+          "task": "Intercompany match · India",
           "owner": "MR",
           "step": "Treasury sign-off",
           "status": "3 breaks",
           "tone": "break"
         },
         {
-          "task": "Accruals · marketing",
+          "task": "Accruals · Ireland",
           "owner": "AK",
           "step": "FD approval",
           "status": "Drafted",
           "tone": "draft"
         },
         {
-          "task": "Flux commentary · P&L",
+          "task": "Flux commentary · UK",
           "owner": "PS",
           "step": "CFO review",
           "status": "Waiting",
@@ -591,6 +591,7 @@
       "yearLabel": "person-days a year",
       "monthLabel": "person-days every month",
       "soonerLabel": "days sooner to final numbers",
+      "soonerLabelOne": "day sooner to final numbers",
       "cta": {
         "label": "See it on our books",
         "href": "/#book"

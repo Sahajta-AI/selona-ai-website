@@ -140,7 +140,7 @@ const WORDS: Record<string, string> = {
   points: "Bullet points", chipLabel: "Dark strip text", chipStatus: "Dark strip status", yourWay: "Your close, your way",
   views: "View buttons", tasks: "Example tasks", task: "Task", owner: "Owner", status: "Status", calculator: "Time calculator",
   daysLabel: "First slider", targetLabel: "Second slider", peopleLabel: "Third slider", resultIntro: "Result introduction",
-  yearLabel: "Words after the yearly number", monthLabel: "Words after the monthly number", soonerLabel: "Words after the days number",
+  yearLabel: "Words after the yearly number", monthLabel: "Words after the monthly number", soonerLabel: "Words after the days number", soonerLabelOne: "Words after the days number when it is 1",
   deployment: "Deployment", options: "Options", tag: "Small label", bestFor: "Best for", bestForLabel: "'Best for' words",
   compare: "Comparison table", cells: "Cells", audiences: "Who it's for", link: "Link", control: "Security and control",
   certifications: "Certifications note", proof: "Quotes and numbers", quotes: "Quotes", builtBefore: "'Built by' text (start)",

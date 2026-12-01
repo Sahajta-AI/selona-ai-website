@@ -324,7 +324,7 @@
     color 0.35s var(--ease-chrome),
     transform 0.45s var(--ease-chrome);
 }
-@media (max-width: 359px) {
+@media (max-width: 419px) {
   .v3-ov-link {
     font-size: 38px;
   }
@@ -385,8 +385,8 @@
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.6s var(--ease-expo) calc(120ms + var(--i, 0) * 40ms),
-    transform 0.9s var(--ease-expo) calc(120ms + var(--i, 0) * 40ms);
+    opacity 0.6s var(--ease-expo) calc(120ms + min(var(--i, 0), 3) * 40ms),
+    transform 0.9s var(--ease-expo) calc(120ms + min(var(--i, 0), 3) * 40ms);
 }
 
 /* Page behind the open menu holds still */
@@ -496,8 +496,16 @@ html.v3-menu-open body {
   .v3-footer-cols li {
     min-height: 44px;
   }
+  .v3-footer-email {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 .v3-footer-cols a {
+  display: inline-flex;
+  align-items: center;
+  min-height: inherit;
   font-size: 15.5px;
   font-weight: 500;
   line-height: 1.35;

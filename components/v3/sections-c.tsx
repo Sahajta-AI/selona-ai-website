@@ -65,6 +65,7 @@ export function Control({ s }: { s: Home["control"] }) {
               <LinkArrow />
             </a>
           </div>
+          <Trail t={s.trail} />
         </div>
         <ul className="c-sec-list" data-r>
           {s.items.map((it, i) => (
@@ -76,6 +77,56 @@ export function Control({ s }: { s: Home["control"] }) {
         </ul>
       </div>
     </section>
+  );
+}
+
+// A reference that looks like a ledger ID ("JE-2611-0417") is set in mono.
+const ID = /^[A-Z]{2,4}-[\d-]+$/;
+
+// A crop of the close pack: one line, its amount, and where it came from
+// (ledger entry, source file, the rule that produced it), then who signed it
+// off. The words below the heading say the same thing, so it is hidden from
+// screen readers.
+function Trail({ t }: { t: Home["control"]["trail"] }) {
+  return (
+    <div className="c-trail" aria-hidden="true" data-r>
+      <div className="c-trail-top">
+        <span>{t.pack}</span>
+        <span className="c-trail-pos">{t.position}</span>
+      </div>
+      <div className="c-trail-line">
+        <div className="c-trail-what">
+          <p className="c-trail-name">{t.name}</p>
+          <p className="c-trail-account">{t.account}</p>
+        </div>
+        <p className="c-trail-amount">{t.amount}</p>
+      </div>
+      <div className="c-trail-src">
+        <p className="c-trail-label">{t.sourceLabel}</p>
+        <dl className="c-trail-chain">
+          {t.chain.map((c, i) => (
+            <div key={i} className="c-trail-row">
+              <dt>{c.name}</dt>
+              <dd>
+                <span className="c-trail-ref" data-id={ID.test(c.detail) || undefined}>
+                  {c.detail}
+                </span>
+                <svg className="c-trail-go" viewBox="0 0 12 12" focusable="false">
+                  <path d="M3.5 8.5l5-5M4.5 3.5h4v4" />
+                </svg>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div className="c-trail-foot">
+        <span className="c-trail-ok">
+          <span className="c-trail-dot" />
+          {t.approval}
+        </span>
+        <span className="c-trail-time">{t.time}</span>
+      </div>
+    </div>
   );
 }
 

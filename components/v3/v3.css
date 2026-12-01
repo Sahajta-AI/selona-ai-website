@@ -108,12 +108,14 @@
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
+/* Page rhythm (round 3): one step for every section, a touch more for the
+   problem statement, less for the tight bands. ~108px at 1440. */
 .v3-section {
   position: relative;
-  padding-block: clamp(88px, 10vw, 136px);
+  padding-block: clamp(72px, 7.5vw, 116px);
 }
 .v3-section--tight {
-  padding-block: clamp(64px, 7vw, 96px);
+  padding-block: clamp(56px, 5.5vw, 80px);
 }
 /* One light ground for the whole page (white paper) and one dark (night):
    light sections that meet are parted by a hairline, not a change of colour.
@@ -167,17 +169,14 @@
   line-height: 1.3;
   letter-spacing: -0.012em;
 }
-/* Second sentence of a heading: same face and weight, quieter colour.
-   (No italic accent: one voice for every heading.) */
+/* Second sentence of a heading: same face, weight and colour.
+   (No italic accent, no grey: one voice for every heading.) */
 .v3-accent {
-  color: #6b7484;
+  color: inherit;
 }
-.v3-night .v3-accent {
-  color: #95a0b3;
-}
-/* Plain continuation of a heading: one colour with the rest of it. Only the
-   hero and the closing Book section keep the quieter second line (.v3-accent,
-   .c-book-title), so the two ends of the page rhyme. */
+/* Plain continuation of a heading: one colour with the rest of it. Since
+   round 3 every heading is one colour, the hero and the closing Book section
+   included: size carries the second sentence, not a grey. */
 .v3-cont {
   color: inherit;
 }
@@ -404,7 +403,7 @@
   box-shadow: none;
 }
 
-/* Pointer-follow light on cards (enabled by the motion layer) */
+/* Cards that lift a little under the pointer */
 .v3-lift {
   isolation: isolate;
   transition:
@@ -421,23 +420,18 @@
 
 /* ---------- Motion: scroll reveals (set up by V3Motion) ---------- */
 /* One grammar for the whole page: content settles up 12px as it arrives,
-   0.6s on a soft expo curve. Headings also come into focus from a light blur,
-   once. Nothing else moves on scroll. */
+   0.6s on a soft expo curve. No blur, no scale: nothing else moves on
+   scroll. */
 .v3-motion .v3-pre {
   opacity: 0.001;
   transform: translate3d(0, 12px, 0);
 }
-.v3-motion :is(.v3-h1, .v3-h2).v3-pre:not(.v3-on) {
-  filter: blur(6px);
-}
 .v3-motion .v3-on {
   opacity: 1;
   transform: none;
-  filter: none;
   transition:
     opacity 0.6s var(--ease-out) var(--d, 0ms),
-    transform 0.6s var(--ease-out) var(--d, 0ms),
-    filter 0.7s var(--ease-out) var(--d, 0ms);
+    transform 0.6s var(--ease-out) var(--d, 0ms);
 }
 /* Hero entrance plays on first paint, CSS only */
 @keyframes v3Rise {

@@ -1,3 +1,4 @@
+import type { CSSProperties, ReactNode } from "react";
 import type { Content } from "@/lib/content/paths";
 import { SectionHead } from "./parts";
 import { CloseCalculator, CloseScreen } from "./interactive-b";
@@ -9,8 +10,23 @@ type Home = Content["home"];
 const plain = (t: string) => t.replace(/[​-‍⁠-⁤﻿]/g, "").trim();
 
 /* ------------------------------------------------------------------ */
-/* 06 Capabilities: the six parts of the close, set as editorial rows   */
+/* 06 Capabilities: six parts of the close as a bento, each tile with  */
+/* a small crop of the product doing that part                         */
 /* ------------------------------------------------------------------ */
+
+type Frags = Home["capabilities"]["fragments"];
+
+// Tile size by position, in the order Rahul lists the six parts: two of
+// different widths, then three thirds, then the board pack across the row.
+const SHAPE = ["narrow", "wide", "third", "third", "third", "pano"] as const;
+const FRAGMENTS: ((f: Frags) => ReactNode)[] = [
+  (f) => <JournalView f={f.journal} />,
+  (f) => <ReconView f={f.recon} />,
+  (f) => <IntercompanyView f={f.intercompany} />,
+  (f) => <FluxView f={f.flux} />,
+  (f) => <SignOffView f={f.monthEnd} />,
+  (f) => <BoardPackView f={f.report} />,
+];
 
 export function Capabilities({ s }: { s: Home["capabilities"] }) {
   return (
@@ -18,23 +34,307 @@ export function Capabilities({ s }: { s: Home["capabilities"] }) {
       <div className="v3-wrap">
         <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} lead={s.sub} />
         <div className="b-caps-grid" data-r>
-          {s.items.map((c, i) => (
-            <article key={i} className="b-cap">
-              <h3 className="b-cap-title">{c.title}</h3>
-              <p className="b-cap-line">{c.line}</p>
-              <ul className="b-cap-points">
-                {c.points.map((p, j) => (
-                  <li key={j}>{p}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
+          {s.items.map((c, i) => {
+            const view = FRAGMENTS[i];
+            const shape = SHAPE[i] ?? "third";
+            // In the thirds the crop shows what the points say, so the points
+            // are kept for screen readers and the tile stays one line and a view.
+            const quiet = shape === "third" && Boolean(view);
+            return (
+              <article key={i} className="b-cap" data-shape={shape}>
+                <div className="b-cap-copy">
+                  <h3 className="b-cap-title">{c.title}</h3>
+                  <p className="b-cap-line">{c.line}</p>
+                  <ul className={quiet ? "b-cap-points v3-sr" : "b-cap-points"}>
+                    {c.points.map((p, j) => (
+                      <li key={j}>{p}</li>
+                    ))}
+                  </ul>
+                </div>
+                {view ? (
+                  <div className="b-cap-shot" aria-hidden="true">
+                    {view(s.fragments)}
+                  </div>
+                ) : null}
+              </article>
+            );
+          })}
         </div>
         <p className="b-note" data-r>
           {s.note}
         </p>
       </div>
     </section>
+  );
+}
+
+// The product crops, drawn as sheets: a column header row, hairlines between
+// rows and columns, figures in mono. Decorative (the tile's own words carry
+// the meaning), so they hold no buttons or links: the "buttons" are drawn.
+function Status({ tone, children }: { tone: string; children: ReactNode }) {
+  return (
+    <span className="b-fx-state" data-tone={plain(tone)}>
+      <span className="b-dot" />
+      <span className="b-fx-state-text">{children}</span>
+    </span>
+  );
+}
+
+function Clip() {
+  return (
+    <svg className="b-fx-clip" viewBox="0 0 16 16" width="14" height="14" fill="none">
+      <path
+        d="M10.5 5.5 6.3 9.7a1.2 1.2 0 0 0 1.7 1.7l4.6-4.6a2.6 2.6 0 0 0-3.7-3.7L4.2 7.8a4 4 0 0 0 5.7 5.7l3.6-3.6"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+// A debit or credit cell. On a narrow crop the two columns fold into one, so
+// the cell carries its own small "Debit"/"Credit" word, shown only then.
+function Amount({ side, value }: { side: string; value: string }) {
+  if (!plain(value)) return <span className="b-sh-c b-sh-n b-sh-blank" />;
+  return (
+    <span className="b-sh-c b-sh-n">
+      <span className="b-fx-side">{side}</span>
+      {value}
+    </span>
+  );
+}
+
+function JournalView({ f }: { f: Frags["journal"] }) {
+  return (
+    <div className="b-fx b-fx-jnl">
+      <div className="b-fx-bar">
+        <span className="b-fx-ref">{f.ref}</span>
+        <span className="b-fx-meta">{f.entity}</span>
+        <Status tone="review">{f.state}</Status>
+      </div>
+      <p className="b-fx-cap">{f.title}</p>
+      <div className="b-sh b-sh-jnl">
+        <div className="b-sh-row b-sh-head">
+          <span className="b-sh-c">{f.accountLabel}</span>
+          <span className="b-sh-c b-sh-n">{f.debitLabel}</span>
+          <span className="b-sh-c b-sh-n">{f.creditLabel}</span>
+        </div>
+        {f.lines.map((l, i) => (
+          <div key={i} className="b-sh-row">
+            <span className="b-sh-c b-sh-strong">{l.account}</span>
+            <Amount side={f.debitLabel} value={l.debit} />
+            <Amount side={f.creditLabel} value={l.credit} />
+          </div>
+        ))}
+        <div className="b-sh-row b-sh-total">
+          <span className="b-sh-c">{f.totalLabel}</span>
+          <span className="b-sh-c b-sh-n">{f.total}</span>
+          <span className="b-sh-c b-sh-n">{f.total}</span>
+        </div>
+      </div>
+      <div className="b-fx-pad">
+        <div className="b-fx-file">
+          <Clip />
+          <span className="b-fx-file-name">{f.support}</span>
+          <span className="b-fx-file-meta">{f.supportDetail}</span>
+        </div>
+      </div>
+      <div className="b-fx-actions">
+        <span className="b-fx-btn">{f.decline}</span>
+        <span className="b-fx-btn b-fx-btn--ink">{f.approve}</span>
+      </div>
+    </div>
+  );
+}
+
+// "214 of 217 matched" → 0.986, for the little meter; nothing readable, nothing shown.
+function ratio(t: string) {
+  const m = plain(t).match(/([\d,]+)\D+([\d,]+)/);
+  if (!m) return 1;
+  const a = Number(m[1].replace(/,/g, ""));
+  const b = Number(m[2].replace(/,/g, ""));
+  return b > 0 ? Math.min(1, a / b) : 1;
+}
+
+function ReconView({ f }: { f: Frags["recon"] }) {
+  return (
+    <div className="b-fx b-fx-rec">
+      <div className="b-fx-bar">
+        <span className="b-fx-strong">{f.account}</span>
+        <span className="b-fx-meta b-fx-hide-s">{f.entity}</span>
+        <span className="b-fx-end b-fx-match">
+          <span className="b-fx-meter" style={{ ["--p" as string]: ratio(f.summary) } as CSSProperties} />
+          <span className="b-fx-meta">{f.summary}</span>
+        </span>
+      </div>
+      <div className="b-sh b-sh-rec">
+        <div className="b-sh-row b-sh-head">
+          <span className="b-sh-c b-sh-date">{f.dateLabel}</span>
+          <span className="b-sh-c b-sh-text">{f.textLabel}</span>
+          <span className="b-sh-c b-sh-ref">{f.refLabel}</span>
+          <span className="b-sh-c b-sh-n">{f.amountLabel}</span>
+          <span className="b-sh-c">{f.stateLabel}</span>
+        </div>
+        {f.rows.map((r, i) => (
+          <div key={i} className="b-sh-row" data-tone={plain(r.tone)}>
+            <span className="b-sh-c b-sh-date b-sh-mono">{r.date}</span>
+            <span className="b-sh-c b-sh-text b-sh-strong" data-tone={plain(r.tone)}>
+              <span className="b-dot b-sh-dotin" />
+              {r.text}
+            </span>
+            <span className="b-sh-c b-sh-ref b-sh-mono">{r.ref}</span>
+            <span className="b-sh-c b-sh-n">{r.amount}</span>
+            <span className="b-sh-c">
+              <Status tone={r.tone}>{r.state}</Status>
+            </span>
+          </div>
+        ))}
+      </div>
+      <p className="b-fx-foot">{f.routed}</p>
+    </div>
+  );
+}
+
+function IntercompanyView({ f }: { f: Frags["intercompany"] }) {
+  return (
+    <div className="b-fx b-fx-ic">
+      <div className="b-fx-bar">
+        <span className="b-fx-strong">{f.title}</span>
+        <Status tone="review">{f.state}</Status>
+      </div>
+      <div className="b-sh b-sh-ic">
+        <div className="b-sh-row b-sh-head">
+          <span className="b-sh-c">{f.entityLabel}</span>
+          <span className="b-sh-c b-sh-n b-sh-booked">{f.bookedLabel}</span>
+          <span className="b-sh-c b-sh-n">{f.gbpLabel}</span>
+        </div>
+        {f.rows.map((r, i) => (
+          <div key={i} className="b-sh-row">
+            <span className="b-sh-c b-sh-two">
+              <span className="b-sh-strong">{r.entity}</span>
+              <span className="b-fx-meta">{r.text}</span>
+            </span>
+            <span className="b-sh-c b-sh-n b-sh-booked">{r.amount}</span>
+            <span className="b-sh-c b-sh-n b-sh-two">
+              <span className="b-sh-strong">{r.gbp}</span>
+              <span className="b-fx-meta b-sh-alt">{r.amount}</span>
+            </span>
+          </div>
+        ))}
+        <div className="b-sh-row b-sh-flag">
+          <span className="b-sh-c b-sh-span2">{f.diffLabel}</span>
+          <span className="b-sh-c b-sh-n">{f.diff}</span>
+        </div>
+      </div>
+      <p className="b-fx-foot">
+        <Status tone="draft">{f.elimination}</Status>
+      </p>
+    </div>
+  );
+}
+
+function FluxView({ f }: { f: Frags["flux"] }) {
+  return (
+    <div className="b-fx b-fx-flux">
+      <div className="b-fx-bar">
+        <span className="b-fx-strong">{f.title}</span>
+      </div>
+      <div className="b-sh b-sh-flux">
+        <div className="b-sh-row b-sh-head">
+          <span className="b-sh-c">{f.accountLabel}</span>
+          <span className="b-sh-c b-sh-n">{f.actualLabel}</span>
+          <span className="b-sh-c b-sh-n b-sh-budget">{f.budgetLabel}</span>
+          <span className="b-sh-c b-sh-n">{f.varianceLabel}</span>
+        </div>
+        {f.rows.map((r, i) => (
+          <div key={i} className="b-sh-row" data-tone={plain(r.tone)}>
+            <span className="b-sh-c b-sh-strong">{r.account}</span>
+            <span className="b-sh-c b-sh-n">{r.actual}</span>
+            <span className="b-sh-c b-sh-n b-sh-budget">{r.budget}</span>
+            <span className="b-sh-c b-sh-n b-sh-var">{r.variance}</span>
+          </div>
+        ))}
+      </div>
+      <div className="b-fx-pad b-fx-why">
+        <Status tone="review">{f.threshold}</Status>
+        <p className="b-fx-comment">{f.comment}</p>
+        <p className="b-fx-linked">
+          <Clip />
+          {f.linked}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function SignOffView({ f }: { f: Frags["monthEnd"] }) {
+  return (
+    <div className="b-fx b-fx-sign">
+      <div className="b-fx-bar">
+        <span className="b-fx-strong">{f.title}</span>
+        <span className="b-fx-meta b-fx-end">{f.progress}</span>
+      </div>
+      <div className="b-sh b-sh-sign">
+        <div className="b-sh-row b-sh-head">
+          <span className="b-sh-c">{f.roleLabel}</span>
+          <span className="b-sh-c">{f.ownerLabel}</span>
+          <span className="b-sh-c b-sh-n">{f.stateLabel}</span>
+        </div>
+        {f.steps.map((st, i) => (
+          <div key={i} className="b-sh-row" data-tone={plain(st.tone)}>
+            <span className="b-sh-c">
+              <Status tone={st.tone}>{st.role}</Status>
+            </span>
+            <span className="b-sh-c">
+              <span className="b-fx-who">{st.owner}</span>
+            </span>
+            <span className="b-sh-c b-sh-n b-sh-when">{st.state}</span>
+          </div>
+        ))}
+      </div>
+      <p className="b-fx-foot">
+        <Status tone="review">{f.blocked}</Status>
+      </p>
+    </div>
+  );
+}
+
+function BoardPackView({ f }: { f: Frags["report"] }) {
+  return (
+    <div className="b-fx b-fx-pack">
+      <div className="b-fx-bar">
+        <span className="b-fx-strong">{f.title}</span>
+        <span className="b-fx-meta b-fx-end">{f.state}</span>
+      </div>
+      <div className="b-fx-pack-body">
+        <div className="b-sh b-sh-pl">
+          <div className="b-sh-row b-sh-head">
+            <span className="b-sh-c">{f.lineLabel}</span>
+            <span className="b-sh-c b-sh-n">{f.nowLabel}</span>
+            <span className="b-sh-c b-sh-n b-sh-prev">{f.prevLabel}</span>
+            <span className="b-sh-c b-sh-n">{f.changeLabel}</span>
+          </div>
+          {f.rows.map((r, i) => (
+            <div key={i} className="b-sh-row">
+              <span className="b-sh-c b-sh-strong">{r.label}</span>
+              <span className="b-sh-c b-sh-n b-sh-strong">{r.now}</span>
+              <span className="b-sh-c b-sh-n b-sh-prev b-sh-dim">{r.prev}</span>
+              <span className="b-sh-c b-sh-n">{r.change}</span>
+            </div>
+          ))}
+        </div>
+        <div className="b-fx-note">
+          <p className="b-fx-note-label">{f.commentaryLabel}</p>
+          <p className="b-fx-note-text">{f.commentary}</p>
+          <p className="b-fx-linked">
+            <Clip />
+            {f.source}
+          </p>
+        </div>
+      </div>
+    </div>
   );
 }
 

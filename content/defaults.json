@@ -3,7 +3,7 @@
     "meta": {
       "title": "Selona — Privacy-first AI for the financial close",
       "titleTemplate": "%s | Selona",
-      "description": "Selona runs your month-end and quarter-end close on your ERP and Excel. It learns your rules, handles the routine matching and brings only genuine breaks to a person. Run it in the cloud or on premise."
+      "description": "Selona runs your month-end and quarter-end close on your ERP and Excel. It learns your rules, handles the routine matching and brings only genuine breaks to a person. Run it in the cloud or on-premises."
     },
     "brand": {
       "logoSrc": "/brand/selona-logo-official.svg",
@@ -144,13 +144,13 @@
   "home": {
     "meta": {
       "title": "Selona — Privacy-first AI for the financial close",
-      "description": "Selona runs your month-end and quarter-end close on your ERP and Excel. It learns your rules, handles the routine matching and brings only genuine breaks to a person. Run it in the cloud or on premise."
+      "description": "Selona runs your month-end and quarter-end close on your ERP and Excel. It learns your rules, handles the routine matching and brings only genuine breaks to a person. Run it in the cloud or on-premises."
     },
     "top": {
       "eyebrow": "Privacy-first AI for the month-end and quarter-end close",
       "headline": "Close the books faster.",
       "headlineAccent": "With far less manual work.",
-      "sub": "Selona runs your close on your ERP and Excel. It learns your rules, handles the routine matching and brings only genuine breaks to a person. Run it in the cloud or on premise, inside your own network.",
+      "sub": "Selona runs your close on your ERP and Excel. It learns your rules, handles the routine matching and brings only genuine breaks to a person. Run it in the cloud or on-premises, inside your own network.",
       "primary": {
         "label": "Book a close walkthrough",
         "href": "/#book"
@@ -401,7 +401,7 @@
       "eyebrow": "Why Selona is different",
       "heading": "Finance wants AI.",
       "headingAccent": "It also wants to know where the ledger goes.",
-      "body": "So Selona lets you choose where the AI runs. Run it in the cloud, or run the AI infrastructure on premise, inside your own network. Either way, the decision about your ledger stays with you.",
+      "body": "So Selona lets you choose where the AI runs. Run it in the cloud, or run the AI infrastructure on-premises, inside your own network. Either way, the decision about your ledger stays with you.",
       "stats": [
         {
           "value": "77%",
@@ -505,6 +505,216 @@
           ]
         }
       ],
+      "fragments": {
+        "journal": {
+          "ref": "JNL-1142",
+          "entity": "Acme UK",
+          "state": "Awaiting approval",
+          "title": "Accrued audit fee, November",
+          "accountLabel": "Account",
+          "debitLabel": "Debit",
+          "creditLabel": "Credit",
+          "lines": [
+            {
+              "account": "6120 Audit and accountancy",
+              "debit": "18,500.00",
+              "credit": ""
+            },
+            {
+              "account": "2310 Accruals",
+              "debit": "",
+              "credit": "18,500.00"
+            }
+          ],
+          "totalLabel": "Total",
+          "total": "18,500.00",
+          "support": "Audit fee schedule.xlsx",
+          "supportDetail": "Row 14, monthly accrual rule",
+          "decline": "Send back",
+          "approve": "Approve"
+        },
+        "recon": {
+          "account": "Barclays current account ···4471",
+          "entity": "Acme UK",
+          "summary": "214 of 217 matched",
+          "dateLabel": "Date",
+          "textLabel": "Bank line",
+          "refLabel": "Matched to",
+          "amountLabel": "Amount £",
+          "stateLabel": "Status",
+          "rows": [
+            {
+              "date": "27 Nov",
+              "text": "Stripe payout",
+              "ref": "SI-20418",
+              "amount": "12,480.00",
+              "state": "Matched",
+              "tone": "done"
+            },
+            {
+              "date": "28 Nov",
+              "text": "HMRC VAT, quarter to Sept",
+              "ref": "VAT-Q3",
+              "amount": "−41,215.60",
+              "state": "Matched",
+              "tone": "done"
+            },
+            {
+              "date": "28 Nov",
+              "text": "Amex settlement",
+              "ref": "PI-77102",
+              "amount": "−2,937.45",
+              "state": "Matched",
+              "tone": "done"
+            },
+            {
+              "date": "29 Nov",
+              "text": "Unidentified receipt",
+              "ref": "No match",
+              "amount": "3,200.00",
+              "state": "To review",
+              "tone": "review"
+            },
+            {
+              "date": "30 Nov",
+              "text": "Payroll, November",
+              "ref": "PR-1130",
+              "amount": "−912,604.18",
+              "state": "Matched",
+              "tone": "done"
+            }
+          ],
+          "routed": "Sent to PS with the bank line and three near matches"
+        },
+        "intercompany": {
+          "title": "Acme UK and Acme India",
+          "state": "Difference",
+          "entityLabel": "Entity",
+          "bookedLabel": "Booked",
+          "gbpLabel": "GBP at 106.90",
+          "rows": [
+            {
+              "entity": "Acme UK",
+              "text": "Receivable",
+              "amount": "GBP 250,000.00",
+              "gbp": "250,000.00"
+            },
+            {
+              "entity": "Acme India",
+              "text": "Payable",
+              "amount": "INR 2,68,55,000",
+              "gbp": "251,216.09"
+            }
+          ],
+          "diffLabel": "FX difference",
+          "diff": "1,216.09",
+          "elimination": "Elimination JNL-1150 drafted for consolidation"
+        },
+        "flux": {
+          "title": "Acme UK, November against budget",
+          "accountLabel": "Account",
+          "actualLabel": "Actual £",
+          "budgetLabel": "Budget £",
+          "varianceLabel": "Var.",
+          "rows": [
+            {
+              "account": "Travel and subsistence",
+              "actual": "84,210",
+              "budget": "61,000",
+              "variance": "+38%",
+              "tone": "review"
+            },
+            {
+              "account": "Professional fees",
+              "actual": "27,300",
+              "budget": "25,000",
+              "variance": "+9%",
+              "tone": "done"
+            },
+            {
+              "account": "Software",
+              "actual": "41,880",
+              "budget": "42,500",
+              "variance": "−1%",
+              "tone": "done"
+            }
+          ],
+          "threshold": "Over your 10% threshold",
+          "comment": "Q4 sales offsite in Dublin, £19,860 across 3 invoices. Higher rail fares make up the rest.",
+          "linked": "3 invoices linked"
+        },
+        "monthEnd": {
+          "title": "November close, Acme Ireland",
+          "progress": "Day 4 of 6",
+          "roleLabel": "Sign-off",
+          "ownerLabel": "Owner",
+          "stateLabel": "Signed",
+          "steps": [
+            {
+              "role": "Prepared",
+              "owner": "AK",
+              "state": "2 Dec",
+              "tone": "done"
+            },
+            {
+              "role": "Reviewed",
+              "owner": "MR",
+              "state": "3 Dec",
+              "tone": "done"
+            },
+            {
+              "role": "FD approval",
+              "owner": "PS",
+              "state": "With PS",
+              "tone": "review"
+            },
+            {
+              "role": "CFO sign-off",
+              "owner": "JD",
+              "state": "Next",
+              "tone": "wait"
+            }
+          ],
+          "blocked": "Payroll accrual is waiting on the payroll file"
+        },
+        "report": {
+          "title": "Board pack, November",
+          "state": "Draft from approved numbers",
+          "lineLabel": "£ unless stated",
+          "nowLabel": "Nov",
+          "prevLabel": "Oct",
+          "changeLabel": "Change",
+          "rows": [
+            {
+              "label": "Revenue",
+              "now": "£4.82m",
+              "prev": "£4.54m",
+              "change": "+6.2%"
+            },
+            {
+              "label": "Gross margin",
+              "now": "61.4%",
+              "prev": "60.2%",
+              "change": "+1.2 pts"
+            },
+            {
+              "label": "Operating costs",
+              "now": "£2.11m",
+              "prev": "£2.18m",
+              "change": "−3.2%"
+            },
+            {
+              "label": "Cash",
+              "now": "£6.31m",
+              "prev": "£5.98m",
+              "change": "+5.5%"
+            }
+          ],
+          "commentaryLabel": "Commentary",
+          "commentary": "Revenue rose 6.2% on October, led by new UK subscriptions. Operating costs fell 3.2% as the Ireland office move completed.",
+          "source": "Linked to the trial balance and 14 approved journals"
+        }
+      },
       "note": "Illustrative examples."
     },
     "yourWay": {
@@ -598,7 +808,7 @@
         {
           "tag": "On-prem · Hybrid",
           "name": "AI in a Box",
-          "body": "The AI infrastructure runs on premise, inside your network. A frontier model can stand by as backup, with cloud as failover.",
+          "body": "The AI infrastructure runs on-premises, inside your network. A frontier model can stand by as backup, with cloud as failover.",
           "bestFor": "audit firms and regulated teams",
           "badge": "Most private",
           "highlighted": true
@@ -628,7 +838,7 @@
           "cells": [
             "Vendor cloud",
             "Vendor cloud",
-            "Cloud or on premise, your choice"
+            "Cloud or on-premises, your choice"
           ]
         },
         {
@@ -665,7 +875,7 @@
       "items": [
         {
           "name": "Finance teams",
-          "body": "For CFOs and controllers at companies with $40M–$2B in revenue. Begin with one entity’s monthly close, then extend to further entities, quarter-end and consolidation.",
+          "body": "For CFOs and controllers at companies with £30M–£1.5B in revenue. Begin with one entity’s monthly close, then extend to further entities, quarter-end and consolidation.",
           "points": [
             "Single or multi-entity close",
             "Month-end and quarter-end",
@@ -679,7 +889,7 @@
         },
         {
           "name": "Accounting firms",
-          "body": "Run every client’s close from a single place, in the cloud or on premise. Each client’s context remains fully separate.",
+          "body": "Run every client’s close from a single place, in the cloud or on-premises. Each client’s context remains fully separate.",
           "points": [
             "First 25 client entities included",
             "Audit-ready evidence pack for every client",
@@ -699,8 +909,8 @@
       "headingAccent": "to your auditor.",
       "items": [
         {
-          "name": "Cloud or on premise",
-          "body": "Run it in the cloud, or on premise with AI in a Box so the AI sits on hardware you control."
+          "name": "Cloud or on-premises",
+          "body": "Run it in the cloud, or on-premises with AI in a Box so the AI sits on hardware you control."
         },
         {
           "name": "Every number has a source",
@@ -718,13 +928,37 @@
       "link": {
         "label": "Request security documentation",
         "href": "/#book"
+      },
+      "trail": {
+        "pack": "November close pack",
+        "position": "Line 14 of 212",
+        "name": "Accrued audit fee",
+        "account": "Acme UK Ltd · 2310 Accruals",
+        "amount": "£18,500.00",
+        "sourceLabel": "Traced to",
+        "chain": [
+          {
+            "name": "Ledger entry",
+            "detail": "JNL-1142"
+          },
+          {
+            "name": "Source file",
+            "detail": "Audit fee schedule.xlsx · row 14"
+          },
+          {
+            "name": "Rule",
+            "detail": "Monthly accrual rule · v7"
+          }
+        ],
+        "approval": "Approved by P. Shah",
+        "time": "2 Dec, 16:42"
       }
     },
     "proof": {
       "eyebrow": "From finance leaders using Selona",
       "quotes": [
         {
-          "quote": "“I don’t have to pay premium dollars to auditors anymore.”",
+          "quote": "“I don’t have to pay premium fees to auditors anymore.”",
           "attribution": "CFO, enterprise pilot"
         },
         {

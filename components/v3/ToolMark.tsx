@@ -29,12 +29,13 @@ const BOX: Record<string, [number, number, number, number]> = {
   slack: [2, 3, 19, 19],
 };
 
-// Marks that already spell the brand: shown alone, the name is read out only.
-const WORDMARKS = new Set(["sap", "sage"]);
+// Marks that already spell the brand (Xero's roundel holds its name): shown
+// alone, the name is read out only.
+const WORDMARKS = new Set(["sap", "sage", "xero"]);
 
 // Optical size against the row height: dense wordmarks sit a little smaller,
 // round marks a touch larger, so the row reads as one weight.
-const SCALE: Record<string, number> = { sap: 1, sage: 0.98, xero: 1.08, gmail: 0.86, slack: 0.94 };
+const SCALE: Record<string, number> = { sap: 1, sage: 1.24, xero: 1.3, gmail: 0.86, slack: 0.94 };
 
 // Editor markers are zero-width characters; their presence means the page is
 // open in the editor, where the name must stay visible to be clickable.

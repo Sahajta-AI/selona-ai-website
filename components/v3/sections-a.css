@@ -7,11 +7,6 @@
   --a-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* A revealed heading must end sharp. The shared blur rule (.v3-pre on h2) is
-   more specific than .v3-on, so restate the end state for these sections. */
-.v3-motion :is(.a-int, .a-ask, .a-prob, .a-why, .a-how) .v3-pre.v3-on {
-  filter: none;
-}
 
 /* =========================================================
    01 Integrations: works with
@@ -695,5 +690,5 @@
 
 /* Page rhythm: the problem gets more air than its neighbours */
 .a-prob {
-  padding-block: clamp(112px, 13vw, 184px);
+  padding-block: clamp(96px, 9.5vw, 144px);
 }

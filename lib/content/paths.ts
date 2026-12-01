@@ -147,6 +147,24 @@ const WORDS: Record<string, string> = {
   builtNames: "'Built by' company names", builtAfter: "'Built by' text (end)", book: "Book a walkthrough", altLead: "'Prefer to see it first' words",
   emailLead: "'Or email' words", emailPlaceholder: "Email example text", erp: "ERP question", erps: "ERP choices",
   successTitle: "After sending (heading)", successBody: "After sending (text)", error: "When sending fails", questions: "Questions and answers",
+  trail: "Audit trail example", pack: "Close pack name", position: "Line number", account: "Account", amount: "Amount",
+  sourceLabel: "'Traced to' words", chain: "Where the number came from", approval: "Who approved it", time: "When it was approved",
+  // Capabilities: the small product views in each tile
+  fragments: "Small product views", journal: "Journal example", recon: "Bank reconciliation example",
+  intercompany: "Intercompany example", flux: "Variance example", monthEnd: "Close sign-off example", report: "Board pack example",
+  ref: "Reference", entity: "Company", state: "Status words", accountLabel: "'Account' column", debitLabel: "'Debit' column",
+  creditLabel: "'Credit' column", lines: "Journal lines", debit: "Debit amount", credit: "Credit amount", support: "Attached file",
+  supportDetail: "Attached file details", decline: "'Send back' button", approve: "'Approve' button", summary: "Summary",
+  date: "Date", text: "Description", routed: "Who it went to", diffLabel: "'Difference' words",
+  diff: "Difference amount", actualLabel: "'Actual' words", actual: "Actual amount", budgetLabel: "'Budget' words",
+  budget: "Budget amount", variance: "Variance", threshold: "Threshold note", comment: "Explanation", linked: "Linked items",
+  progress: "Progress", blocked: "What is blocked", nowLabel: "This month (column)", prevLabel: "Last month (column)",
+  changeLabel: "'Change' column", now: "This month", prev: "Last month", change: "Change", commentaryLabel: "'Commentary' words",
+  commentary: "Commentary", source: "Source line", elimination: "Elimination line",
+  total: "Total amount", totalLabel: "'Total' words", dateLabel: "'Date' column", textLabel: "'Bank line' column",
+  refLabel: "'Matched to' column", amountLabel: "'Amount' column", stateLabel: "'Status' column", entityLabel: "'Entity' column",
+  bookedLabel: "'Booked' column", gbpLabel: "'GBP' column", gbp: "Amount in GBP", varianceLabel: "'Variance' column",
+  roleLabel: "'Sign-off' column", ownerLabel: "'Owner' column", lineLabel: "First column heading",
 };
 
 /** Plain-words name for a key, for people: "home.problem.stats.2.value" → "Home page › The problem › Numbers › item 3 › Number". */

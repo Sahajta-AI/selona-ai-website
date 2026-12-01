@@ -12,8 +12,8 @@ export function Eyebrow({ n, children }: { n?: string; children: ReactNode }) {
 
 /**
  * A display heading: the plain part, then its continuation, in one colour.
- * `serif` marks the continuation as .v3-accent (the quieter grey second line),
- * kept for the two ends of the page.
+ * `serif` marks the continuation as .v3-accent, which sets on its own line in
+ * the Book section; it shares the heading's colour.
  */
 export function Heading({
   text,

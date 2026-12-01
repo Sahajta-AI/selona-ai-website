@@ -692,3 +692,8 @@
     padding-right: 8px;
   }
 }
+
+/* Page rhythm: the problem gets more air than its neighbours */
+.a-prob {
+  padding-block: clamp(112px, 13vw, 184px);
+}

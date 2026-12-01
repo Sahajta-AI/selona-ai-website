@@ -52,6 +52,16 @@ export function HeroDemo({ demo }: { demo: Demo }) {
     const el = list.current;
     if (!el) return;
     const still = holdStill();
+    // Even when the highlight stays on the same step, the row answers the
+    // press with one soft fade of its tint. Nothing else moves.
+    const row = el.children[FOCUS[i] ?? Math.min(i + 1, demo.steps.length - 1)] as HTMLElement | undefined;
+    if (row && !still) {
+      row.getAnimations().forEach((a) => a.cancel());
+      row.animate([{ backgroundColor: "#ffffff" }, { backgroundColor: "#f3f7fd" }], {
+        duration: 420,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+      });
+    }
     // On phones the steps sit below the request: keep the result in sight.
     const r = el.getBoundingClientRect();
     if (r.bottom > window.innerHeight - 8 || r.top < 0) {

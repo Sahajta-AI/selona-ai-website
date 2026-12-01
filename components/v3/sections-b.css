@@ -48,8 +48,7 @@
   grid-template-areas:
     "title"
     "line"
-    "points"
-    "extra";
+    "points";
   align-content: start;
   padding: 28px 0 32px;
   border-top: 1px solid var(--line);
@@ -59,9 +58,8 @@
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-areas:
       "title points"
-      "line points"
-      ". extra";
-    grid-template-rows: auto 1fr auto;
+      "line points";
+    grid-template-rows: auto 1fr;
     column-gap: 48px;
     padding: 36px 0 40px;
   }
@@ -95,117 +93,20 @@
   line-height: 1.5;
   color: var(--ink-2);
 }
+.b-cap-points {
+  display: grid;
+  gap: 6px;
+}
 .b-cap-points > li {
-  padding: 11px 0;
   text-wrap: pretty;
-}
-.b-cap-points > li + li {
-  border-top: 1px solid var(--line);
-}
-.b-cap-points > li:first-child {
-  padding-top: 0;
-}
-.b-cap-points > li:last-child {
-  padding-bottom: 0;
 }
 @media (min-width: 900px) {
   .b-cap-points {
     margin-top: 6px;
   }
 }
-.b-cap > .b-recon {
-  grid-area: extra;
-}
-
 .b-caps .b-note {
   margin-top: 28px;
-}
-
-/* Reconciliation's table: a few lines as the product lists them */
-.b-recon {
-  container-type: inline-size;
-  margin-top: 24px;
-  padding: 2px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--paper);
-}
-.b-recon-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13.5px;
-  line-height: 1.35;
-  font-variant-numeric: tabular-nums lining-nums;
-}
-.b-recon-table :is(th, td) {
-  padding: 11px 0;
-  text-align: left;
-  vertical-align: top;
-  font-weight: 400;
-}
-.b-recon-table tr + tr:not(.is-cont) :is(th, td) {
-  border-top: 1px solid var(--line);
-}
-.b-recon-table tr.is-cont :is(th, td) {
-  padding-top: 0;
-}
-.b-recon-table th {
-  width: 1%;
-  padding-right: 28px;
-  white-space: nowrap;
-  font-weight: 500;
-  color: var(--ink);
-}
-.b-recon-st {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  color: var(--ink-2);
-}
-/* Centred on the first line if the words wrap */
-.b-recon-st > .b-dot {
-  margin-top: calc(0.675em - 3px);
-}
-.b-recon-why {
-  padding-left: 12px !important;
-  text-align: right !important;
-  color: var(--muted);
-  white-space: nowrap;
-}
-/* A narrow tile: the reason drops under its figure */
-@container (max-width: 330px) {
-  .b-recon-table tbody {
-    display: block;
-  }
-  .b-recon-table tr {
-    display: grid;
-    grid-template-columns: 84px minmax(0, 1fr);
-    column-gap: 12px;
-  }
-  .b-recon-table tr + tr:not(.is-cont) {
-    border-top: 1px solid var(--line);
-  }
-  .b-recon-table :is(th, td),
-  .b-recon-table tr + tr:not(.is-cont) :is(th, td) {
-    border-top: 0;
-  }
-  .b-recon-table th {
-    grid-row: span 2;
-    width: auto;
-    padding-right: 0;
-    white-space: normal;
-  }
-  .b-recon-table td:empty {
-    display: none;
-  }
-  .b-recon-why {
-    grid-column: 2;
-    padding: 0 0 11px 14px !important;
-    text-align: left !important;
-  }
-  .b-recon-table tr:has(.b-recon-why:not(:empty)) .b-recon-detail {
-    padding-bottom: 2px;
-  }
 }
 
 /* ================================================================== */
@@ -1054,9 +955,10 @@
   grid-template-columns: minmax(0, 1fr);
   border-block: 1px solid var(--line);
 }
+/* AI in a Box, the most private option, takes the widest column */
 @media (min-width: 860px) {
   .b-dep {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
   }
 }
 .b-dep-col {
@@ -1135,9 +1037,8 @@
   stroke-width: 1;
 }
 .dg-cloud {
-  fill: #ffffff;
-  stroke: #cdd4de;
-  stroke-width: 1;
+  fill: none;
+  stroke: none;
 }
 .dg-standby {
   fill: none;
@@ -1219,7 +1120,7 @@
 .b-dep-name {
   margin-top: 10px;
   font-family: var(--f-display);
-  font-size: clamp(28px, 2.6vw, 36px);
+  font-size: clamp(26px, 2.2vw, 32px);
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.02em;

@@ -12,83 +12,7 @@ const plain = (t: string) => t.replace(/[​-‍⁠-⁤﻿]/g, "").trim();
 /* 06 Capabilities: the six parts of the close, set as editorial rows   */
 /* ------------------------------------------------------------------ */
 
-type Item = Home["capabilities"]["items"][number];
-
-// A record's state, read from its words: amber when a person has to look at
-// it, green when it is matched or done, grey otherwise.
-type Tone = "review" | "done" | "wait";
-function recordTone(status: string): Tone {
-  const t = plain(status);
-  if (/review|approv|break|timing|mismatch/i.test(t)) return "review";
-  if (/\b(done|matched|posted|complete|reconciled)\b/i.test(t)) return "done";
-  return "wait";
-}
-
-// "Bank · 1,248 lines matched" -> ["Bank", "1,248 lines matched"]. The editor's
-// marker sits at the end of the text, so it stays with the second part.
-function splitRecord(label: string): [string, string] {
-  const at = label.lastIndexOf("·");
-  return at < 0 ? ["", label] : [label.slice(0, at).trim(), label.slice(at + 1).trim()];
-}
-
-// Found by title so a reorder in the editor keeps the table on reconciliation.
-function indexOf(items: Item[], re: RegExp, fallback: number) {
-  const i = items.findIndex((c) => re.test(plain(c.title)));
-  return i >= 0 ? i : fallback < items.length ? fallback : -1;
-}
-
-type ReconRow = { account: string; detail: string; why?: string; tone: Tone; cont?: boolean };
-
-// The one picture in this section: three lines of a reconciliation as the
-// product lists them, made only of the records the content already names
-// (the bank match and its breaks, and the intercompany difference).
-function reconRows(items: Item[], rec: number, ic: number): ReconRow[] {
-  const rows: ReconRow[] = [];
-  const r = items[rec];
-  if (r) {
-    const [account, detail] = splitRecord(r.chipLabel);
-    rows.push({ account, detail, tone: recordTone(detail) });
-    if (plain(r.chipStatus)) rows.push({ account, detail: r.chipStatus, tone: recordTone(r.chipStatus), cont: true });
-  }
-  const c = ic !== rec ? items[ic] : undefined;
-  if (c) {
-    const [account, detail] = splitRecord(c.chipLabel);
-    rows.push({ account, detail, why: c.chipStatus, tone: recordTone(c.chipStatus || detail) });
-  }
-  return rows;
-}
-
-function ReconTable({ rows }: { rows: ReconRow[] }) {
-  return (
-    <div className="b-recon">
-      {/* Explicit roles keep the table a table when narrow phones restack its rows. */}
-      <table className="b-recon-table" role="table">
-        <tbody role="rowgroup">
-          {rows.map((r, i) => (
-            <tr key={i} role="row" className={r.cont ? "is-cont" : undefined}>
-              <th scope="row" role="rowheader">
-                {r.cont ? <span className="v3-sr">{r.account}</span> : r.account}
-              </th>
-              <td role="cell" className="b-recon-detail">
-                <span className="b-recon-st" data-tone={r.tone}>
-                  <span className="b-dot" aria-hidden="true" />
-                  {r.detail}
-                </span>
-              </td>
-              <td role="cell" className="b-recon-why">
-                {r.why}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 export function Capabilities({ s }: { s: Home["capabilities"] }) {
-  const rec = indexOf(s.items, /reconcil/i, 1);
-  const rows = reconRows(s.items, rec, indexOf(s.items, /intercompany/i, 2));
   return (
     <section id="capabilities" className="v3-section b-caps">
       <div className="v3-wrap">
@@ -103,7 +27,6 @@ export function Capabilities({ s }: { s: Home["capabilities"] }) {
                   <li key={j}>{p}</li>
                 ))}
               </ul>
-              {i === rec && rows.length ? <ReconTable rows={rows} /> : null}
             </article>
           ))}
         </div>

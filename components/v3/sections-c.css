@@ -862,3 +862,39 @@
     padding-right: 0;
   }
 }
+
+/* ================= Page rhythm ================= */
+/* Not every section breathes the same: the proof band gets more air, the
+   questions at the end sit closer. */
+.c-proof {
+  padding-block: clamp(112px, 13vw, 184px);
+}
+.c-faq {
+  padding-block: clamp(72px, 8vw, 112px);
+}
+
+/* Security from 1000px: the heading and its button hold still in a left
+   column while the four controls pass on the right. */
+@media (min-width: 1000px) {
+  .c-sec > .v3-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(56px, 6vw, 112px);
+    align-items: start;
+  }
+  .c-sec-head {
+    position: sticky;
+    top: 140px;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 36px;
+  }
+  .c-sec-list {
+    margin-top: 0;
+  }
+  .c-sec-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 34px 0 36px;
+  }
+}

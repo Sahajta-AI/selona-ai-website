@@ -194,7 +194,7 @@
           },
           {
             "name": "Reconcile",
-            "detail": "Balances matched across 3 entities",
+            "detail": "2 of 3 entities matched",
             "done": "3 to review"
           },
           {
@@ -457,9 +457,7 @@
             "Recurring and reversing journals drafted each period",
             "Accruals and prepayments worked out from your Excel schedules",
             "Every journal waits for approval, with its support attached"
-          ],
-          "chipLabel": "JE-1182 · Accrued audit fee",
-          "chipStatus": "Awaiting approval"
+          ]
         },
         {
           "title": "Reconciliation",
@@ -468,9 +466,7 @@
             "Bank, balance-sheet and sub-ledger reconciliations",
             "Matching rules learned from how your team reconciles today",
             "Unmatched items routed to the right reviewer"
-          ],
-          "chipLabel": "Bank · 1,248 lines matched",
-          "chipStatus": "3 breaks to review"
+          ]
         },
         {
           "title": "Intercompany transactions",
@@ -479,9 +475,7 @@
             "Intercompany balances matched across entities",
             "Mismatches, timing and FX differences flagged",
             "Eliminations drafted for consolidation"
-          ],
-          "chipLabel": "UK and India · £12,400 apart",
-          "chipStatus": "FX timing"
+          ]
         },
         {
           "title": "Flux and variance analysis",
@@ -490,9 +484,7 @@
             "Movements explained against budget, forecast and prior period",
             "Each explanation linked to the transactions behind it",
             "Your thresholds decide which swings get commentary"
-          ],
-          "chipLabel": "Marketing 18% over budget",
-          "chipStatus": "Two invoices early"
+          ]
         },
         {
           "title": "Month-end close",
@@ -501,9 +493,7 @@
             "Checklist, task order and sign-offs that mirror your process",
             "Owners, due dates and status across every entity",
             "See what’s done, what’s blocked and who has it"
-          ],
-          "chipLabel": "November close",
-          "chipStatus": "42 of 56 tasks done"
+          ]
         },
         {
           "title": "Reporting and analysis",
@@ -512,9 +502,7 @@
             "Management accounts and close pack in your templates",
             "Board commentary drafted from approved numbers",
             "Audit evidence pack with every source linked"
-          ],
-          "chipLabel": "Board pack · Draft 2",
-          "chipStatus": "Ready for CFO review"
+          ]
         }
       ],
       "note": "Illustrative examples."

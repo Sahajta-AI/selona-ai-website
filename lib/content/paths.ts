@@ -137,7 +137,7 @@ const WORDS: Record<string, string> = {
   groups: "Groups", desc: "Description", tools: "Tools", more: "'More' tag", ask: "See it think", answerLabel: "Answer label",
   rows: "Rows", problem: "The problem", sources: "Sources", why: "Why Selona is different", how: "How it works",
   lineOne: "First big line", lineTwo: "Second big line (coloured)", capabilities: "What Selona does", line: "Short line",
-  points: "Bullet points", chipLabel: "Dark strip text", chipStatus: "Dark strip status", yourWay: "Your close, your way",
+  points: "Bullet points", yourWay: "Your close, your way",
   views: "View buttons", tasks: "Example tasks", task: "Task", owner: "Owner", status: "Status", calculator: "Time calculator",
   daysLabel: "First slider", targetLabel: "Second slider", peopleLabel: "Third slider", resultIntro: "Result introduction",
   yearLabel: "Words after the yearly number", monthLabel: "Words after the monthly number", soonerLabel: "Words after the days number", soonerLabelOne: "Words after the days number when it is 1",

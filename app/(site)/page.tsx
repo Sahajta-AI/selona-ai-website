@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getContent } from "@/lib/content";
 import {
   Ask,
@@ -17,6 +18,12 @@ import {
   Why,
   YourWay,
 } from "@/components/signal/sections";
+
+// Own title and description under new keys, so an older saved site title can't replace them.
+export async function generateMetadata(): Promise<Metadata> {
+  const { meta } = (await getContent()).home;
+  return { title: { absolute: meta.title }, description: meta.description };
+}
 
 // Homepage 2.0, from Rahul's "Signal" design. Every word comes from content/defaults.json
 // (home.*), so it stays editable in the editor and through the Claude connector.

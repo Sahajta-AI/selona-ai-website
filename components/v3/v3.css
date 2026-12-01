@@ -124,18 +124,6 @@
 }
 
 /* ---------- Type ---------- */
-.v3-display {
-  font-family: var(--f-display);
-  font-variation-settings: "opsz" 72;
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-.v3-serif {
-  font-family: var(--f-display);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-}
 .v3-mono {
   font-family: var(--f-mono);
   font-feature-settings: "zero" 0;
@@ -235,7 +223,7 @@
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-/* ---------- Section head: "01 / Label" eyebrow, heading, lead ---------- */
+/* ---------- Section head: label, heading, lead ---------- */
 /* Section label: a quiet line of text above the heading. No numbering, no
    rule, no uppercase mono: the heading carries the section. */
 .v3-eyebrow {
@@ -265,68 +253,6 @@
 }
 .v3-head + * {
   margin-top: clamp(44px, 5vw, 72px);
-}
-
-/* ---------- Ledger crosses (Rahul's grid, drawn as fine + marks) ---------- */
-.v3-crosses {
-  --cross: rgba(12, 20, 36, 0.16);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 23v10M23 28h10' stroke='%230c1424' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
-  background-size: 56px 56px;
-  background-position: center top;
-}
-.v3-night .v3-crosses,
-.v3-crosses--night {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 23v10M23 28h10' stroke='%23ffffff' stroke-opacity='.12' stroke-width='1'/%3E%3C/svg%3E");
-}
-.v3-crosses-fade {
-  -webkit-mask-image: radial-gradient(120% 80% at 50% 0%, #000 30%, transparent 78%);
-  mask-image: radial-gradient(120% 80% at 50% 0%, #000 30%, transparent 78%);
-}
-
-/* Crosshair corner marks on a framed object (product window, key cards) */
-.v3-marks {
-  position: relative;
-}
-.v3-marks > .v3-mark {
-  position: absolute;
-  width: 15px;
-  height: 15px;
-  pointer-events: none;
-  color: var(--blue);
-}
-.v3-mark::before,
-.v3-mark::after {
-  content: "";
-  position: absolute;
-  background: currentColor;
-}
-.v3-mark::before {
-  left: 7px;
-  top: 0;
-  width: 1px;
-  height: 15px;
-}
-.v3-mark::after {
-  top: 7px;
-  left: 0;
-  width: 15px;
-  height: 1px;
-}
-.v3-mark--tl {
-  top: -8px;
-  left: -8px;
-}
-.v3-mark--tr {
-  top: -8px;
-  right: -8px;
-}
-.v3-mark--bl {
-  bottom: -8px;
-  left: -8px;
-}
-.v3-mark--br {
-  bottom: -8px;
-  right: -8px;
 }
 
 /* ---------- Buttons and links ---------- */
@@ -469,74 +395,6 @@
   color: var(--night-text);
   box-shadow: none;
 }
-.v3-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 34px;
-  padding: 0 13px;
-  border: 1px solid var(--line-2);
-  border-radius: 999px;
-  background: var(--paper);
-  font-size: 14.5px;
-  font-weight: 550;
-  color: var(--ink-2);
-}
-.v3-night .v3-chip {
-  background: var(--night-3);
-  border-color: var(--night-line);
-  color: var(--night-text);
-}
-.v3-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 34px;
-  padding: 0 14px;
-  border: 1px solid var(--line-2);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  font-family: var(--f-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-.v3-dot {
-  width: 7px;
-  height: 7px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 0 3px rgba(0, 122, 85, 0.14);
-}
-/* Ticked list */
-.v3-ticks {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-}
-.v3-ticks > li {
-  position: relative;
-  padding-left: 26px;
-}
-.v3-ticks > li::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: 0.62em;
-  width: 11px;
-  height: 6px;
-  border-left: 1.6px solid var(--blue);
-  border-bottom: 1.6px solid var(--blue);
-  transform: rotate(-45deg) translateY(-50%);
-}
-.v3-night .v3-ticks > li::before {
-  border-color: var(--sky);
-}
 
 /* Pointer-follow light on cards (enabled by the motion layer) */
 .v3-lift {
@@ -587,18 +445,6 @@
 .v3-in {
   animation: v3Rise 0.8s var(--ease-out) backwards;
   animation-delay: calc(var(--i, 0) * 70ms + 60ms);
-}
-@keyframes v3Pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-.v3-live {
-  animation: v3Pulse 2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

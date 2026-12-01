@@ -78,17 +78,6 @@ export function SectionHead({
   );
 }
 
-/** Crosshair marks at the corners of a framed object. Put inside a .v3-marks box. */
-export function Marks({ corners = ["tl", "br"] }: { corners?: ("tl" | "tr" | "bl" | "br")[] }) {
-  return (
-    <>
-      {corners.map((c) => (
-        <span key={c} aria-hidden="true" className={`v3-mark v3-mark--${c}`} />
-      ))}
-    </>
-  );
-}
-
 /** The arrow chip inside a primary button. */
 export function Arrow() {
   return (

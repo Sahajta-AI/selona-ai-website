@@ -9,8 +9,9 @@ type Proof = Content["home"]["proof"];
 type Integrations = Content["home"]["integrations"];
 
 // Opening of the page, as on the July site: a centred headline over the white
-// glass ball, its ripples running out to the edges of the screen. Under it the
-// systems Selona runs on, then the product itself, already in the first screen.
+// glass ball, its ripples running out to the edges of the screen. Under it one
+// quiet strip (promises, the systems it runs on, the community), then the
+// product itself, already in the first screen.
 export function Hero({ top, proof, integrations }: { top: Top; proof: Proof; integrations: Integrations }) {
   const community = proof.stats[0];
   const erp = integrations.groups[0];
@@ -53,40 +54,43 @@ export function Hero({ top, proof, integrations }: { top: Top; proof: Proof; int
               {top.secondary.label}
             </a>
           </div>
+        </div>
+      </div>
+
+      <div className="v3-wrap v3-hero-lower v3-in" style={{ ["--i" as string]: 3 }}>
+        {/* WCAG 2.2.2: the ball loops, so it can be stopped (V3Motion wires it).
+            Low in the film's right corner, on the container edge; after the
+            buttons in tab order. */}
+        <button type="button" className="v3-hero-still" data-motion-toggle aria-pressed="false" aria-label="Pause motion">
+          <span aria-hidden="true" className="v3-hero-still-icon" />
+        </button>
+        {/* One quiet strip above the product: the promises, then what it runs
+            on and who is already using it. */}
+        <div className="v3-hero-strip">
           <ul className="v3-hero-points">
             {top.proofPoints.map((p, i) => (
               <li key={i}>{p}</li>
             ))}
           </ul>
-          {/* WCAG 2.2.2: the ball loops, so it can be stopped (V3Motion wires it).
-              Shown on the film at the right edge, beside the ball's base;
-              after the buttons in tab order. */}
-          <button type="button" className="v3-hero-still" data-motion-toggle aria-pressed="false" aria-label="Pause motion">
-            <span aria-hidden="true" className="v3-hero-still-icon" />
-          </button>
-        </div>
-      </div>
-
-      <div className="v3-wrap v3-hero-lower v3-in" style={{ ["--i" as string]: 3 }}>
-        <div className="v3-hero-strip">
-          {erp ? (
-            <div className="v3-hero-runs">
-              <p className="v3-hero-runs-label">{top.runsOn}</p>
-              <ul className="v3-hero-tools">
-                {erp.tools.map((t, i) => (
-                  <li key={i}>
-                    <ToolLogo name={t} height={19} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-          {erp && community ? <span className="v3-hero-strip-rule" aria-hidden="true" /> : null}
-          {community ? (
-            <p className="v3-hero-community">
-              <strong className="v3-hero-num">{community.value}</strong> {community.label}
-            </p>
-          ) : null}
+          <div className="v3-hero-proof">
+            {erp ? (
+              <div className="v3-hero-runs">
+                <p className="v3-hero-runs-label">{top.runsOn}</p>
+                <ul className="v3-hero-tools">
+                  {erp.tools.map((t, i) => (
+                    <li key={i}>
+                      <ToolLogo name={t} height={18} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            {community ? (
+              <p className="v3-hero-community">
+                <strong className="v3-hero-num">{community.value}</strong> {community.label}
+              </p>
+            ) : null}
+          </div>
         </div>
         <div className="v3-hero-product">
           <HeroDemo demo={top.demo} />

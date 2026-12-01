@@ -1,7 +1,8 @@
-/* Hero and the product window (Homepage 3.0, round 2).
+/* Hero and the product window (Homepage 3.0, round 3).
    A centred headline over the white glass ball from the July site, the ball's
-   ripples running out to the edges, then the systems it runs on and the
-   product, already inside the first screen. */
+   ripples running out to the edges, then one quiet strip (promises, the
+   systems it runs on, the community) and the product, already inside the
+   first screen. */
 
 .v3-hero {
   /* Width of the ball film. The ball is 21.6% of it; its centre sits 60% down. */
@@ -48,6 +49,14 @@
   color: var(--ink-2);
   text-wrap: balance;
 }
+/* On narrow phones the line breaks in two. Balanced, it would break inside
+   "month-end"; at this measure it breaks after it, at a space. */
+@media (max-width: 429.98px) {
+  .v3-hero-eyebrow {
+    max-width: 15.75em;
+    text-wrap: wrap;
+  }
+}
 .v3-hero-head {
   position: relative;
   margin-top: 22px;
@@ -58,8 +67,10 @@
   letter-spacing: -0.032em;
   max-width: 13em;
 }
+/* The quieter second line, a shade deeper than --muted so the glass behind
+   it can show nearly its full contrast and the line still holds 3:1. */
 .v3-hero-title .v3-accent {
-  color: var(--muted);
+  color: color-mix(in srgb, var(--muted) 86%, var(--ink));
 }
 @media (min-width: 900px) {
   .v3-hero-line {
@@ -67,10 +78,14 @@
   }
 }
 
-/* The ball: it rises behind the headline, the words over its pale upper half,
-   its lower half and the first ring clear below, and its ripples run out to
-   both edges and dissolve into the page. The film is pre-baked on white, so
-   no blend or filter, only a feathered mask. */
+/* The ball: it rises behind the headline, the words over its upper half, its
+   base and first ring clear below, and its ripples run out to both edges.
+   The film is pre-baked on white, so no blend or filter: only two straight
+   feathers (no oval), intersected. The vertical one keeps the glass a touch
+   lighter behind the headline (its grey second line holds 3:1), full
+   strength from the headline's last line to the ball's base, then lets the
+   ripples go before the sub. The headline's last line ends at 66.5% of the
+   film's height. The side one only hides the film's edge on wide screens. */
 .v3-hero-ball {
   position: absolute;
   z-index: -1;
@@ -80,16 +95,20 @@
   aspect-ratio: 16 / 9;
   transform: translate(-50%, calc(-60% - var(--ball) * var(--lift)));
   pointer-events: none;
-  /* Two masks, intersected: a soft ellipse that feathers the ripples into the
-     page, and a vertical ramp that keeps the film a little paler behind the
-     headline (so its second line holds 3:1 over the glass), full strength for
-     the ball's lower third and its first ring, then gone before the sub. The
-     headline's last line always ends at 66.5% of the film's height. */
-  --feather: radial-gradient(64% 36% at 50% 58%, #000 50%, rgba(0, 0, 0, 0.5) 76%, transparent 100%);
-  --ramp: linear-gradient(180deg, rgba(0, 0, 0, 0.64) 0%, rgba(0, 0, 0, 0.64) 63%, #000 70%, #000 77%, transparent 93%);
-  -webkit-mask-image: var(--ramp), var(--feather);
+  --ramp: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.9) 65%,
+    #000 69.5%,
+    #000 80%,
+    rgba(0, 0, 0, 0.62) 87%,
+    rgba(0, 0, 0, 0.24) 94%,
+    transparent 100%
+  );
+  --sides: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-image: var(--ramp), var(--sides);
   -webkit-mask-composite: source-in;
-  mask-image: var(--ramp), var(--feather);
+  mask-image: var(--ramp), var(--sides);
   mask-composite: intersect;
 }
 .v3-hero-ball video {
@@ -99,12 +118,12 @@
   object-fit: cover;
 }
 
-/* Sub, buttons and the three promises. A soft white veil keeps the small
-   text on plain paper where the ripples pass behind it. */
+/* Sub and buttons. Where the last ripples pass behind the sub, a very wide,
+   very soft wash of white keeps it on paper; it has no edge to see. */
 .v3-hero-more {
   position: relative;
   /* clear the lower half of the ball and its first ring */
-  margin-top: calc(var(--ball) * (0.5 - var(--lift)) + var(--ball) * 0.09);
+  margin-top: calc(var(--ball) * (0.5 - var(--lift)) + var(--ball) * 0.1);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -113,8 +132,15 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -40px -20% -28px;
-  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 255, 255, 0.94) 78%, rgba(255, 255, 255, 0) 100%);
+  inset: -150px -75% -90px;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.74) 30%,
+    rgba(255, 255, 255, 0.4) 58%,
+    rgba(255, 255, 255, 0.13) 82%,
+    rgba(255, 255, 255, 0) 100%
+  );
   pointer-events: none;
 }
 .v3-hero-sub {
@@ -134,59 +160,58 @@
 .v3-hero-second {
   background: rgba(255, 255, 255, 0.85);
 }
-.v3-hero-points {
-  margin-top: 22px;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-.v3-hero-points li {
+
+/* ---------- The strip, and the product ---------- */
+.v3-hero-lower {
   position: relative;
-  padding: 0 16px;
-}
-.v3-hero-points li + li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 1px;
-  height: 12px;
-  margin-top: -6px;
-  background: var(--line-2);
+  z-index: 1;
+  margin-top: clamp(44px, 4vw, 56px);
 }
 
-/* Pause motion (WCAG 2.2.2): small and quiet, on the film at the right edge
-   of the page column, level with the ball's base */
+/* Pause motion (WCAG 2.2.2): low in the right corner of the film, on the
+   container's right edge, just above the strip's top rule. A 44px target
+   around a quiet 34px circle. */
 .v3-hero-still {
   position: absolute;
-  top: calc(var(--ball) * (0.14 - 0.5 + var(--lift) - 0.09)); /* up from the sub into the ball's band */
-  right: calc((100% - min(100vw - 2 * var(--gutter), var(--wrap))) / 2);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
+  right: calc(var(--gutter) - 5px);
+  bottom: calc(100% + 6px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.8);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
   color: var(--subtle);
   cursor: pointer;
-  transition:
-    color 0.2s var(--ease),
-    border-color 0.2s var(--ease);
+  transition: color 0.2s var(--ease);
+}
+.v3-hero-still::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.86);
+  transition: border-color 0.2s var(--ease);
 }
 .v3-hero-still:hover {
   color: var(--ink);
+}
+.v3-hero-still:hover::before {
   border-color: var(--line-2);
+}
+.v3-hero-still:focus-visible {
+  outline: none;
+}
+.v3-hero-still:focus-visible::before {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }
 /* two thin bars; a play triangle once paused */
 .v3-hero-still-icon {
+  position: relative;
   width: 8px;
   height: 9px;
   border-left: 2px solid currentColor;
@@ -201,31 +226,62 @@
   border-color: transparent transparent transparent currentColor;
 }
 
-/* ---------- Runs on, and the product ---------- */
-.v3-hero-lower {
-  position: relative;
-  z-index: 1;
-}
 .v3-hero-strip {
-  margin-top: 34px;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 14px 32px;
+  gap: 16px;
+  padding: 18px 0;
+  border-block: 1px solid var(--line);
   font-size: 14px;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--muted);
+  text-align: center;
 }
 .v3-hero-strip p {
   margin: 0;
+}
+.v3-hero-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  color: var(--ink-2);
+}
+.v3-hero-points li {
+  position: relative;
+  padding: 0 14px;
+}
+.v3-hero-points li:first-child {
+  padding-left: 0;
+}
+.v3-hero-points li:last-child {
+  padding-right: 0;
+}
+.v3-hero-points li + li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--line-2);
+}
+.v3-hero-proof {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
 }
 .v3-hero-runs {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px 28px;
+  gap: 10px 20px;
 }
 .v3-hero-runs-label {
   color: var(--subtle);
@@ -238,7 +294,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px 30px;
+  gap: 10px 24px;
 }
 .v3-hero-tools li {
   display: flex;
@@ -247,18 +303,13 @@
 .v3-hero-tools .v3-tool {
   font-family: var(--f-ui);
   font-weight: 650;
-  font-size: 15.5px;
+  font-size: 15px;
   letter-spacing: -0.02em;
 }
 .v3-hero-tools .v3-tool--type {
-  font-size: 16.5px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.03em;
-}
-.v3-hero-strip-rule {
-  width: 1px;
-  height: 22px;
-  background: var(--line-2);
 }
 .v3-hero-community {
   display: flex;
@@ -268,43 +319,65 @@
 .v3-hero-num {
   font-family: var(--f-display);
   font-variation-settings: "opsz" 72;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--ink);
-  font-variant-numeric: lining-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
-@media (max-width: 760px) {
-  .v3-hero-strip-rule {
-    display: none;
-  }
+/* Wide screens: two left-aligned lines (the promises, then what it runs
+   on) and the one figure at the right end, framed by the two rules. */
+@media (min-width: 1024px) {
   .v3-hero-strip {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-areas:
+      "points stat"
+      "runs stat";
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 48px;
+    text-align: left;
+  }
+  .v3-hero-proof {
+    display: contents;
+  }
+  .v3-hero-points {
+    grid-area: points;
+    justify-content: flex-start;
   }
   .v3-hero-runs {
-    flex-direction: column;
-    gap: 14px;
+    grid-area: runs;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
   }
   .v3-hero-tools {
-    gap: 12px 20px;
+    flex-wrap: nowrap;
+  }
+  .v3-hero-community {
+    grid-area: stat;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    text-align: right;
+  }
+  .v3-hero-num {
+    font-size: 30px;
   }
 }
 
 .v3-hero-product {
-  margin-top: 30px;
+  margin-top: 24px;
 }
 
 /* ---------- The product window ---------- */
 .v3-demo {
-  --dot-queued: #b4bcc8;
   position: relative;
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   background: var(--paper);
-  box-shadow:
-    0 1px 2px rgba(12, 20, 36, 0.04),
-    0 28px 64px -32px rgba(12, 20, 36, 0.22);
+  box-shadow: var(--shadow-card);
   text-align: left;
   font-size: 14px;
   line-height: 1.45;
@@ -341,7 +414,7 @@
 .v3-demo-meta {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 18px;
   flex: none;
 }
 .v3-demo-state {
@@ -356,26 +429,12 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--dot-queued);
-  transition: background-color 0.35s var(--ease);
+  background: var(--st-done);
 }
-.v3-demo[data-phase="running"] .v3-demo-state .v3-demo-dot {
-  background: var(--blue);
-}
-.v3-demo[data-phase="done"] .v3-demo-state .v3-demo-dot {
-  background: var(--green);
-}
+/* A plain note, like a workspace name in a title bar */
 .v3-demo-tag {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-  padding: 0 9px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: #ffffff;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--muted);
+  font-size: 13px;
+  color: var(--subtle);
   white-space: nowrap;
 }
 
@@ -389,6 +448,11 @@
   }
   .v3-demo-close {
     border-left: 1px solid var(--line);
+  }
+}
+@media (min-width: 1200px) {
+  .v3-demo-body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
 }
 
@@ -406,9 +470,8 @@
 }
 .v3-demo-box {
   border: 1px solid var(--line-2);
-  border-radius: 12px;
+  border-radius: var(--r-sm);
   background: #ffffff;
-  box-shadow: 0 1px 2px rgba(12, 20, 36, 0.04);
 }
 .v3-demo-request {
   display: grid;
@@ -418,6 +481,8 @@
   letter-spacing: -0.006em;
   color: var(--ink);
 }
+/* The visitor's own choice: the old request leaves quickly, the new one
+   settles in just after it. */
 .v3-demo-request > span {
   grid-area: 1 / 1;
   opacity: 0;
@@ -439,7 +504,7 @@
   min-height: 34px;
   padding: 0 12px 0 14px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--ink);
   color: #ffffff;
   font-size: 13.5px;
@@ -451,19 +516,9 @@
 .v3-demo-run:hover {
   background: var(--ink-2);
 }
-.v3-demo-run[aria-disabled="true"] {
-  background: #4a5466;
-  cursor: progress;
-}
 .v3-demo-key {
   font-size: 12px;
   opacity: 0.6;
-}
-
-@media (min-width: 1200px) {
-  .v3-demo-body {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
 }
 
 /* Example requests: one row of quiet segments (it scrolls sideways if the
@@ -482,14 +537,14 @@
   gap: 2px;
   padding: 3px;
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: var(--r-sm);
   background: var(--canvas);
 }
 .v3-demo-option {
   min-height: 32px;
   padding: 0 11px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   background: transparent;
   color: var(--muted);
   font-size: 13px;
@@ -510,15 +565,7 @@
 .v3-demo-option[aria-pressed="true"] {
   background: #ffffff;
   color: var(--ink);
-  box-shadow:
-    0 0 0 1px var(--line),
-    0 1px 2px rgba(12, 20, 36, 0.06);
-}
-.v3-demo-option[aria-disabled="true"] {
-  cursor: default;
-}
-.v3-demo-option[aria-disabled="true"][aria-pressed="false"]:hover {
-  color: var(--muted);
+  box-shadow: 0 0 0 1px var(--line);
 }
 .v3-demo-note {
   margin-top: auto;
@@ -544,7 +591,7 @@
 .v3-demo-step {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 96px;
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
     "name status"
     "detail detail";
@@ -560,7 +607,7 @@
 }
 @container (min-width: 560px) {
   .v3-demo-step {
-    grid-template-columns: 104px minmax(0, 1fr) 118px;
+    grid-template-columns: 104px minmax(0, 1fr) 112px;
     grid-template-areas: "name detail status";
     align-content: center;
     align-items: baseline;
@@ -570,8 +617,7 @@
 }
 /* The step the chosen request is about */
 .v3-demo-step[data-focus="true"] {
-  background: #f6f9fe;
-  box-shadow: inset 2px 0 0 var(--blue);
+  background: #f3f7fd;
 }
 .v3-demo-name {
   grid-area: name;
@@ -584,79 +630,26 @@
   grid-area: detail;
   color: var(--muted);
 }
+/* Results: a 6px dot from the status tokens, the word in ink, or in amber
+   text when it goes to a person */
 .v3-demo-status {
   grid-area: status;
-  display: grid;
-  font-size: 13px;
-  white-space: nowrap;
-}
-/* Crossfade: the old status leaves quickly, the new one settles in after it,
-   moving 3px at most, so the two never read on top of each other. */
-.v3-demo-status > span {
-  grid-area: 1 / 1;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  opacity: 0;
-  transform: translateY(-3px);
-  color: var(--subtle);
-  transition:
-    opacity 0.16s ease-out,
-    transform 0.16s ease-out;
-}
-.v3-demo-status > span[data-show="true"] {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
-}
-.v3-demo-status > span:nth-child(2) {
+  font-size: 13px;
+  white-space: nowrap;
   color: var(--ink-2);
 }
-.v3-demo-status > span:nth-child(2) .v3-demo-dot {
-  background: var(--blue);
-}
-.v3-demo-status > span:nth-child(3) {
-  color: var(--ink-2);
-}
-.v3-demo-status > span:nth-child(3) .v3-demo-dot {
-  background: var(--green);
-}
-.v3-demo-status[data-tone="review"] > span:nth-child(3) {
-  color: var(--amber);
+.v3-demo-status[data-tone="review"] {
+  color: var(--st-review-text);
   font-weight: 500;
 }
-.v3-demo-status[data-tone="review"] > span:nth-child(3) .v3-demo-dot {
-  background: #d48a0b;
+.v3-demo-status[data-tone="review"] .v3-demo-dot {
+  background: var(--st-review);
 }
-
-/* Progress: a 2px line fills under the working step, then fades as it settles */
-.v3-demo-line {
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  bottom: -1px;
-  z-index: 1;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--blue);
-  transform: scaleX(0);
-  transform-origin: left center;
-  opacity: 0;
-  transition: opacity 0.3s var(--ease);
-}
-.v3-demo-step[data-state="active"] .v3-demo-line {
-  transform: scaleX(1);
-  opacity: 1;
-  transition:
-    transform 0.9s cubic-bezier(0.45, 0, 0.25, 1),
-    opacity 0.2s var(--ease);
-}
-.v3-demo-step[data-state="done"] .v3-demo-line {
-  transform: scaleX(1);
-  opacity: 0;
-  transition: opacity 0.34s var(--ease);
+.v3-demo-status[data-tone="active"] .v3-demo-dot {
+  background: var(--st-active);
 }
 
 /* ---------- Phones and tablets ---------- */
@@ -676,6 +669,19 @@
   .v3-hero-head {
     margin-top: 18px;
   }
+  /* the sub sits closer to the ball's base here: let the ripples go sooner */
+  .v3-hero-ball {
+    --ramp: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.9) 65%,
+      #000 69.5%,
+      #000 79%,
+      rgba(0, 0, 0, 0.42) 86%,
+      rgba(0, 0, 0, 0.12) 93%,
+      transparent 100%
+    );
+  }
   .v3-hero-ctas {
     width: 100%;
     margin-top: 26px;
@@ -683,13 +689,25 @@
   .v3-hero-ctas .v3-btn {
     width: 100%;
   }
+  .v3-hero-lower {
+    margin-top: 64px;
+  }
   .v3-hero-points {
     flex-direction: column;
     gap: 2px;
-    margin-top: 22px;
+  }
+  .v3-hero-points li {
+    padding: 0;
   }
   .v3-hero-points li + li::before {
     display: none;
+  }
+  .v3-hero-runs {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .v3-hero-tools {
+    gap: 10px 20px;
   }
   .v3-demo-top {
     flex-wrap: wrap;
@@ -719,10 +737,6 @@
   .v3-demo-step {
     padding-inline: 16px;
   }
-  .v3-demo-line {
-    left: 16px;
-    right: 16px;
-  }
 }
 
 /* Laptops with short screens: a little tighter, so the product still shows */
@@ -736,8 +750,8 @@
   .v3-hero-title {
     font-size: min(6.1vw, 10.2vh);
   }
-  .v3-hero-strip {
-    margin-top: 26px;
+  .v3-hero-lower {
+    margin-top: 40px;
   }
   .v3-hero-product {
     margin-top: 24px;

@@ -926,7 +926,7 @@
   font-size: 14px;
   line-height: 1.45;
   color: var(--amber);
-  animation: cMsgIn 0.35s var(--c-ease) both;
+  animation: cMsgIn 0.35s var(--c-ease) backwards;
 }
 .c-form-fail a {
   color: var(--ink);
@@ -1009,7 +1009,7 @@
   justify-items: start;
   gap: 12px;
   min-height: 300px;
-  animation: cMsgIn 0.45s var(--c-ease) both;
+  animation: cMsgIn 0.45s var(--c-ease) backwards;
 }
 .c-form-done-mark {
   display: grid;
@@ -1148,7 +1148,7 @@
   text-wrap: pretty;
 }
 .c-faq-item[open] .c-faq-a {
-  animation: cMsgIn 0.4s var(--c-ease) both;
+  animation: cMsgIn 0.4s var(--c-ease) backwards;
 }
 /* Smooth open and close where the browser can size to auto */
 .c-faq-item::details-content {

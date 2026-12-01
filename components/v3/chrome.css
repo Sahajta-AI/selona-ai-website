@@ -3,6 +3,7 @@
    One motion curve for state changes, an expo curve for arrivals. */
 
 .v3-chrome {
+  font-family: var(--f-ui);
   --bar-top: 10px;
   --bar-h: 56px;
   --bar-inset: 10px;

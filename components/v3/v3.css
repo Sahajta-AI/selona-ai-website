@@ -585,7 +585,7 @@
   }
 }
 .v3-in {
-  animation: v3Rise 0.8s var(--ease-out) both;
+  animation: v3Rise 0.8s var(--ease-out) backwards;
   animation-delay: calc(var(--i, 0) * 70ms + 60ms);
 }
 @keyframes v3Pulse {

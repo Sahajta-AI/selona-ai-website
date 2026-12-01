@@ -143,6 +143,10 @@
     }
   },
   "home": {
+    "meta": {
+      "title": "Selona — Privacy-first AI for the financial close",
+      "description": "Selona runs your month-end and quarter-end close on your ERP and Excel. It learns your rules, handles the routine matching and brings only genuine breaks to a person. Run it on Selona's secure cloud or on premise."
+    },
     "top": {
       "eyebrow": "Privacy-first AI for the month-end and quarter-end close",
       "headline": "Close the books faster.",

@@ -3,72 +3,79 @@
    for headings and the calculator's numbers, hairlines and soft shadows, state
    shown by a 6px dot beside sentence-case text. Nothing here loops or ticks. */
 
-/* A quiet note under a block */
+/* A quiet note under a block ("Illustrative…", sources) */
 .b-note {
   margin-top: 20px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--subtle);
+  text-wrap: pretty;
 }
 
-/* State dot: green done, amber needs a person, blue under way, grey waiting */
+/* State dot (shared tokens): green done or matched, amber needs a person,
+   blue drafted or under way, grey waiting */
 .b-dot {
   flex: none;
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #a3acba;
+  background: var(--st-wait);
 }
 [data-tone="done"] > .b-dot {
-  background: #1f9d6b;
+  background: var(--st-done);
 }
 :is([data-tone="review"], [data-tone="break"]) > .b-dot {
-  background: #d4891c;
+  background: var(--st-review);
 }
-:is([data-tone="progress"], [data-tone="draft"]) > .b-dot {
-  background: var(--blue);
+[data-tone="draft"] > .b-dot {
+  background: var(--st-active);
 }
 
 /* ================================================================== */
-/* 06 Capabilities: bento                                              */
+/* 06 Capabilities: an editorial grid, a hairline over each part       */
 /* ================================================================== */
+/* The space between rows is each part's bottom margin, not a row gap: a
+   subgrid would carry the gap in between its own four rows. */
 .b-caps-grid {
+  --row-gap: 36px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-auto-flow: dense;
-  gap: 16px;
+  column-gap: 40px;
+  margin-bottom: calc(var(--row-gap) * -1);
 }
 @media (min-width: 720px) {
   .b-caps-grid {
+    --row-gap: 56px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (min-width: 1100px) {
   .b-caps-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    --row-gap: 64px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 48px;
   }
 }
 
-/* Each tile is a subgrid of four rows (title, line, points, record), so the
-   parts sit on shared lines across a row of tiles. */
+/* Each part is a subgrid of four rows (title, line, points, the one table),
+   so titles, lines and lists start on shared lines across a row. */
 .b-cap {
   display: grid;
   grid-row: span 4;
   grid-template-rows: subgrid;
   row-gap: 0;
   align-content: start;
-  padding: 28px 26px 24px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: 0 1px 2px rgba(12, 20, 36, 0.03);
-  transition: border-color 0.25s var(--ease);
-}
-@media (hover: hover) and (pointer: fine) {
-  .b-cap:hover {
-    border-color: #cdd4de;
-  }
+  margin-bottom: var(--row-gap);
+  padding: 28px 0 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
 }
 .b-cap-title {
   font-family: var(--f-ui);
-  font-size: 19px;
+  font-size: clamp(19px, 1.4vw, 21px);
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.012em;
@@ -76,159 +83,142 @@
   text-wrap: balance;
 }
 .b-cap-line {
-  margin-top: 6px;
-  font-size: 15.5px;
-  line-height: 1.5;
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.55;
   color: var(--muted);
   text-wrap: pretty;
 }
 .b-cap-points {
   list-style: none;
-  margin: 22px 0 0;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  margin: 18px 0 0;
   padding: 0;
-  align-self: start;
-  font-size: 14.5px;
-  line-height: 1.45;
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--ink-2);
 }
 .b-cap-points > li {
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
+  position: relative;
+  padding-left: 18px;
   text-wrap: pretty;
 }
-.b-cap-foot {
-  margin-top: 18px;
-  align-self: end;
-}
-
-/* The record at the foot of a tile: a real line from the close and its state */
-.b-rec {
-  display: grid;
-  gap: 5px;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--canvas);
-}
-.b-rec-label {
-  font-size: 14px;
-  font-weight: 550;
-  line-height: 1.4;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-.b-rec-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13.5px;
-  line-height: 1.4;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Broad tiles (reconciliation, the close): text left; right, a wordless
-   picture over the record. Phones show ordinary tiles. */
-.b-cap-pic {
-  display: none;
-}
-@media (min-width: 720px) {
-  .b-cap--wide {
-    grid-column: span 2;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 28px;
-  }
-  .b-cap--wide > :not(.b-cap-foot) {
-    grid-column: 1;
-  }
-  .b-cap--wide .b-cap-foot {
-    grid-column: 2;
-    grid-row: 1 / -1;
-    margin-top: 0;
-    align-self: stretch;
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--canvas);
-    overflow: hidden;
-  }
-  .b-cap--wide .b-rec {
-    border: 0;
-    border-top: 1px solid var(--line);
-    border-radius: 0;
-    background: var(--paper);
-    padding: 13px 16px;
-  }
-  .b-cap-pic {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 26px 24px;
-  }
-}
-
-/* Matched lines: a quiet field, three left for a person */
-.b-mx {
-  display: grid;
-  grid-template-columns: repeat(14, minmax(0, 1fr));
-  gap: 4px;
-  width: 100%;
-  max-width: 252px;
-}
-.b-mx > span {
-  aspect-ratio: 1;
-  border-radius: 2.5px;
-  background: #dde5f0;
-}
-.b-mx > span[data-flag] {
-  background: #d99a3f;
-}
-
-/* The close over five working days: done, under way today, still to come */
-.b-plan {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  row-gap: 9px;
-  width: 100%;
-  max-width: 252px;
-  padding: 4px 0;
-  background-image: linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 20% 100%;
-  box-shadow: inset -1px 0 0 var(--line);
-}
-.b-plan-bar {
-  height: 11px;
-  margin: 0 4px;
-  border-radius: 3px;
-  background: #d3deec;
-}
-.b-plan-bar[data-st="now"] {
-  background: var(--blue);
-}
-.b-plan-bar[data-st="next"] {
-  background: var(--paper);
-  box-shadow: inset 0 0 0 1px #cbd2dc;
-}
-.b-plan-today {
-  position: absolute;
-  top: -12px;
-  bottom: -4px;
-  left: 50%;
-  width: 1px;
-  background: var(--blue);
-}
-.b-plan-today::before {
+/* A short dash, not a tick */
+.b-cap-points > li::before {
   content: "";
   position: absolute;
-  top: -2px;
-  left: -2px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--blue);
+  left: 0;
+  top: 0.75em;
+  width: 8px;
+  height: 1px;
+  background: #b4bcc8;
+}
+@media (max-width: 719px) {
+  .b-cap {
+    padding-top: 24px;
+  }
+  .b-cap-line {
+    margin-top: 6px;
+  }
+  .b-cap-points {
+    gap: 4px;
+    margin-top: 12px;
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+}
+
+.b-caps .b-note {
+  margin-top: 40px;
+}
+
+/* Reconciliation's table: a few lines as the product lists them */
+.b-recon {
+  container-type: inline-size;
+  margin-top: 24px;
+  padding: 2px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--paper);
+}
+.b-recon-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.b-recon-table :is(th, td) {
+  padding: 11px 0;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+.b-recon-table tr + tr:not(.is-cont) :is(th, td) {
+  border-top: 1px solid var(--line);
+}
+.b-recon-table tr.is-cont :is(th, td) {
+  padding-top: 0;
+}
+.b-recon-table th {
+  width: 1%;
+  padding-right: 28px;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--ink);
+}
+.b-recon-st {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ink-2);
+}
+/* Centred on the first line if the words wrap */
+.b-recon-st > .b-dot {
+  margin-top: calc(0.675em - 3px);
+}
+.b-recon-why {
+  padding-left: 12px !important;
+  text-align: right !important;
+  color: var(--muted);
+  white-space: nowrap;
+}
+/* A narrow tile: the reason drops under its figure */
+@container (max-width: 330px) {
+  .b-recon-table tbody {
+    display: block;
+  }
+  .b-recon-table tr {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+  .b-recon-table tr + tr:not(.is-cont) {
+    border-top: 1px solid var(--line);
+  }
+  .b-recon-table :is(th, td),
+  .b-recon-table tr + tr:not(.is-cont) :is(th, td) {
+    border-top: 0;
+  }
+  .b-recon-table th {
+    grid-row: span 2;
+    width: auto;
+    padding-right: 0;
+    white-space: normal;
+  }
+  .b-recon-table td:empty {
+    display: none;
+  }
+  .b-recon-why {
+    grid-column: 2;
+    padding: 0 0 11px 14px !important;
+    text-align: left !important;
+  }
+  .b-recon-table tr:has(.b-recon-why:not(:empty)) .b-recon-detail {
+    padding-bottom: 2px;
+  }
 }
 
 /* ================================================================== */
@@ -277,20 +267,15 @@
 }
 .b-yw-note {
   margin-top: 24px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--muted);
 }
 
 /* The window */
 .b-app {
   container-type: inline-size;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--r-lg);
   background: var(--paper);
-  box-shadow:
-    0 1px 2px rgba(12, 20, 36, 0.04),
-    0 24px 48px -28px rgba(12, 20, 36, 0.16);
+  box-shadow: var(--shadow-card);
 }
 .b-app-bar {
   display: flex;
@@ -312,7 +297,7 @@
   min-height: 34px;
   padding: 0 12px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   background: transparent;
   color: var(--muted);
   font-size: 14px;
@@ -354,7 +339,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: #1f9d6b;
+  background: var(--st-done);
   transform-origin: left center;
   transform: scaleX(var(--p, 0));
 }
@@ -385,7 +370,7 @@
 .b-app-body {
   min-height: 300px;
   padding: 4px 8px 10px;
-  border-radius: 0 0 18px 18px;
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
 }
 .b-app-body:focus-visible {
   outline-offset: -3px;
@@ -487,6 +472,10 @@
 }
 .b-tbl-step {
   color: var(--muted);
+}
+/* A block, so the cell centres the dot and its words, not a baseline box */
+.b-tbl-status .b-st {
+  display: flex;
 }
 @container (max-width: 560px) {
   .b-tbl thead {
@@ -651,8 +640,8 @@
   background: var(--paper);
 }
 .b-li[data-tone="done"] .b-check {
-  border-color: #1f9d6b;
-  background: #1f9d6b;
+  border-color: var(--st-done);
+  background: var(--st-done);
 }
 .b-li[data-tone="done"] .b-check::after {
   content: "";
@@ -686,6 +675,15 @@
 @container (max-width: 330px) {
   .b-board {
     grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .b-col {
+    gap: 6px;
+    padding: 8px;
+  }
+  .b-tcard {
+    gap: 10px;
+    padding: 10px 12px;
   }
 }
 .b-col {
@@ -693,7 +691,7 @@
   flex-direction: column;
   gap: 8px;
   padding: 10px;
-  border-radius: 12px;
+  border-radius: var(--r-md);
   background: var(--canvas);
   border: 1px solid var(--line);
 }
@@ -705,6 +703,13 @@
   min-width: 0;
   padding: 2px 2px 0;
 }
+.b-col-name {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
 .b-col-cards {
   list-style: none;
   margin: 0;
@@ -714,12 +719,11 @@
 }
 .b-tcard {
   display: grid;
-  gap: 12px;
+  gap: 14px;
   padding: 12px;
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   border: 1px solid var(--line);
   background: var(--paper);
-  box-shadow: 0 1px 2px rgba(12, 20, 36, 0.04);
 }
 .b-tcard-task {
   font-size: 14px;
@@ -733,11 +737,6 @@
   justify-content: space-between;
   gap: 8px;
 }
-.b-tcard-step {
-  font-size: 12.5px;
-  line-height: 1.3;
-  color: var(--muted);
-}
 
 /* ================================================================== */
 /* 08 Calculator (night)                                               */
@@ -746,20 +745,23 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
+    "intro"
     "result"
     "controls"
     "actions";
   border: 1px solid var(--night-line);
-  border-radius: 22px;
+  border-radius: var(--r-lg);
   background: var(--night-2);
+  box-shadow: var(--shadow-card);
 }
 @media (min-width: 960px) {
   .b-calc {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     grid-template-areas:
+      "controls intro"
       "controls result"
       "controls actions";
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
   }
 }
 .b-calc-controls {
@@ -905,15 +907,24 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* The result */
+/* The result. The sentence that leads into it stays put; on phones the
+   numbers ride along under the header, compact, while the sliders move. */
+.b-calc-intro {
+  grid-area: intro;
+  box-sizing: content-box;
+  max-width: 34ch;
+  padding: 24px 22px 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--night-muted);
+  text-wrap: pretty;
+}
 .b-calc-result {
   grid-area: result;
-  padding: 28px 22px 24px;
+  padding: 10px 22px 16px;
   border-bottom: 1px solid var(--night-line);
-  border-radius: 22px 22px 0 0;
   background: var(--night-2);
 }
-/* Phones: the result rides along above the sliders while they move */
 @media (max-width: 959px) {
   .b-calc-result {
     position: sticky;
@@ -922,81 +933,107 @@
     align-self: start;
   }
 }
-@media (min-width: 960px) {
-  .b-calc-result {
-    padding: 52px 52px 0;
-    border-bottom: 0;
-    border-radius: 0;
-    background: none;
-  }
-}
-.b-calc-intro {
-  max-width: 34ch;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--night-muted);
-  text-wrap: pretty;
-}
 .b-calc-big {
-  display: grid;
-  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 14px;
 }
 .b-calc-num {
   font-family: var(--f-display);
   font-variation-settings: "opsz" 72;
   font-weight: 400;
-  font-size: clamp(64px, 9vw, 128px);
-  line-height: 0.92;
+  font-size: 64px;
+  line-height: 1;
   letter-spacing: -0.035em;
   color: var(--sky);
   font-variant-numeric: lining-nums tabular-nums;
 }
 .b-calc-big-label {
-  margin-top: 10px;
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 500;
+  line-height: 1.3;
   color: #ffffff;
 }
 .b-calc-sub {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin: 22px 0 0;
-  padding-top: 18px;
+  gap: 16px;
+  margin: 10px 0 0;
+  padding-top: 12px;
   border-top: 1px solid var(--night-line);
 }
 .b-calc-sub > div {
   display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: 6px;
+  align-items: baseline;
+  gap: 8px;
 }
 .b-calc-sub dt {
-  font-size: 13.5px;
-  line-height: 1.4;
+  order: 2;
+  font-size: 13px;
+  line-height: 1.35;
   color: var(--night-muted);
 }
 .b-calc-sub dd {
+  order: 1;
+  flex: none;
   margin: 0;
   font-family: var(--f-display);
   font-variation-settings: "opsz" 72;
-  font-size: clamp(30px, 3vw, 42px);
+  font-size: 26px;
   line-height: 1;
   letter-spacing: -0.02em;
   color: #ffffff;
   font-variant-numeric: lining-nums tabular-nums;
 }
+/* Narrow phones: the two smaller figures as two short lines */
+@media (max-width: 479px) {
+  .b-calc-sub {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .b-calc-sub dd {
+    min-width: 2ch;
+    text-align: right;
+    font-size: 22px;
+  }
+}
 @media (min-width: 960px) {
   .b-calc-intro {
+    padding: 52px 52px 0;
     font-size: 16px;
   }
+  .b-calc-result {
+    padding: 20px 52px 0;
+    border-bottom: 0;
+    background: none;
+  }
   .b-calc-big {
-    margin-top: 20px;
+    display: grid;
+  }
+  .b-calc-num {
+    font-size: clamp(88px, 9vw, 128px);
+    line-height: 0.92;
+  }
+  .b-calc-big-label {
+    margin-top: 12px;
+    font-size: 17px;
   }
   .b-calc-sub {
     margin-top: 36px;
     padding-top: 24px;
     gap: 28px;
+  }
+  .b-calc-sub > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .b-calc-sub dt {
+    font-size: 13.5px;
+  }
+  .b-calc-sub dd {
+    font-size: clamp(30px, 3vw, 42px);
   }
 }
 .b-calc-actions {
@@ -1016,9 +1053,10 @@
 }
 .b-calc-note {
   max-width: 52ch;
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.5;
   color: var(--night-muted);
+  text-wrap: pretty;
 }
 
 /* ================================================================== */
@@ -1028,9 +1066,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   background: var(--paper);
-  box-shadow: 0 1px 2px rgba(12, 20, 36, 0.03);
   overflow: hidden;
 }
 @media (min-width: 860px) {
@@ -1052,17 +1089,6 @@
     border-left: 1px solid var(--line);
   }
 }
-/* The chosen option: a 2px rule along its top, nothing louder */
-.b-dep-col.is-hl::before {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--blue);
-}
 
 /* The figure: above the line is outside your network, the shaded band below
    it is inside. Drawn per column at the same height so the edge runs through. */
@@ -1070,9 +1096,30 @@
   position: relative;
   display: flex;
   justify-content: center;
-  height: 196px;
+  height: var(--fig-h, 170px);
   border-bottom: 1px solid var(--line);
   overflow: hidden;
+}
+/* The two sides of the edge, named once at the left of the strip (on phones,
+   where the options stack, in each figure) */
+.b-dep-zone {
+  position: absolute;
+  z-index: 1;
+  left: 20px;
+  font-size: 12.5px;
+  line-height: 1;
+  color: var(--subtle);
+}
+.b-dep-zone--out {
+  top: calc(var(--edge, 80px) - 22px);
+}
+.b-dep-zone--in {
+  top: calc(var(--edge, 80px) + 12px);
+}
+@media (min-width: 860px) {
+  .b-dep-col + .b-dep-col .b-dep-zone {
+    display: none;
+  }
 }
 .b-dep-fig::before {
   content: "";
@@ -1120,31 +1167,25 @@
   stroke: #a9b3c1;
   stroke-width: 1;
 }
-.dg-port {
+.dg-port,
+.dg-end {
   fill: #ffffff;
   stroke: #8d98a8;
   stroke-width: 1;
+}
+.dg-end--solid {
+  fill: #5d6878;
+  stroke: none;
+}
+.dg-label {
+  font-family: var(--f-ui);
+  font-size: 12.5px;
+  fill: var(--ink-2);
 }
 .dg-box {
   fill: #ffffff;
   stroke: #5d6878;
   stroke-width: 1;
-}
-.dg-sys :is(path, rect, ellipse) {
-  fill: #ffffff;
-  stroke: #8d98a8;
-  stroke-width: 1;
-}
-.dg-sys .dg-sys-in {
-  fill: none;
-}
-.dg-person {
-  fill: none;
-  stroke: #5d6878;
-  stroke-width: 1.25;
-}
-.dg-person circle {
-  fill: #ffffff;
 }
 .dg-sphere {
   stroke: rgba(12, 20, 36, 0.16);
@@ -1192,23 +1233,24 @@
   line-height: 1.4;
   color: var(--muted);
 }
+/* "Most private": a plain fact beside the tag, not a tier badge */
 .b-dep-badge {
-  font-weight: 500;
-  color: var(--blue-press);
+  color: var(--muted);
 }
 .b-dep-name {
   margin-top: 8px;
   font-family: var(--f-ui);
-  font-size: 22px;
+  font-size: clamp(19px, 1.4vw, 21px);
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
   color: var(--ink);
+  text-wrap: balance;
 }
 .b-dep-text {
   flex: 1;
   margin-top: 10px;
-  font-size: 15.5px;
+  font-size: 16px;
   line-height: 1.55;
   color: var(--muted);
   text-wrap: pretty;
@@ -1253,11 +1295,10 @@
 }
 .b-cmp-table thead th.is-us {
   color: var(--ink);
-  border-radius: 12px 12px 0 0;
-  box-shadow: inset 0 2px 0 var(--blue);
+  border-radius: var(--r-md) var(--r-md) 0 0;
 }
 .b-cmp-table tbody tr:last-child td.is-us {
-  border-radius: 0 0 12px 12px;
+  border-radius: 0 0 var(--r-md) var(--r-md);
 }
 .b-cmp-table tbody th,
 .b-cmp-table tbody td {
@@ -1327,7 +1368,7 @@
   transform: rotate(-45deg);
 }
 .is-us .b-cmp-g--yes {
-  color: var(--blue-press);
+  color: var(--ink);
 }
 
 /* Phones: each row becomes a short list of the three answers */
@@ -1374,10 +1415,7 @@
   .b-cmp-table tbody td.is-us,
   .b-cmp-table tbody tr:last-child td.is-us {
     margin-top: 4px;
-    border-radius: 10px;
-    box-shadow: inset 2px 0 0 var(--blue);
-    border-top-left-radius: 2px;
-    border-bottom-left-radius: 2px;
+    border-radius: var(--r-sm);
   }
   .b-cmp-col {
     display: block;

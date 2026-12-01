@@ -9,104 +9,105 @@ type Home = Content["home"];
 const plain = (t: string) => t.replace(/[​-‍⁠-⁤﻿]/g, "").trim();
 
 /* ------------------------------------------------------------------ */
-/* 06 Capabilities: a bento of the six parts of the close              */
+/* 06 Capabilities: the six parts of the close, set as an editorial grid */
 /* ------------------------------------------------------------------ */
 
-// The two broad tiles are reconciliation and the close itself (the 2nd and 5th
-// parts today). Found by title so a reorder in the editor keeps them broad.
-// Each carries a small wordless picture: a field of matched lines with a few
-// left for a person, and the close laid out over its working days.
-type Pic = "match" | "plan";
-function broadTiles(items: Home["capabilities"]["items"]) {
-  const find = (re: RegExp) => items.findIndex((c) => re.test(plain(c.title)));
-  const rec = find(/reconcil/i);
-  const close = find(/close/i);
-  return new Map<number, Pic>([
-    [rec < 0 ? 1 : rec, "match"],
-    [close < 0 ? 4 : close, "plan"],
-  ]);
-}
+type Item = Home["capabilities"]["items"][number];
 
-// The state dot of a record, read from its status text: amber when a person
-// has to look at it, blue while work is under way, green when done, grey otherwise.
-type Tone = "review" | "progress" | "done" | "info";
+// A record's state, read from its words: amber when a person has to look at
+// it, green when it is matched or done, grey otherwise.
+type Tone = "review" | "done" | "wait";
 function recordTone(status: string): Tone {
   const t = plain(status);
-  if (/\d+\s+of\s+\d+/i.test(t)) return "progress";
   if (/review|approv|break|timing|mismatch/i.test(t)) return "review";
   if (/\b(done|matched|posted|complete|reconciled)\b/i.test(t)) return "done";
-  return "info";
+  return "wait";
 }
 
-const MX_COLS = 14;
-const MX_CELLS = MX_COLS * 9;
-const MX_FLAGS = new Set([31, 66, 103]);
-function MatchField() {
-  return (
-    <div className="b-mx" aria-hidden="true">
-      {Array.from({ length: MX_CELLS }, (_, k) => (
-        <span key={k} data-flag={MX_FLAGS.has(k) || undefined} />
-      ))}
-    </div>
-  );
+// "Bank · 1,248 lines matched" -> ["Bank", "1,248 lines matched"]. The editor's
+// marker sits at the end of the text, so it stays with the second part.
+function splitRecord(label: string): [string, string] {
+  const at = label.lastIndexOf("·");
+  return at < 0 ? ["", label] : [label.slice(0, at).trim(), label.slice(at + 1).trim()];
 }
 
-// Start day, length in days, state. Five working days; today is the third.
-const PLAN = [
-  { s: 0, w: 1, st: "done" },
-  { s: 0, w: 2, st: "done" },
-  { s: 1, w: 1, st: "done" },
-  { s: 1, w: 2, st: "done" },
-  { s: 2, w: 1, st: "now" },
-  { s: 2, w: 2, st: "now" },
-  { s: 3, w: 1, st: "next" },
-  { s: 3, w: 2, st: "next" },
-  { s: 4, w: 1, st: "next" },
-];
-function ClosePlan() {
+// Found by title so a reorder in the editor keeps the table on reconciliation.
+function indexOf(items: Item[], re: RegExp, fallback: number) {
+  const i = items.findIndex((c) => re.test(plain(c.title)));
+  return i >= 0 ? i : fallback < items.length ? fallback : -1;
+}
+
+type ReconRow = { account: string; detail: string; why?: string; tone: Tone; cont?: boolean };
+
+// The one picture in this section: three lines of a reconciliation as the
+// product lists them, made only of the records the content already names
+// (the bank match and its breaks, and the intercompany difference).
+function reconRows(items: Item[], rec: number, ic: number): ReconRow[] {
+  const rows: ReconRow[] = [];
+  const r = items[rec];
+  if (r) {
+    const [account, detail] = splitRecord(r.chipLabel);
+    rows.push({ account, detail, tone: recordTone(detail) });
+    if (plain(r.chipStatus)) rows.push({ account, detail: r.chipStatus, tone: recordTone(r.chipStatus), cont: true });
+  }
+  const c = ic !== rec ? items[ic] : undefined;
+  if (c) {
+    const [account, detail] = splitRecord(c.chipLabel);
+    rows.push({ account, detail, why: c.chipStatus, tone: recordTone(c.chipStatus || detail) });
+  }
+  return rows;
+}
+
+function ReconTable({ rows }: { rows: ReconRow[] }) {
   return (
-    <div className="b-plan" aria-hidden="true">
-      {PLAN.map((b, k) => (
-        <span key={k} className="b-plan-bar" data-st={b.st} style={{ gridColumn: `${b.s + 1} / span ${b.w}` }} />
-      ))}
-      <span className="b-plan-today" />
+    <div className="b-recon">
+      {/* Explicit roles keep the table a table when narrow phones restack its rows. */}
+      <table className="b-recon-table" role="table">
+        <tbody role="rowgroup">
+          {rows.map((r, i) => (
+            <tr key={i} role="row" className={r.cont ? "is-cont" : undefined}>
+              <th scope="row" role="rowheader">
+                {r.cont ? <span className="v3-sr">{r.account}</span> : r.account}
+              </th>
+              <td role="cell" className="b-recon-detail">
+                <span className="b-recon-st" data-tone={r.tone}>
+                  <span className="b-dot" aria-hidden="true" />
+                  {r.detail}
+                </span>
+              </td>
+              <td role="cell" className="b-recon-why">
+                {r.why}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
 
 export function Capabilities({ s }: { s: Home["capabilities"] }) {
-  const broad = broadTiles(s.items);
+  const rec = indexOf(s.items, /reconcil/i, 1);
+  const rows = reconRows(s.items, rec, indexOf(s.items, /intercompany/i, 2));
   return (
     <section id="capabilities" className="v3-section b-caps">
       <div className="v3-wrap">
         <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} lead={s.sub} />
         <div className="b-caps-grid" data-r>
-          {s.items.map((c, i) => {
-            const pic = broad.get(i);
-            return (
-              <article key={i} className={`b-cap${pic ? " b-cap--wide" : ""}`}>
-                <h3 className="b-cap-title">{c.title}</h3>
-                <p className="b-cap-line">{c.line}</p>
-                <ul className="b-cap-points">
-                  {c.points.map((p, j) => (
-                    <li key={j}>{p}</li>
-                  ))}
-                </ul>
-                <div className="b-cap-foot">
-                  {pic ? <div className="b-cap-pic">{pic === "match" ? <MatchField /> : <ClosePlan />}</div> : null}
-                  <p className="b-rec">
-                    <span className="b-rec-label">{c.chipLabel}</span>
-                    <span className="b-rec-status" data-tone={recordTone(c.chipStatus)}>
-                      <span className="b-dot" aria-hidden="true" />
-                      {c.chipStatus}
-                    </span>
-                  </p>
-                </div>
-              </article>
-            );
-          })}
+          {s.items.map((c, i) => (
+            <article key={i} className="b-cap">
+              <h3 className="b-cap-title">{c.title}</h3>
+              <p className="b-cap-line">{c.line}</p>
+              <ul className="b-cap-points">
+                {c.points.map((p, j) => (
+                  <li key={j}>{p}</li>
+                ))}
+              </ul>
+              {i === rec && rows.length ? <ReconTable rows={rows} /> : null}
+            </article>
+          ))}
         </div>
-        <p className="v3-small b-note" data-r>
+        <p className="b-note" data-r>
           {s.note}
         </p>
       </div>
@@ -166,31 +167,21 @@ function kinds(options: Home["deployment"]["options"]): Kind[] {
   return options.map((o) => (o.highlighted ? "box" : (rest.shift() ?? "cloud")));
 }
 
-// Every figure is drawn 1:1 in a 260 x 196 box. The line at y = 92 is the edge
-// of the customer's network: the shaded band below it (drawn in CSS across all
-// three columns) is inside. Your ledger and your workbooks always sit inside.
-const EDGE = 92;
-const SYS_Y = 146;
+// The first part of a tag ("On-prem · Hybrid" -> "On-prem"), and what follows
+// a "+" in a name ("Platform + engineers" -> "engineers"). Used only as small
+// labels on the figures; nothing new is written.
+const firstPart = (t: string) => plain(t).split("·")[0]?.trim() ?? "";
+const plusPart = (t: string) => {
+  const m = /\+\s*(.+)$/.exec(plain(t));
+  return m ? m[1] : "";
+};
 
-/** The ledger (ERP), drawn as a database. */
-function Ledger({ x, y }: { x: number; y: number }) {
-  return (
-    <g className="dg-sys" transform={`translate(${x - 15} ${y - 17})`}>
-      <path d="M0.5 5v24c0 2.6 6.5 4.5 14.5 4.5S29.5 31.6 29.5 29V5" />
-      <ellipse cx="15" cy="5" rx="14.5" ry="4.5" />
-      <path className="dg-sys-in" d="M0.5 13c0 2.6 6.5 4.5 14.5 4.5S29.5 15.6 29.5 13M0.5 21c0 2.6 6.5 4.5 14.5 4.5S29.5 23.6 29.5 21" />
-    </g>
-  );
-}
-/** A workbook (Excel). */
-function Sheet({ x, y }: { x: number; y: number }) {
-  return (
-    <g className="dg-sys" transform={`translate(${x - 18} ${y - 14})`}>
-      <rect x="0.5" y="0.5" width="35" height="27" rx="4" />
-      <path className="dg-sys-in" d="M0.5 9h35M0.5 18h35M12.5 9v18.5M24 9v18.5" />
-    </g>
-  );
-}
+// Every figure is drawn 1:1 in a 260 x 170 box. The line at y = 80 is the edge
+// of the customer's network: the shaded band below it (drawn in CSS across all
+// three columns) is inside. The white ball is the AI, wherever it runs.
+const EDGE = 80;
+const FIG_H = 170;
+
 /** The AI: a small white glass sphere, like the ball at the top of the page. */
 function Sphere({ x, y, id, r = 11 }: { x: number; y: number; id: string; r?: number }) {
   return (
@@ -201,23 +192,15 @@ function Sphere({ x, y, id, r = 11 }: { x: number; y: number; id: string; r?: nu
     </g>
   );
 }
-function Person({ x, y }: { x: number; y: number }) {
-  return (
-    <g className="dg-person">
-      <circle cx={x} cy={y - 7} r="4.25" />
-      <path d={`M${x - 8} ${y + 8.5}a8 8 0 0 1 16 0`} />
-    </g>
-  );
-}
 /** Where a line passes through the network edge. */
 function Port({ x }: { x: number }) {
   return <circle className="dg-port" cx={x} cy={EDGE} r="2.75" />;
 }
 
-function DepFigure({ kind, id }: { kind: Kind; id: string }) {
+function DepFigure({ kind, id, label }: { kind: Kind; id: string; label?: string }) {
   const g = `b-sph-${id}`;
   return (
-    <svg className="dg" width="260" height="196" viewBox="0 0 260 196" aria-hidden="true" focusable="false">
+    <svg className="dg" width="260" height={FIG_H} viewBox={`0 0 260 ${FIG_H}`} aria-hidden="true" focusable="false">
       <defs>
         <radialGradient id={g} cx="0.4" cy="0.34" r="0.72">
           <stop offset="0" stopColor="#ffffff" />
@@ -228,40 +211,30 @@ function DepFigure({ kind, id }: { kind: Kind; id: string }) {
 
       {kind === "cloud" || kind === "team" ? (
         <>
-          <rect className="dg-cloud" x="88.5" y="22.5" width="83" height="46" rx="23" />
-          <path className="dg-link" d={`M${kind === "team" ? 48 : 60} ${SYS_Y - 18}V116a8 8 0 0 1 8 -8H122a8 8 0 0 0 8 -8V69`} />
-          <path className="dg-link" d={`M${kind === "team" ? 212 : 200} ${SYS_Y - 15}V116a8 8 0 0 0 -8 -8H138a8 8 0 0 1 -8 -8`} />
+          <rect className="dg-cloud" x="94.5" y="18.5" width="71" height="40" rx="20" />
+          <path className="dg-link" d={`M130 59V${kind === "team" ? 118 : 116}`} />
+          {kind === "cloud" ? <circle className="dg-end" cx="130" cy="118" r="2.5" /> : null}
           <Port x={130} />
-          <Sphere x={130} y={45} id={g} />
+          <Sphere x={130} y={38} id={g} r={10} />
         </>
       ) : null}
 
-      {kind === "cloud" ? (
+      {kind === "team" && label ? (
         <>
-          <Ledger x={60} y={SYS_Y} />
-          <Sheet x={200} y={SYS_Y} />
-        </>
-      ) : null}
-
-      {kind === "team" ? (
-        <>
-          <Ledger x={48} y={SYS_Y} />
-          <Sheet x={212} y={SYS_Y} />
-          <Person x={113} y={SYS_Y + 2} />
-          <Person x={147} y={SYS_Y + 2} />
+          <circle className="dg-end dg-end--solid" cx="130" cy="122" r="3" />
+          <text className="dg-label" x="130" y="146" textAnchor="middle">
+            {label}
+          </text>
         </>
       ) : null}
 
       {kind === "box" ? (
         <>
-          <circle className="dg-standby-node" cx="130" cy="45" r="9.5" />
-          <path className="dg-standby" d={`M130 55.5V${SYS_Y - 26}`} />
+          <circle className="dg-standby-node" cx="130" cy="36" r="9.5" />
+          <path className="dg-standby" d={`M130 46V${EDGE + 21}`} />
           <Port x={130} />
-          <path className="dg-link" d={`M75 ${SYS_Y}H98M162 ${SYS_Y}H182`} />
-          <rect className="dg-box" x="98.5" y={SYS_Y - 25.5} width="63" height="51" rx="10" />
-          <Sphere x={130} y={SYS_Y - 1} id={g} r={10} />
-          <Ledger x={60} y={SYS_Y} />
-          <Sheet x={200} y={SYS_Y} />
+          <rect className="dg-box" x="101.5" y={EDGE + 22.5} width="57" height="47" rx="10" />
+          <Sphere x={130} y={EDGE + 45} id={g} r={10} />
         </>
       ) : null}
     </svg>
@@ -270,15 +243,29 @@ function DepFigure({ kind, id }: { kind: Kind; id: string }) {
 
 export function Deployment({ s }: { s: Home["deployment"] }) {
   const k = kinds(s.options);
+  // The two sides of the edge, named with the content's own tags: the cloud
+  // option's ("Cloud") above, the on-premise option's ("On-prem") below.
+  const outside = firstPart(s.options[k.indexOf("cloud")]?.tag ?? "");
+  const inside = firstPart(s.options[k.indexOf("box")]?.tag ?? "");
   return (
     <section id="deploy" className="v3-section b-dep-sec">
       <div className="v3-wrap">
         <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} lead={s.sub} />
-        <div className="b-dep" data-r>
+        <div className="b-dep" data-r style={{ ["--edge" as string]: `${EDGE}px`, ["--fig-h" as string]: `${FIG_H}px` }}>
           {s.options.map((o, i) => (
-            <article key={i} className={`b-dep-col${o.highlighted ? " is-hl" : ""}`} style={{ ["--edge" as string]: `${EDGE}px` }}>
+            <article key={i} className="b-dep-col">
               <div className="b-dep-fig">
-                <DepFigure kind={k[i]} id={`dep-${i}`} />
+                {outside ? (
+                  <span className="b-dep-zone b-dep-zone--out" aria-hidden="true">
+                    {outside}
+                  </span>
+                ) : null}
+                {inside ? (
+                  <span className="b-dep-zone b-dep-zone--in" aria-hidden="true">
+                    {inside}
+                  </span>
+                ) : null}
+                <DepFigure kind={k[i]} id={`dep-${i}`} label={k[i] === "team" ? plusPart(o.name) : undefined} />
               </div>
               <div className="b-dep-body">
                 <p className="b-dep-top">
@@ -361,7 +348,7 @@ export function Compare({ s }: { s: Home["compare"] }) {
             </tbody>
           </table>
         </div>
-        <p className="v3-small b-note" data-r>
+        <p className="b-note" data-r>
           {s.note}
         </p>
       </div>

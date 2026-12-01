@@ -16,14 +16,14 @@ const plain = (t: string) => t.replace(/[​-‍⁠-⁤﻿]/g, "").trim();
 /* 07 Your close, your way: one close screen, four arrangements        */
 /* ------------------------------------------------------------------ */
 
-// Board order: not started, in progress, needs a person, done.
+// A task's state: not started, drafted (under way), needs a person, done.
 const TONES = ["wait", "draft", "break", "done"] as const;
 type Tone = (typeof TONES)[number];
 const toneOf = (t: string): Tone => ((TONES as readonly string[]).includes(t) ? (t as Tone) : "wait");
 
 // Each tab arranges the same tasks its own way, in the order the views are
 // named: the controller's table, one person's checklist, the tasks grouped by
-// entity, and a board by status (the view a team would set up for itself).
+// entity, and a board by sign-off step (the view a team would set up for itself).
 const LAYOUTS = ["table", "mine", "entities", "board"] as const;
 
 // The entity is what follows the "·" in a task ("Bank reconciliation · UK").
@@ -219,14 +219,22 @@ function EntitiesView({ tasks }: { tasks: Task[] }) {
   );
 }
 
+// A board with one column per sign-off step, in the order the steps first
+// appear: the close laid out along the team's own review chain. Each column
+// is named by its step, never by the state of a card in it.
 function BoardView({ tasks }: { tasks: Task[] }) {
-  const cols = TONES.map((tone) => ({ tone, items: tasks.filter((t) => toneOf(t.tone) === tone) })).filter((c) => c.items.length);
+  const cols: { step: string; items: Task[] }[] = [];
+  for (const t of tasks) {
+    const c = cols.find((x) => plain(x.step) === plain(t.step));
+    if (c) c.items.push(t);
+    else cols.push({ step: t.step, items: [t] });
+  }
   return (
     <ul className="b-board">
-      {cols.map((c) => (
-        <li key={c.tone} className="b-col">
+      {cols.map((c, ci) => (
+        <li key={ci} className="b-col">
           <p className="b-col-head">
-            <Status t={c.items[0]} />
+            <span className="b-col-name">{c.step}</span>
             <span className="b-count" aria-hidden="true">
               {c.items.length}
             </span>
@@ -235,9 +243,8 @@ function BoardView({ tasks }: { tasks: Task[] }) {
             {c.items.map((t, i) => (
               <li key={i} className="b-tcard">
                 <span className="b-tcard-task">{t.task}</span>
-                {i > 0 && plain(t.status) !== plain(c.items[0].status) ? <Status t={t} /> : null}
                 <span className="b-tcard-foot">
-                  <span className="b-tcard-step">{t.step}</span>
+                  <Status t={t} />
                   <Avatar who={t.owner} />
                 </span>
               </li>
@@ -318,15 +325,16 @@ export function CloseCalculator({ s }: { s: Home["calculator"] }) {
   const sooner = c.days - c.target;
   const month = sooner * c.people;
   const year = month * 12;
+  const soonerLabel = sooner === 1 ? s.soonerLabelOne || s.soonerLabel : s.soonerLabel;
 
   // Screen readers hear one summary once the visitor stops moving a slider.
   useEffect(() => {
     if (!touched.current) return;
     const t = setTimeout(() => {
-      setSaid(`${s.resultIntro} ${fmt(year)} ${s.yearLabel}. ${fmt(month)} ${s.monthLabel}. ${sooner} ${s.soonerLabel}.`);
+      setSaid(`${s.resultIntro} ${fmt(year)} ${s.yearLabel}. ${fmt(month)} ${s.monthLabel}. ${sooner} ${soonerLabel}.`);
     }, 700);
     return () => clearTimeout(t);
-  }, [year, month, sooner, s.resultIntro, s.yearLabel, s.monthLabel, s.soonerLabel]);
+  }, [year, month, sooner, soonerLabel, s.resultIntro, s.yearLabel, s.monthLabel]);
 
   const update = (fn: (p: Calc, v: number) => Calc) => (v: number) => {
     touched.current = true;
@@ -352,8 +360,9 @@ export function CloseCalculator({ s }: { s: Home["calculator"] }) {
         <Slider id="b-calc-people" label={s.peopleLabel} value={c.people} min={1} max={PEOPLE_MAX} onChange={setPeople} />
       </div>
 
+      <p className="b-calc-intro">{s.resultIntro}</p>
+      {/* On phones this block stays in view under the header while the sliders move. */}
       <div className="b-calc-result">
-        <p className="b-calc-intro">{s.resultIntro}</p>
         <p className="b-calc-big">
           <span className="b-calc-num">{fmt(year)}</span>
           <span className="b-calc-big-label">{s.yearLabel}</span>
@@ -364,7 +373,7 @@ export function CloseCalculator({ s }: { s: Home["calculator"] }) {
             <dd>{fmt(month)}</dd>
           </div>
           <div>
-            <dt>{s.soonerLabel}</dt>
+            <dt>{soonerLabel}</dt>
             <dd>{sooner}</dd>
           </div>
         </dl>

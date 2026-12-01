@@ -1,0 +1,942 @@
+/* Homepage 3.0, sections 01 to 05 (Builder A): Integrations, Ask, Problem,
+   Why and How. Built only on the v3 tokens and primitives. Class prefix a-. */
+
+/* =========================================================
+   01 Integrations: compact trust strip
+   ========================================================= */
+.a-int-grid {
+  display: grid;
+  gap: 40px;
+}
+@media (min-width: 1200px) {
+  .a-int-grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(48px, 5.5vw, 96px);
+    align-items: start;
+  }
+}
+.a-int-copy .v3-eyebrow {
+  margin-bottom: 18px;
+}
+.a-int-h {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  max-width: 16ch;
+}
+.a-int-sub {
+  margin-top: 18px;
+  max-width: 520px;
+  text-wrap: pretty;
+}
+
+.a-int-rows {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.a-int-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 640px) {
+  .a-int-row {
+    grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+    padding: 22px 0;
+  }
+}
+@media (min-width: 1280px) {
+  .a-int-row {
+    grid-template-columns: minmax(0, 232px) minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+.a-int-name {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.a-int-desc {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: balance;
+}
+.a-int-tools {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.a-int-tool,
+.a-int-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.a-int-tool {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  color: #34425a;
+}
+.a-int-tool .v3-tool {
+  font-size: 15px;
+}
+.a-int-tool .v3-tool--type {
+  font-size: 16px;
+}
+@media (min-width: 1280px) {
+  .a-int-tool,
+  .a-int-more {
+    min-height: 40px;
+    padding: 0 16px;
+  }
+}
+.a-int-more-row {
+  display: flex;
+  margin-top: 16px;
+}
+@media (min-width: 640px) {
+  .a-int-more-row {
+    padding-left: calc(200px + 24px);
+  }
+}
+@media (min-width: 1280px) {
+  .a-int-more-row {
+    padding-left: calc(232px + 32px);
+  }
+}
+.a-int-more {
+  border: 1px dashed #b9c1cd;
+  background: transparent;
+  font-size: 14.5px;
+  font-weight: 550;
+  color: var(--muted);
+}
+
+/* =========================================================
+   02 Ask: question list and the answer card
+   ========================================================= */
+/* The heading's continuation starts its own line */
+.a-ask .v3-cont,
+.a-why .v3-cont {
+  display: block;
+}
+.a-ask-grid {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 960px) {
+  .a-ask-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(36px, 4.5vw, 64px);
+    align-items: stretch;
+  }
+}
+
+/* The list: hairline rows on desktop, a swipeable strip on smaller screens */
+.a-ask-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.a-ask-q {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 16px 16px 16px 20px;
+  border: 0;
+  border-top: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--muted);
+  font-size: 16.5px;
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+  text-align: left;
+  text-wrap: pretty;
+  cursor: pointer;
+  transition:
+    color 0.25s var(--ease),
+    background-color 0.25s var(--ease);
+}
+.a-ask-q:last-child {
+  border-bottom: 1px solid var(--line-2);
+}
+.a-ask-q::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+  background: var(--blue);
+  transform: scaleY(0);
+  transform-origin: center top;
+  transition: transform 0.4s var(--ease-out);
+}
+.a-ask-q:hover {
+  color: var(--ink);
+}
+.a-ask-q[aria-selected="true"] {
+  color: var(--ink);
+  background: linear-gradient(90deg, rgba(29, 111, 232, 0.06), rgba(29, 111, 232, 0) 70%);
+}
+.a-ask-q[aria-selected="true"]::before {
+  transform: scaleY(1);
+}
+.a-ask-qn {
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--subtle);
+  transition: color 0.25s var(--ease);
+}
+.a-ask-q[aria-selected="true"] .a-ask-qn {
+  color: var(--blue);
+}
+/* Small arrow toward the answer */
+.a-ask-qa {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.4s var(--ease-out);
+}
+.a-ask-qa::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 3px;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: var(--blue);
+}
+.a-ask-qa::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-top: 1.5px solid var(--blue);
+  border-right: 1.5px solid var(--blue);
+  transform: translate(0, -50%) rotate(45deg);
+  transform-origin: center;
+}
+.a-ask-q[aria-selected="true"] .a-ask-qa {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 959px) {
+  .a-ask-list {
+    flex-direction: row;
+    gap: 10px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 2px var(--gutter) 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-2) transparent;
+  }
+  .a-ask-q,
+  .a-ask-q:last-child {
+    flex: 0 0 min(76%, 300px);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 10px;
+    min-height: 0;
+    padding: 14px 16px 16px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, 0.55);
+    font-size: 15.5px;
+    scroll-snap-align: start;
+  }
+  .a-ask-q::before,
+  .a-ask-qa {
+    display: none;
+  }
+  .a-ask-q[aria-selected="true"] {
+    border-color: var(--ink);
+    background: var(--paper);
+    box-shadow: var(--shadow-1);
+  }
+  /* The picked card sits right above, so the card skips repeating it */
+  .a-ask-card .a-ask-req {
+    display: none;
+  }
+}
+
+/* The answer card */
+.a-ask-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.a-ask-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-2);
+}
+.a-ask-card:focus-visible {
+  outline-offset: 4px;
+  border-radius: var(--r-lg);
+}
+/* All answers share one cell, so the card holds the tallest one's height */
+.a-ask-stack {
+  flex: 1;
+  display: grid;
+}
+.a-ask-answer {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.a-ask-answer[data-on="false"] {
+  visibility: hidden;
+}
+.a-ask-req {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px clamp(20px, 2.4vw, 28px);
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--canvas);
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.a-ask-caret {
+  flex: none;
+  font-weight: 700;
+  color: var(--blue);
+}
+.a-ask-res {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.6vw, 30px) clamp(20px, 2.4vw, 28px) clamp(22px, 2.6vw, 28px);
+}
+.a-ask-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* Selona's avatar: a small sphere in Selona blue, after the water ball */
+.a-ask-orb {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, #ffffff 0 10%, rgba(255, 255, 255, 0) 34%),
+    radial-gradient(circle at 50% 55%, #6eb6ff 0%, #1d6fe8 58%, #0d3a86 100%);
+  box-shadow:
+    0 0 0 3px rgba(29, 111, 232, 0.1),
+    inset 0 -1px 2px rgba(12, 20, 36, 0.25);
+}
+.a-ask-count {
+  margin-left: auto;
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--subtle);
+}
+.a-ask-title {
+  margin-top: 16px;
+  font-family: var(--f-display);
+  font-size: clamp(22px, 2vw, 27px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.024em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.a-ask-table {
+  width: 100%;
+  margin-top: 22px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.a-ask-table tr {
+  border-top: 1px solid var(--line);
+}
+.a-ask-table tr:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.a-ask-table th {
+  padding: 14px 12px 14px 0;
+  font-weight: 500;
+  text-align: left;
+  color: var(--ink-2);
+}
+.a-ask-table td {
+  padding: 12px 0 12px 12px;
+  text-align: right;
+}
+
+/* Value tones: green only for matched or done, amber only for needs review */
+.a-tone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.a-tone--good,
+.a-tone--warn {
+  min-height: 28px;
+  padding: 0 11px 0 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.a-tone--good::before,
+.a-tone--warn::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+.a-tone--good {
+  background: rgba(0, 122, 85, 0.08);
+  color: var(--green);
+}
+.a-tone--warn {
+  background: rgba(154, 91, 0, 0.09);
+  color: var(--amber);
+}
+.a-tone--muted {
+  font-weight: 500;
+  color: var(--muted);
+}
+.a-tone--ink {
+  color: var(--ink);
+}
+
+/* Picking a request: the question settles in, a short skeleton holds the
+   answer's shape while Selona works, then the answer fills in row by row. */
+@keyframes aSettle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.a-ask-answer[data-on="true"] .a-ask-req p {
+  animation: aSettle 0.45s var(--ease-out) both;
+}
+.a-ask-out {
+  display: grid;
+}
+.a-ask-filled,
+.a-ask-skel {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.a-ask-answer[data-thinking="true"] .a-ask-filled {
+  visibility: hidden;
+}
+.a-ask-answer[data-on="true"][data-thinking="false"] .a-ask-title,
+.a-ask-answer[data-on="true"][data-thinking="false"] .a-ask-table tr {
+  animation: aSettle 0.5s var(--ease-out) both;
+}
+.a-ask-answer[data-on="true"][data-thinking="false"] .a-ask-table tr {
+  animation-delay: calc(90ms + var(--i, 0) * 70ms);
+}
+.a-ask-answer[data-thinking="true"] .a-ask-orb {
+  animation: aOrb 0.9s ease-in-out infinite;
+}
+@keyframes aOrb {
+  50% {
+    transform: scale(0.82);
+    opacity: 0.7;
+  }
+}
+.a-ask-skel {
+  display: flex;
+  flex-direction: column;
+  padding-top: 18px;
+}
+.a-skel {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #edf0f5;
+}
+.a-skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+  transform: translateX(-100%);
+  animation: aShimmer 1.1s var(--ease) infinite;
+}
+@keyframes aShimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+.a-skel--title {
+  width: 88%;
+  height: 22px;
+}
+.a-skel--title + .a-skel--title {
+  margin-top: 10px;
+}
+.a-skel--short {
+  width: 54%;
+}
+.a-ask-skel-rows {
+  display: block;
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.a-ask-skel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 52px;
+  border-bottom: 1px solid var(--line);
+}
+.a-skel--label {
+  width: 34%;
+  height: 12px;
+}
+.a-skel--value {
+  width: 22%;
+  height: 12px;
+}
+
+.a-ask-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.a-ask-note-i {
+  position: relative;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  border: 1.3px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+.a-ask-note-i::before,
+.a-ask-note-i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 1.5px;
+  margin-left: -0.75px;
+  background: currentColor;
+  border-radius: 1px;
+}
+.a-ask-note-i::before {
+  top: 3px;
+  height: 1.5px;
+}
+.a-ask-note-i::after {
+  top: 5.6px;
+  height: 4.6px;
+}
+
+/* =========================================================
+   03 Problem: the analyst's exhibit
+   ========================================================= */
+/* On tint, Selona blue and --subtle fall just under 4.5:1 at eyebrow size */
+.a-prob .v3-eyebrow {
+  color: var(--blue-press);
+}
+.a-prob .v3-eyebrow-n {
+  color: var(--muted);
+}
+.a-prob-stats {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) {
+  .a-prob-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .a-prob-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 40px);
+  }
+}
+.a-prob-stat {
+  border-top: 1.5px solid var(--ink);
+}
+/* Phones: figure left, line right, like rows of an exhibit table */
+@media (max-width: 639px) {
+  .a-prob-stat {
+    display: grid;
+    grid-template-columns: 136px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    padding: 22px 0 26px;
+  }
+  .a-prob .a-prob-value {
+    font-size: 44px;
+  }
+  .a-prob .a-prob-body {
+    margin-top: 0;
+    padding-top: 2px;
+    font-size: 15.5px;
+  }
+}
+@media (min-width: 640px) {
+  .a-prob-stat {
+    padding-top: 26px;
+  }
+}
+.a-prob-stat[data-hi] {
+  border-top-color: var(--blue);
+}
+.a-prob-value {
+  color: var(--ink);
+}
+.a-prob-stat[data-hi] .a-prob-value {
+  color: var(--blue);
+}
+.a-prob-body {
+  margin-top: 18px;
+  max-width: 30ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.a-prob-sources {
+  margin-top: clamp(40px, 6vw, 88px);
+  padding-top: 18px;
+  border-top: 1px solid rgba(12, 20, 36, 0.12);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* =========================================================
+   04 Why (night): the turn
+   ========================================================= */
+.a-why {
+  overflow: clip;
+  isolation: isolate;
+}
+.a-why::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 70% at 92% 0%, rgba(29, 111, 232, 0.2), transparent 70%),
+    radial-gradient(50% 60% at 0% 100%, rgba(110, 182, 255, 0.06), transparent 70%);
+}
+.a-why-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.7;
+  -webkit-mask-image: radial-gradient(70% 90% at 78% 45%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(70% 90% at 78% 45%, #000 0%, transparent 72%);
+}
+.a-why-grid {
+  display: grid;
+  gap: 56px;
+}
+@media (min-width: 1024px) {
+  .a-why-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: center;
+  }
+}
+@media (min-width: 1280px) {
+  .a-why-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(64px, 7vw, 112px);
+  }
+}
+.a-why-h {
+  max-width: 13em;
+}
+.a-why-body {
+  margin-top: 28px;
+  max-width: 560px;
+}
+.a-why-stats {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--night-line);
+}
+.a-why-stat {
+  display: grid;
+  grid-template-columns: minmax(0, 112px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--night-line);
+}
+@media (min-width: 640px) {
+  .a-why-stat {
+    grid-template-columns: minmax(0, 152px) minmax(0, 1fr);
+    gap: 28px;
+    padding: 30px 0;
+  }
+}
+.a-why-value {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(44px, 4.6vw, 68px);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  color: var(--night-text);
+}
+.a-why-stat[data-hi] .a-why-value {
+  color: var(--sky);
+}
+.a-why-text {
+  padding-top: 4px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--night-muted);
+  text-wrap: pretty;
+}
+
+/* =========================================================
+   05 How: statement and the four steps
+   ========================================================= */
+.a-how-top {
+  display: grid;
+  gap: 28px;
+}
+@media (min-width: 1024px) {
+  .a-how-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+    gap: 64px;
+    align-items: end;
+  }
+}
+.a-how-h {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(40px, 11vw, 64px);
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+}
+@media (min-width: 768px) {
+  .a-how-h {
+    font-size: clamp(64px, 7.4vw, 108px);
+  }
+}
+/* lineTwo: the heading's quieter continuation, on its own line */
+.a-how-h > span {
+  display: block;
+}
+.a-how-sub {
+  max-width: 380px;
+  padding-bottom: 0.4em;
+}
+
+.a-how-steps {
+  list-style: none;
+  margin: clamp(56px, 7vw, 104px) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 36px;
+}
+.a-how-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 20px;
+  align-items: start;
+}
+.a-how-node {
+  position: relative;
+  z-index: 1;
+  grid-row: span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  color: var(--subtle);
+  transition:
+    background-color 0.45s var(--ease),
+    border-color 0.45s var(--ease),
+    color 0.45s var(--ease);
+}
+.a-how-num {
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+/* Running: blue ring with a slow halo */
+.a-how-node::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid var(--blue);
+  opacity: 0;
+  pointer-events: none;
+}
+.a-how-step[data-state="running"] .a-how-node {
+  border-color: var(--blue);
+  color: var(--ink);
+}
+.a-how-step[data-state="running"] .a-how-node::before {
+  animation: aHalo 1.4s var(--ease-out) infinite;
+}
+@keyframes aHalo {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+/* Done: filled Selona blue, as the hero's run panel fills a finished step */
+.a-how-step[data-state="done"] .a-how-node {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #ffffff;
+}
+.a-how-name {
+  padding-top: 7px;
+  transition: color 0.45s var(--ease);
+}
+.a-how-body {
+  margin-top: 8px;
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+.a-how-step[data-state="queued"] .a-how-name {
+  color: var(--ink-2);
+}
+
+/* Connectors: a hairline track and a blue line drawn over it when a step is done */
+.a-how-step:not(:last-child)::before,
+.a-how-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 48px;
+  bottom: -28px;
+  width: 1px;
+  pointer-events: none;
+}
+.a-how-step:not(:last-child)::before {
+  background: var(--line-2);
+}
+.a-how-step:not(:last-child)::after {
+  background: linear-gradient(180deg, var(--blue), var(--sky));
+  transform-origin: center top;
+  transform: scale(0);
+  transition: transform 0.7s var(--ease-out);
+}
+.a-how-step[data-state="done"]:not(:last-child)::after {
+  transform: none;
+}
+
+@media (min-width: 900px) {
+  .a-how-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .a-how-step {
+    display: block;
+  }
+  .a-how-name {
+    margin-top: 26px;
+    padding-top: 0;
+  }
+  .a-how-body {
+    margin-top: 10px;
+    padding-right: 8px;
+  }
+  .a-how-step:not(:last-child)::before,
+  .a-how-step:not(:last-child)::after {
+    left: 52px;
+    right: -20px;
+    top: 20px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+  .a-how-step:not(:last-child)::after {
+    background: linear-gradient(90deg, var(--blue), var(--sky));
+    transform-origin: left center;
+  }
+}

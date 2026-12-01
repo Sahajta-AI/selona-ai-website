@@ -407,7 +407,7 @@ function CalculatorResult({ calc, monthDays, daysSaved }: { calc: Home["calculat
 
 /* Walkthrough request form. Delivered by FormSubmit to the same inbox as the old contact form. */
 // shortcut: kept in code on purpose, so a signed-in editor cannot redirect enquiries
-const FORM_RECIPIENT = "rahul@selona.ai";
+const FORM_RECIPIENT = "info@selona.ai";
 
 export function BookForm({ form, email }: { form: Home["book"]["form"]; email: string }) {
   const [status, setStatus] = useState<"idle" | "invalid" | "sending" | "error" | "sent">("idle");

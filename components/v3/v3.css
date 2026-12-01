@@ -1,0 +1,638 @@
+/* Homepage 3.0 design system.
+   Selona's own colours (ink, Selona blue, sky, tint) on a calm canvas, Rahul's
+   type (Inter Tight display, Instrument Serif accent, JetBrains Mono labels) and
+   his ledger grid, now drawn as fine crosses. The water ball from the July site
+   opens and closes the page.
+   Rules: one accent colour per view, hairlines over shadows, numbers in mono or
+   tabular figures, motion on transform and opacity only. */
+
+.v3,
+.v3-chrome {
+  /* Colour */
+  --ink: #0c1424;
+  --ink-2: #24324a;
+  --muted: #5d6878;
+  --subtle: #6b7484;
+  --line: #e4e8ef;
+  --line-2: #d9dee6;
+  --paper: #ffffff;
+  --canvas: #f9fafc;
+  --tint: #eef5fb;
+  --blue: #1d6fe8;
+  --blue-press: #155bc0;
+  --sky: #6eb6ff;
+  --green: #007a55;
+  --amber: #9a5b00;
+  --night: #0c1424;
+  --night-2: #131c2f;
+  --night-3: #1b2539;
+  --night-line: #263049;
+  --night-text: #e9edf4;
+  --night-muted: #a3acbb;
+
+  /* Type */
+  --f-display: var(--font-inter-tight), var(--font-inter), Inter, system-ui, sans-serif;
+  --f-body: var(--font-inter), Inter, system-ui, sans-serif;
+  --f-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --f-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  /* Shape and motion */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --shadow-1: 0 1px 2px rgba(12, 20, 36, 0.04), 0 2px 8px rgba(12, 20, 36, 0.04);
+  --shadow-2: 0 1px 2px rgba(12, 20, 36, 0.05), 0 12px 32px -8px rgba(12, 20, 36, 0.12);
+  --shadow-3: 0 2px 4px rgba(12, 20, 36, 0.04), 0 32px 80px -24px rgba(12, 20, 36, 0.28);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --gutter: 24px;
+  --wrap: 1240px;
+}
+
+.v3 {
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--canvas);
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+@media (min-width: 768px) {
+  .v3,
+  .v3-chrome {
+    --gutter: 32px;
+  }
+}
+
+/* Tailwind preflight makes controls inherit the page line height */
+.v3 button,
+.v3 input,
+.v3 select,
+.v3 textarea,
+.v3-chrome button {
+  line-height: normal;
+  font-family: inherit;
+}
+.v3 :where(h1, h2, h3, h4, p, ul, ol, figure, blockquote) {
+  margin: 0;
+}
+
+/* ---------- Layout ---------- */
+.v3-wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.v3-section {
+  position: relative;
+  padding-block: clamp(88px, 10vw, 136px);
+}
+.v3-section--tight {
+  padding-block: clamp(64px, 7vw, 96px);
+}
+.v3-tint {
+  background: var(--tint);
+}
+.v3-paper {
+  background: var(--paper);
+}
+.v3-night {
+  background: var(--night);
+  color: var(--night-text);
+}
+.v3-rule-top {
+  border-top: 1px solid var(--line);
+}
+.v3-night.v3-rule-top {
+  border-top-color: var(--night-line);
+}
+
+/* ---------- Type ---------- */
+.v3-display {
+  font-family: var(--f-display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+.v3-serif {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.v3-mono {
+  font-family: var(--f-mono);
+  font-feature-settings: "zero" 0;
+}
+.v3-h1 {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(44px, 6.6vw, 86px);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.v3-h2 {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(36px, 4.6vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.v3-h3 {
+  font-family: var(--f-display);
+  font-weight: 650;
+  font-size: clamp(21px, 1.6vw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+/* Serif accent inside a display heading: Selona blue on light, sky on night */
+.v3-accent {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--blue);
+}
+.v3-night .v3-accent {
+  color: var(--sky);
+}
+.v3-lead {
+  font-size: clamp(18px, 1.35vw, 20px);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 640px;
+  text-wrap: pretty;
+}
+.v3-night .v3-lead {
+  color: var(--night-muted);
+}
+.v3-body {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.v3-night .v3-body {
+  color: var(--night-muted);
+}
+.v3-small {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--subtle);
+}
+.v3-night .v3-small {
+  color: var(--night-muted);
+}
+/* Mono label: "PULL", "BEST FOR", table headers */
+.v3-label {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.v3-night .v3-label {
+  color: var(--night-muted);
+}
+.v3-label--blue {
+  color: var(--blue);
+}
+.v3-night .v3-label--blue {
+  color: var(--sky);
+}
+.v3-stat {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(52px, 6vw, 80px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Section head: "01 / Label" eyebrow, heading, lead ---------- */
+.v3-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  font-family: var(--f-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.v3-eyebrow-n {
+  color: var(--subtle);
+}
+.v3-eyebrow::after {
+  content: "";
+  flex: 1;
+  max-width: 96px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+  transform-origin: left center;
+}
+.v3-night .v3-eyebrow {
+  color: var(--sky);
+}
+.v3-night .v3-eyebrow-n {
+  color: var(--night-muted);
+}
+.v3-head {
+  display: grid;
+  gap: 22px;
+  max-width: 880px;
+}
+.v3-head--center {
+  margin-inline: auto;
+  text-align: center;
+  justify-items: center;
+}
+.v3-head--center .v3-eyebrow::after {
+  display: none;
+}
+.v3-head + * {
+  margin-top: clamp(44px, 5vw, 72px);
+}
+
+/* ---------- Ledger crosses (Rahul's grid, drawn as fine + marks) ---------- */
+.v3-crosses {
+  --cross: rgba(12, 20, 36, 0.16);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 23v10M23 28h10' stroke='%230c1424' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
+  background-position: center top;
+}
+.v3-night .v3-crosses,
+.v3-crosses--night {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 23v10M23 28h10' stroke='%23ffffff' stroke-opacity='.12' stroke-width='1'/%3E%3C/svg%3E");
+}
+.v3-crosses-fade {
+  -webkit-mask-image: radial-gradient(120% 80% at 50% 0%, #000 30%, transparent 78%);
+  mask-image: radial-gradient(120% 80% at 50% 0%, #000 30%, transparent 78%);
+}
+
+/* Crosshair corner marks on a framed object (product window, key cards) */
+.v3-marks {
+  position: relative;
+}
+.v3-marks > .v3-mark {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+  color: var(--blue);
+}
+.v3-mark::before,
+.v3-mark::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+.v3-mark::before {
+  left: 7px;
+  top: 0;
+  width: 1px;
+  height: 15px;
+}
+.v3-mark::after {
+  top: 7px;
+  left: 0;
+  width: 15px;
+  height: 1px;
+}
+.v3-mark--tl {
+  top: -8px;
+  left: -8px;
+}
+.v3-mark--tr {
+  top: -8px;
+  right: -8px;
+}
+.v3-mark--bl {
+  bottom: -8px;
+  left: -8px;
+}
+.v3-mark--br {
+  bottom: -8px;
+  right: -8px;
+}
+
+/* ---------- Buttons and links ---------- */
+.v3-btn {
+  --bg: var(--ink);
+  --fg: #ffffff;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-body);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+.v3-btn:hover {
+  --bg: var(--ink-2);
+}
+.v3-btn:active {
+  transform: scale(0.98);
+}
+.v3-btn--blue {
+  --bg: var(--blue);
+}
+.v3-btn--blue:hover {
+  --bg: var(--blue-press);
+}
+.v3-btn--ghost {
+  --bg: transparent;
+  --fg: var(--ink);
+  border-color: var(--line-2);
+  background: rgba(255, 255, 255, 0.6);
+}
+.v3-btn--ghost:hover {
+  --bg: #ffffff;
+  border-color: #b9c1cd;
+  background: #ffffff;
+}
+.v3-night .v3-btn {
+  --bg: #ffffff;
+  --fg: var(--ink);
+}
+.v3-night .v3-btn:hover {
+  --bg: var(--tint);
+}
+.v3-night .v3-btn--ghost {
+  --fg: #ffffff;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: transparent;
+}
+.v3-night .v3-btn--ghost:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+}
+.v3-btn--sm {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 14.5px;
+}
+.v3-btn--lg {
+  min-height: 54px;
+  padding: 0 26px;
+  font-size: 16.5px;
+}
+.v3-btn-arrow {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--sky);
+  color: var(--ink);
+  font-size: 13px;
+  transition: transform 0.25s var(--ease);
+}
+.v3-btn:hover .v3-btn-arrow {
+  transform: translateX(3px);
+}
+.v3-link {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(29, 111, 232, 0.35);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.2s var(--ease);
+}
+.v3-link:hover {
+  text-decoration-color: currentColor;
+}
+.v3-night .v3-link {
+  color: var(--sky);
+  text-decoration-color: rgba(110, 182, 255, 0.4);
+}
+
+/* Focus: always visible for keyboard users */
+.v3 :focus-visible,
+.v3-chrome :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.v3-night :focus-visible {
+  outline-color: var(--sky);
+}
+
+/* ---------- Surfaces ---------- */
+.v3-card {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-1);
+}
+.v3-card--night {
+  background: var(--night-2);
+  border-color: var(--night-line);
+  color: var(--night-text);
+  box-shadow: none;
+}
+.v3-night .v3-card {
+  background: var(--night-2);
+  border-color: var(--night-line);
+  color: var(--night-text);
+  box-shadow: none;
+}
+.v3-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 14.5px;
+  font-weight: 550;
+  color: var(--ink-2);
+}
+.v3-night .v3-chip {
+  background: var(--night-3);
+  border-color: var(--night-line);
+  color: var(--night-text);
+}
+.v3-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.v3-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(0, 122, 85, 0.14);
+}
+/* Ticked list */
+.v3-ticks {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.v3-ticks > li {
+  position: relative;
+  padding-left: 26px;
+}
+.v3-ticks > li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 11px;
+  height: 6px;
+  border-left: 1.6px solid var(--blue);
+  border-bottom: 1.6px solid var(--blue);
+  transform: rotate(-45deg) translateY(-50%);
+}
+.v3-night .v3-ticks > li::before {
+  border-color: var(--sky);
+}
+
+/* Pointer-follow light on cards (enabled by the motion layer) */
+.v3-lift {
+  isolation: isolate;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+.v3-motion .v3-lift::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(110, 182, 255, 0.14), transparent 60%);
+  transition: opacity 0.35s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .v3-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-2);
+  }
+  .v3-motion .v3-lift:hover::after {
+    opacity: 1;
+  }
+}
+
+/* ---------- Motion: scroll reveals (set up by V3Motion) ---------- */
+.v3-motion .v3-pre {
+  opacity: 0.001;
+  transform: translate3d(0, 22px, 0);
+}
+.v3-motion .v3-on {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s var(--ease-out) var(--d, 0ms),
+    transform 0.9s var(--ease-out) var(--d, 0ms);
+}
+.v3-motion section .v3-eyebrow::after {
+  transform: scaleX(0);
+  transition: transform 1s var(--ease-out) 0.15s;
+}
+.v3-motion section.v3-seen .v3-eyebrow::after {
+  transform: scaleX(1);
+}
+/* Hero entrance plays on first paint, CSS only */
+@keyframes v3Rise {
+  from {
+    opacity: 0.001;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.v3-in {
+  animation: v3Rise 1s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 80ms);
+}
+@keyframes v3Pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.v3-live {
+  animation: v3Pulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3 *,
+  .v3-chrome * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .v3-lift:hover {
+    transform: none;
+  }
+}
+
+/* Visually hidden, still read by screen readers */
+.v3-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

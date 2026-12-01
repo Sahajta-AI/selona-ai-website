@@ -3,7 +3,7 @@
     "meta": {
       "title": "Selona — Privacy-first AI for the financial close",
       "titleTemplate": "%s | Selona",
-      "description": "Selona runs your month-end and quarter-end close on your ERP and Excel. It learns your rules, handles the routine matching and brings only genuine breaks to a person. Run it on Selona's secure cloud or on premise."
+      "description": "Selona runs your month-end and quarter-end close on your ERP and Excel. It learns your rules, handles the routine matching and brings only genuine breaks to a person. Run it in the cloud or on premise."
     },
     "brand": {
       "logoSrc": "/brand/selona-logo-official.svg",
@@ -38,10 +38,6 @@
           "href": "/#security"
         }
       ],
-      "webinar": {
-        "label": "CFO webinar",
-        "href": "/#book"
-      },
       "cta": {
         "label": "Book a walkthrough",
         "href": "/#book"
@@ -90,10 +86,6 @@
             {
               "label": "Contact",
               "href": "/#book"
-            },
-            {
-              "label": "Privacy",
-              "href": "/privacy"
             }
           ]
         }
@@ -145,13 +137,13 @@
   "home": {
     "meta": {
       "title": "Selona — Privacy-first AI for the financial close",
-      "description": "Selona runs your month-end and quarter-end close on your ERP and Excel. It learns your rules, handles the routine matching and brings only genuine breaks to a person. Run it on Selona's secure cloud or on premise."
+      "description": "Selona runs your month-end and quarter-end close on your ERP and Excel. It learns your rules, handles the routine matching and brings only genuine breaks to a person. Run it in the cloud or on premise."
     },
     "top": {
       "eyebrow": "Privacy-first AI for the month-end and quarter-end close",
       "headline": "Close the books faster.",
       "headlineAccent": "With far less manual work.",
-      "sub": "Selona runs your close on your ERP and Excel. It learns your rules, handles the routine matching and brings only genuine breaks to a person. Run it on Selona's secure cloud or on premise, inside your own network.",
+      "sub": "Selona runs your close on your ERP and Excel. It learns your rules, handles the routine matching and brings only genuine breaks to a person. Run it in the cloud or on premise, inside your own network.",
       "primary": {
         "label": "Book a close walkthrough",
         "href": "/#book"
@@ -407,7 +399,7 @@
       "eyebrow": "Why Selona is different",
       "heading": "Finance wants AI.",
       "headingAccent": "It also wants to know where the ledger goes.",
-      "body": "So Selona lets you choose where the AI runs. Use Selona's secure cloud, or run the AI infrastructure on premise, inside your own network. Either way, the decision about your ledger stays with you.",
+      "body": "So Selona lets you choose where the AI runs. Run it in the cloud, or run the AI infrastructure on premise, inside your own network. Either way, the decision about your ledger stays with you.",
       "stats": [
         {
           "value": "77%",
@@ -645,7 +637,7 @@
           "cells": [
             "Vendor cloud",
             "Vendor cloud",
-            "Selona's cloud or on premise, your choice"
+            "Cloud or on premise, your choice"
           ]
         },
         {
@@ -696,7 +688,7 @@
         },
         {
           "name": "Accounting firms",
-          "body": "Run every client's close from a single place, on Selona's cloud or on premise. Each client's context remains fully separate.",
+          "body": "Run every client's close from a single place, in the cloud or on premise. Each client's context remains fully separate.",
           "points": [
             "First 25 client entities included",
             "Audit-ready evidence pack for every client",
@@ -717,7 +709,7 @@
       "items": [
         {
           "name": "Cloud or on premise",
-          "body": "Run on Selona's cloud, or on premise with AI in a Box so the AI sits on hardware you control."
+          "body": "Run it in the cloud, or on premise with AI in a Box so the AI sits on hardware you control."
         },
         {
           "name": "Every number has a source",
@@ -732,7 +724,6 @@
           "body": "Context and Excel logic are versioned, so you can see exactly which rules shaped each month."
         }
       ],
-      "certifications": "[Add certifications and the security overview here once formally documented]",
       "link": {
         "label": "Request security documentation →",
         "href": "/#book"
@@ -743,11 +734,11 @@
       "quotes": [
         {
           "quote": "“I don't have to pay premium dollars to auditors anymore.”",
-          "attribution": "CFO, enterprise pilot · [Name, company and result once approved]"
+          "attribution": "CFO, enterprise pilot"
         },
         {
           "quote": "“I can expand beyond my traditional CFO role into operations too.”",
-          "attribution": "Fractional CFO, early user · [Name once approved]"
+          "attribution": "Fractional CFO, early user"
         }
       ],
       "stats": [
@@ -768,12 +759,7 @@
       "heading": "Make next month's close",
       "headingAccent": "a faster one.",
       "body": "Show us one close. We will map it, build your context and deliver your first result within two weeks, with no migration and no disruption.",
-      "altLead": "Prefer to see it first?",
-      "webinar": {
-        "label": "Join the monthly CFO webinar",
-        "href": "/#book"
-      },
-      "emailLead": "· or email",
+      "emailLead": "Prefer email? Write to",
       "email": "info@selona.ai",
       "form": {
         "name": "Name",
@@ -809,7 +795,7 @@
       "items": [
         {
           "q": "Where does the AI run?",
-          "a": "Your choice: on Selona's cloud, or on premise with AI in a Box. [Confirm exactly what, if anything, reaches the backup model or cloud failover.]"
+          "a": "Your choice: in the cloud, or on your own premises with AI in a Box."
         },
         {
           "q": "Which systems does Selona connect to?",

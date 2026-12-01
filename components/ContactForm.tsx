@@ -4,7 +4,7 @@ import { useId, useState, type FormEvent } from "react";
 import type { Content } from "@/lib/content/paths";
 
 // shortcut: kept in code on purpose, so a signed-in editor cannot redirect enquiries
-const formRecipient = "rahul@selona.ai";
+const formRecipient = "info@selona.ai";
 
 // Submissions are delivered to formRecipient via FormSubmit.co's AJAX
 // endpoint — no backend or API key required. The first-ever submission sends

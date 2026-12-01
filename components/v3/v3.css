@@ -12,7 +12,7 @@
   --ink: #0c1424;
   --ink-2: #24324a;
   --muted: #5d6878;
-  --subtle: #6b7484;
+  --subtle: #646d7d;
   --line: #e4e8ef;
   --line-2: #d9dee6;
   --paper: #ffffff;
@@ -31,10 +31,13 @@
   --night-muted: #a3acbb;
 
   /* Type */
-  --f-display: var(--font-inter-tight), var(--font-inter), Inter, system-ui, sans-serif;
-  --f-body: var(--font-inter), Inter, system-ui, sans-serif;
-  --f-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
-  --f-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  /* Newsreader (display optical size) for headings, Hanken Grotesk for text
+     and interface, IBM Plex Mono only for codes inside product views */
+  --f-display: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --f-body: var(--font-hanken), system-ui, sans-serif;
+  --f-ui: var(--font-hanken), system-ui, sans-serif;
+  --f-serif: var(--f-display);
+  --f-mono: var(--font-plex-mono), ui-monospace, monospace;
 
   /* Shape and motion */
   --r-sm: 8px;
@@ -69,7 +72,7 @@
 
 /* Figures that line up: tabular numbers only where numbers align (Inter's
    tabular set also widens hyphens, so prose keeps proportional figures) */
-.v3 :where(.v3-stat, .v3-mono, .v3-label, table, output, [data-count]),
+.v3 :where(.v3-stat, .v3-mono, .v3-label, td.num, output, [data-count]),
 .v3-chrome :where(.v3-mono, .v3-label) {
   font-variant-numeric: tabular-nums;
 }
@@ -123,13 +126,13 @@
 /* ---------- Type ---------- */
 .v3-display {
   font-family: var(--f-display);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.98;
+  font-variation-settings: "opsz" 72;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 .v3-serif {
-  font-family: var(--f-serif);
-  font-style: italic;
+  font-family: var(--f-display);
   font-weight: 400;
   letter-spacing: -0.015em;
 }
@@ -139,37 +142,37 @@
 }
 .v3-h1 {
   font-family: var(--f-display);
-  font-weight: 700;
-  font-size: clamp(44px, 6.6vw, 86px);
-  line-height: 0.96;
-  letter-spacing: -0.045em;
+  font-variation-settings: "opsz" 72;
+  font-weight: 400;
+  font-size: clamp(46px, 6.4vw, 92px);
+  line-height: 1;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 .v3-h2 {
   font-family: var(--f-display);
-  font-weight: 700;
-  font-size: clamp(36px, 4.6vw, 60px);
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-variation-settings: "opsz" 72;
+  font-weight: 400;
+  font-size: clamp(36px, 4.4vw, 62px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
+/* Card and step titles: the grotesk, so interface reads as interface */
 .v3-h3 {
-  font-family: var(--f-display);
-  font-weight: 650;
-  font-size: clamp(21px, 1.6vw, 24px);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-family: var(--f-ui);
+  font-weight: 600;
+  font-size: clamp(19px, 1.4vw, 21px);
+  line-height: 1.3;
+  letter-spacing: -0.012em;
 }
-/* Serif accent inside a display heading: Selona blue on light, sky on night */
+/* Second sentence of a heading: same face and weight, quieter colour.
+   (No italic accent: one voice for every heading.) */
 .v3-accent {
-  font-family: var(--f-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  color: var(--blue);
+  color: #6b7484;
 }
 .v3-night .v3-accent {
-  color: var(--sky);
+  color: #95a0b3;
 }
 /* Plain continuation of a heading: same face, quieter colour */
 .v3-cont {
@@ -224,43 +227,31 @@
 }
 .v3-stat {
   font-family: var(--f-display);
-  font-weight: 700;
-  font-size: clamp(52px, 6vw, 80px);
+  font-variation-settings: "opsz" 72;
+  font-weight: 400;
+  font-size: clamp(52px, 6vw, 84px);
   line-height: 0.95;
-  letter-spacing: -0.045em;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 /* ---------- Section head: "01 / Label" eyebrow, heading, lead ---------- */
+/* Section label: a quiet line of text above the heading. No numbering, no
+   rule, no uppercase mono: the heading carries the section. */
 .v3-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 22px;
-  font-family: var(--f-mono);
-  font-size: 12.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  /* Small blue text uses the pressed blue: AA on paper, canvas and tint */
+  margin-bottom: 18px;
+  font-family: var(--f-ui);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
   color: var(--blue-press);
 }
 .v3-eyebrow-n {
-  color: var(--subtle);
-}
-.v3-eyebrow::after {
-  content: "";
-  flex: 1;
-  max-width: 96px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.35;
-  transform-origin: left center;
+  display: none;
 }
 .v3-night .v3-eyebrow {
   color: var(--sky);
-}
-.v3-night .v3-eyebrow-n {
-  color: var(--night-muted);
 }
 .v3-head {
   display: grid;
@@ -271,9 +262,6 @@
   margin-inline: auto;
   text-align: center;
   justify-items: center;
-}
-.v3-head--center .v3-eyebrow::after {
-  display: none;
 }
 .v3-head + * {
   margin-top: clamp(44px, 5vw, 72px);
@@ -456,7 +444,6 @@
 .v3-chrome :focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
-  border-radius: 6px;
 }
 .v3-night :focus-visible {
   outline-color: var(--sky);
@@ -555,37 +542,36 @@
 .v3-lift {
   isolation: isolate;
   transition:
-    transform 0.35s var(--ease),
+    translate 0.35s var(--ease),
     box-shadow 0.35s var(--ease),
     border-color 0.35s var(--ease);
 }
 @media (hover: hover) and (pointer: fine) {
   .v3-lift:hover {
-    transform: translateY(-2px);
+    translate: 0 -2px;
     box-shadow: var(--shadow-2);
   }
 }
 
 /* ---------- Motion: scroll reveals (set up by V3Motion) ---------- */
+/* One grammar for the whole page: content settles up 12px as it arrives,
+   0.6s on a soft expo curve. Headings also come into focus from a light blur,
+   once. Nothing else moves on scroll. */
 .v3-motion .v3-pre {
   opacity: 0.001;
-  transform: translate3d(0, 14px, 0);
+  transform: translate3d(0, 12px, 0);
+}
+.v3-motion :is(.v3-h1, .v3-h2).v3-pre {
+  filter: blur(6px);
 }
 .v3-motion .v3-on {
   opacity: 1;
   transform: none;
+  filter: none;
   transition:
     opacity 0.6s var(--ease-out) var(--d, 0ms),
-    transform 0.6s var(--ease-out) var(--d, 0ms);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .v3-motion section .v3-eyebrow::after {
-    transform: scaleX(0);
-    transition: transform 1s var(--ease-out) 0.15s;
-  }
-  .v3-motion section.v3-seen .v3-eyebrow::after {
-    transform: scaleX(1);
-  }
+    transform 0.6s var(--ease-out) var(--d, 0ms),
+    filter 0.7s var(--ease-out) var(--d, 0ms);
 }
 /* Hero entrance plays on first paint, CSS only */
 @keyframes v3Rise {
@@ -648,6 +634,13 @@
   font-size: 17px;
   font-weight: 750;
   letter-spacing: -0.03em;
+}
+
+/* "Pause motion": everything that loops holds still */
+.v3[data-still] *,
+.v3[data-still] *::before,
+.v3[data-still] *::after {
+  animation-play-state: paused !important;
 }
 
 /* Visually hidden, still read by screen readers */

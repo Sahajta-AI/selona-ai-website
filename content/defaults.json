@@ -682,7 +682,7 @@
             "Board pack and variance commentary from the same run"
           ],
           "link": {
-            "label": "Book a walkthrough for your team →",
+            "label": "Book a walkthrough for your team",
             "href": "/#book"
           },
           "highlighted": false
@@ -696,7 +696,7 @@
             "Roll out across your practice, client by client"
           ],
           "link": {
-            "label": "Talk to us about your firm →",
+            "label": "Talk to us about your firm",
             "href": "/#book"
           },
           "highlighted": true
@@ -726,7 +726,7 @@
         }
       ],
       "link": {
-        "label": "Request security documentation →",
+        "label": "Request security documentation",
         "href": "/#book"
       }
     },

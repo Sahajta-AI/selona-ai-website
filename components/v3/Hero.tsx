@@ -1,3 +1,4 @@
+import { preload } from "react-dom";
 import type { Content } from "@/lib/content/paths";
 import { Arrow } from "./parts";
 import { HeroDemo } from "./HeroDemo";
@@ -7,91 +8,89 @@ type Top = Content["home"]["top"];
 type Proof = Content["home"]["proof"];
 type Integrations = Content["home"]["integrations"];
 
-// Opening of the page. The water ball from the July site sits on the right in
-// Selona blue, its ripples running out under the ledger crosses. The product
-// window rises out of the water below it.
+// Opening of the page, as on the July site: a centred headline over the white
+// glass ball, its ripples running out to the edges of the screen. Under it the
+// systems Selona runs on, then the product itself, already in the first screen.
 export function Hero({ top, proof, integrations }: { top: Top; proof: Proof; integrations: Integrations }) {
   const community = proof.stats[0];
   const erp = integrations.groups[0];
+  // The ball's still frame is the largest thing in the first screen: fetch it
+  // first. The film itself loads only when V3Motion starts it on screen.
+  preload("/brand/selona-ball-white-poster.webp", { as: "image", fetchPriority: "high" });
   return (
     <section id="top" className="v3-hero" aria-labelledby="v3-hero-title">
-      <div aria-hidden="true" className="v3-hero-crosses v3-crosses" />
-      <div className="v3-wrap v3-hero-grid">
-        <div className="v3-hero-copy">
-          <p className="v3-pill v3-in" style={{ ["--i" as string]: 0 }}>
-            <span className="v3-dot v3-live" aria-hidden="true" />
-            {top.eyebrow}
-          </p>
-          <h1 id="v3-hero-title" className="v3-h1 v3-hero-title v3-in" style={{ ["--i" as string]: 1 }}>
+      <div className="v3-wrap v3-hero-copy v3-in">
+        <p className="v3-hero-eyebrow">{top.eyebrow}</p>
+        <div className="v3-hero-head">
+          <div className="v3-hero-ball" aria-hidden="true">
+            <video
+              data-ambient
+              muted
+              loop
+              playsInline
+              preload="none"
+              poster="/brand/selona-ball-white-poster.webp"
+              tabIndex={-1}
+              aria-hidden="true"
+            >
+              <source media="(max-width: 767px)" src="/brand/selona-ball-white-mobile.mp4" type="video/mp4" />
+              <source src="/brand/selona-ball-white-desktop.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <h1 id="v3-hero-title" className="v3-h1 v3-hero-title">
             <span className="v3-hero-line">{top.headline}</span>{" "}
             <span className="v3-accent v3-hero-line">{top.headlineAccent}</span>
           </h1>
-          <p className="v3-lead v3-hero-sub v3-in" style={{ ["--i" as string]: 2 }}>
-            {top.sub}
-          </p>
-          <div className="v3-hero-ctas v3-in" style={{ ["--i" as string]: 3 }}>
+        </div>
+        <div className="v3-hero-more">
+          <p className="v3-hero-sub">{top.sub}</p>
+          <div className="v3-hero-ctas">
             <a href={top.primary.href} className="v3-btn v3-btn--lg">
               {top.primary.label}
               <Arrow />
             </a>
-            <a href={top.secondary.href} className="v3-btn v3-btn--ghost v3-btn--lg">
+            <a href={top.secondary.href} className="v3-btn v3-btn--ghost v3-btn--lg v3-hero-second">
               {top.secondary.label}
             </a>
           </div>
-          <ul className="v3-hero-proof v3-in" style={{ ["--i" as string]: 4 }}>
+          <ul className="v3-hero-points">
             {top.proofPoints.map((p, i) => (
               <li key={i}>{p}</li>
             ))}
           </ul>
-        </div>
-
-        <div className="v3-hero-ball" aria-hidden="true">
-          <div className="v3-hero-ball-layer">
-            <video
-              data-ambient
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              poster="/brand/selona-ball-light-poster.webp"
-              tabIndex={-1}
-            >
-              <source media="(max-width: 767px)" src="/brand/selona-ball-light-mobile.mp4" type="video/mp4" />
-              <source src="/brand/selona-ball-light-desktop.mp4" type="video/mp4" />
-            </video>
-          </div>
+          {/* WCAG 2.2.2: the ball loops, so it can be stopped (V3Motion wires it).
+              Shown on the film at the right edge, beside the ball's base;
+              after the buttons in tab order. */}
+          <button type="button" className="v3-hero-still" data-motion-toggle aria-pressed="false" aria-label="Pause motion">
+            <span aria-hidden="true" className="v3-hero-still-icon" />
+          </button>
         </div>
       </div>
 
-      <div className="v3-wrap v3-in" style={{ ["--i" as string]: 5 }}>
+      <div className="v3-wrap v3-hero-lower v3-in" style={{ ["--i" as string]: 3 }}>
         <div className="v3-hero-strip">
           {erp ? (
             <div className="v3-hero-runs">
-              <p className="v3-label">{top.runsOn}</p>
+              <p className="v3-hero-runs-label">{top.runsOn}</p>
               <ul className="v3-hero-tools">
                 {erp.tools.map((t, i) => (
                   <li key={i}>
-                    <ToolLogo name={t} />
+                    <ToolLogo name={t} height={19} />
                   </li>
                 ))}
               </ul>
             </div>
           ) : null}
-          <span className="v3-hero-strip-rule" aria-hidden="true" />
+          {erp && community ? <span className="v3-hero-strip-rule" aria-hidden="true" /> : null}
           {community ? (
             <p className="v3-hero-community">
-              <strong className="v3-hero-strip-num" data-count>
-                {community.value}
-              </strong>{" "}
-              {community.label}
+              <strong className="v3-hero-num">{community.value}</strong> {community.label}
             </p>
           ) : null}
         </div>
-      </div>
-
-      <div className="v3-wrap v3-hero-product v3-in" style={{ ["--i" as string]: 6 }}>
-        <HeroDemo demo={top.demo} />
+        <div className="v3-hero-product">
+          <HeroDemo demo={top.demo} />
+        </div>
       </div>
     </section>
   );

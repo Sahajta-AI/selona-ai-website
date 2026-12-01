@@ -3,8 +3,9 @@
 import { useEffect } from "react";
 
 // Motion layer for Homepage 3.0. It only adds movement to what the page already
-// shows: blocks settle in as they scroll in ([data-r] for one element, [data-rg]
-// for a group whose children stagger; numbers stand still), ambient
+// shows: product views settle in as they scroll in ([data-r="view"] for one
+// view, [data-rg="view"] for a group whose children stagger; plain [data-r]
+// stays still), ambient
 // videos pause off screen, and the header settles into glass once the page
 // scrolls. No parallax and no cursor effects: motion shows the product working. Transform and opacity only. Nothing moves for visitors who ask
 // for reduced motion. Not mounted inside the editor, so editable text is never
@@ -15,6 +16,17 @@ export function V3Motion() {
     if (!root) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cleanups: (() => void)[] = [];
+
+    // The page's width without a classic scrollbar, for the squared paper's
+    // squares (--cell in v3.css). Held while the menu locks the scroll.
+    const html = document.documentElement;
+    const setWidth = () => {
+      if (!html.classList.contains("v3-menu-open")) html.style.setProperty("--v3-vw", `${html.clientWidth}px`);
+    };
+    setWidth();
+    const ro = new ResizeObserver(setWidth);
+    ro.observe(html);
+    cleanups.push(() => ro.disconnect());
 
     const header = document.querySelector<HTMLElement>(".v3-header");
     if (header) {
@@ -28,8 +40,9 @@ export function V3Motion() {
       // Only what is still below the fold is hidden first, so nothing on screen blinks.
       const fold = window.innerHeight * 0.92;
       const items: HTMLElement[] = [];
-      root.querySelectorAll<HTMLElement>("section [data-r]").forEach((el) => items.push(el));
-      root.querySelectorAll<HTMLElement>("section [data-rg]").forEach((g) => {
+      // Only product views arrive; headings, words and lists are simply there.
+      root.querySelectorAll<HTMLElement>('section [data-r="view"]').forEach((el) => items.push(el));
+      root.querySelectorAll<HTMLElement>('section [data-rg="view"]').forEach((g) => {
         Array.from(g.children).forEach((child, i) => {
           const el = child as HTMLElement;
           el.style.setProperty("--d", `${Math.min(i, 4) * 60}ms`);

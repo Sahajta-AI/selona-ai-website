@@ -9,15 +9,16 @@ import "./chrome.css";
 
 // Labels the header needs beyond the link list. Until they exist in
 // content/defaults.json (shared.header.menu / close / skip) the fallbacks show.
-type HeaderContent = Content["shared"]["header"] & { menu?: string; close?: string; skip?: string };
+type HeaderContent = Content["shared"]["header"] & { menu?: string; close?: string; skip?: string; ctaShort?: string };
 
 // Bands the bar floats over that are dark: the bar turns to dark glass there.
 const DARK_BANDS = ".v3-night, .bg-ink-deep, [data-header-tone='dark']";
 // White wordmark for dark glass (same mark as the official logo).
 const LOGO_ON_DARK = "/brand/selona-logo-light.svg";
 
-// A floating pill bar: logo, the walkthrough button and a Menu button that opens
-// the full-screen menu. No inline links at any width; it never hides on scroll.
+// A floating pill bar: logo, the walkthrough button (a compact "Book" pill on
+// phones) and a Menu button that opens the full-screen menu. No inline links
+// at any width; it never hides on scroll.
 export function Header({
   header,
   brand,
@@ -115,6 +116,13 @@ export function Header({
             <a href={header.cta.href} className="v3-bar-cta">
               {header.cta.label}
             </a>
+            {/* Phones from 360px: the same walkthrough link as a compact pill,
+                its short word from content, its full label as its name. */}
+            {text.ctaShort ? (
+              <a href={header.cta.href} className="v3-bar-book" aria-label={header.cta.label}>
+                {text.ctaShort}
+              </a>
+            ) : null}
             <button
               ref={menuButton}
               type="button"

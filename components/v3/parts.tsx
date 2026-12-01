@@ -43,7 +43,11 @@ export function Heading({
   );
 }
 
-/** Eyebrow + heading + optional lead, the opening of every section. */
+/**
+ * Optional label + heading + optional lead, the opening of a section.
+ * `size` picks the heading tier: "display" for the statements, "compact" for
+ * bands that set the heading in a left column, the section tier otherwise.
+ */
 export function SectionHead({
   n,
   eyebrow,
@@ -52,6 +56,7 @@ export function SectionHead({
   serif = false,
   lead,
   center = false,
+  size,
   style,
 }: {
   n?: string;
@@ -61,13 +66,19 @@ export function SectionHead({
   serif?: boolean;
   lead?: ReactNode;
   center?: boolean;
+  size?: "display" | "compact";
   style?: CSSProperties;
 }) {
   return (
     <div className={center ? "v3-head v3-head--center" : "v3-head"} style={style}>
       <div>
         {eyebrow ? <Eyebrow n={n}>{eyebrow}</Eyebrow> : null}
-        <Heading text={heading} accent={accent} serif={serif} />
+        <Heading
+          text={heading}
+          accent={accent}
+          serif={serif}
+          className={size ? `v3-h2 v3-h2--${size}` : "v3-h2"}
+        />
       </div>
       {lead ? <p className="v3-lead">{lead}</p> : null}
     </div>

@@ -146,6 +146,51 @@
     display: none;
   }
 }
+/* Phones from 360px: a compact "Book" pill beside Menu. The visible pill is
+   36px tall with 14px words; the link around it keeps a 44px target. */
+.v3-bar-book {
+  display: none;
+}
+@media (min-width: 360px) and (max-width: 479px) {
+  .v3-bar-book {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.3s var(--ease-chrome);
+  }
+  .v3-bar-book::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 4px 0;
+    border-radius: 999px;
+    background: var(--ink);
+    transition: background-color 0.3s var(--ease-chrome);
+  }
+  .v3-bar-book:hover::before {
+    background: var(--ink-2);
+  }
+  .v3-bar-book + .v3-menu-btn {
+    padding-left: 14px;
+  }
+  .v3-header[data-tone="dark"] .v3-bar-book {
+    color: var(--ink);
+  }
+  .v3-header[data-tone="dark"] .v3-bar-book::before {
+    background: #ffffff;
+  }
+}
 
 /* Menu button: the word and a two-line mark that turns into a cross */
 .v3-menu-btn {
@@ -333,7 +378,7 @@
 }
 /* Point at one link and the others step back */
 .v3-ov-links:has(.v3-ov-link:hover, .v3-ov-link:focus-visible) .v3-ov-link {
-  color: #878fa0; /* still 3.3:1 on white: large text stays legible */
+  color: var(--muted);
 }
 .v3-ov-links .v3-ov-link:is(:hover, :focus-visible),
 .v3-ov-links:has(.v3-ov-link:hover, .v3-ov-link:focus-visible) .v3-ov-link:is(:hover, :focus-visible) {
@@ -431,14 +476,24 @@ html.v3-menu-open body {
   margin-inline: auto;
   padding: clamp(72px, 9vw, 120px) var(--gutter) 0;
 }
+/* On the page's 12 columns: the contact in the left six, the link columns
+   two columns each from the page's axis (column 7), so they start on the
+   same lines as the 12-column grids above. */
 .v3-footer-top {
   display: grid;
   gap: 48px;
 }
 @media (min-width: 900px) {
   .v3-footer-top {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 64px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 0;
+  }
+  .v3-footer-contact {
+    grid-column: 1 / 7;
+    padding-right: 32px;
+  }
+  .v3-footer-cols {
+    grid-column: 7 / -1;
   }
 }
 .v3-footer-contact {
@@ -471,6 +526,14 @@ html.v3-menu-open body {
 @media (min-width: 560px) {
   .v3-footer-cols {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .v3-footer-cols {
+    column-gap: 0;
+  }
+  .v3-footer-cols > div {
+    padding-right: 24px;
   }
 }
 .v3-footer-title {

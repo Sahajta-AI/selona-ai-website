@@ -16,36 +16,37 @@ const plain = (t: string) => t.replace(/[​-‍⁠-⁤﻿]/g, "").trim();
 
 type Frags = Home["capabilities"]["fragments"];
 
-// Tile size by position, in the order Rahul lists the six parts: two of
-// different widths, then three thirds, then the board pack across the row.
-const SHAPE = ["narrow", "wide", "third", "third", "third", "pano"] as const;
+// Cell shape by position, in the order Rahul lists the six parts, on one
+// 12-column sheet: a narrow and a wide cell (5 + 7), three thirds, then the
+// board pack across the row, its divider under the first third. "turn" is a
+// third on a wide screen and a whole row on a tablet (words left, view right).
+const SHAPE = ["narrow", "wide", "third", "third", "turn", "pano"] as const;
 const FRAGMENTS: ((f: Frags) => ReactNode)[] = [
   (f) => <JournalView f={f.journal} />,
   (f) => <ReconView f={f.recon} />,
   (f) => <IntercompanyView f={f.intercompany} />,
   (f) => <FluxView f={f.flux} />,
-  (f) => <SignOffView f={f.monthEnd} />,
+  (f) => <CalendarView f={f.monthEnd} />,
   (f) => <BoardPackView f={f.report} />,
 ];
 
 export function Capabilities({ s }: { s: Home["capabilities"] }) {
   return (
-    <section id="capabilities" className="v3-section b-caps">
+    <section id="capabilities" className="v3-section v3-section--loose b-caps">
       <div className="v3-wrap">
-        <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} lead={s.sub} />
-        <div className="b-caps-grid" data-r>
+        <SectionHead heading={s.heading} accent={s.headingAccent} lead={s.sub} />
+        <div className="b-caps-grid">
           {s.items.map((c, i) => {
             const view = FRAGMENTS[i];
             const shape = SHAPE[i] ?? "third";
-            // In the thirds the crop shows what the points say, so the points
-            // are kept for screen readers and the tile stays one line and a view.
-            const quiet = shape === "third" && Boolean(view);
+            // Where a cell is a third, the view shows what the points say: the
+            // points stay for screen readers and the cell is a line and a view.
             return (
               <article key={i} className="b-cap" data-shape={shape}>
                 <div className="b-cap-copy">
                   <h3 className="b-cap-title">{c.title}</h3>
                   <p className="b-cap-line">{c.line}</p>
-                  <ul className={quiet ? "b-cap-points v3-sr" : "b-cap-points"}>
+                  <ul className="b-cap-points">
                     {c.points.map((p, j) => (
                       <li key={j}>{p}</li>
                     ))}
@@ -60,12 +61,15 @@ export function Capabilities({ s }: { s: Home["capabilities"] }) {
             );
           })}
         </div>
-        <p className="b-note" data-r>
-          {s.note}
-        </p>
+        <p className="b-note">{s.note}</p>
       </div>
     </section>
   );
+}
+
+/** Initials, one neutral style everywhere: a hairline ring, no fill. */
+function Initials({ who }: { who: string }) {
+  return <span className="b-av b-av--sm">{who}</span>;
 }
 
 // The product crops, drawn as sheets: a column header row, hairlines between
@@ -108,7 +112,7 @@ function Amount({ side, value }: { side: string; value: string }) {
 
 function JournalView({ f }: { f: Frags["journal"] }) {
   return (
-    <div className="b-fx b-fx-jnl">
+    <div className="b-fx b-fx-jnl" data-r="view">
       <div className="b-fx-bar">
         <span className="b-fx-ref">{f.ref}</span>
         <span className="b-fx-meta">{f.entity}</span>
@@ -160,7 +164,7 @@ function ratio(t: string) {
 
 function ReconView({ f }: { f: Frags["recon"] }) {
   return (
-    <div className="b-fx b-fx-rec">
+    <div className="b-fx b-fx-rec" data-r="view">
       <div className="b-fx-bar">
         <span className="b-fx-strong">{f.account}</span>
         <span className="b-fx-meta b-fx-hide-s">{f.entity}</span>
@@ -199,7 +203,7 @@ function ReconView({ f }: { f: Frags["recon"] }) {
 
 function IntercompanyView({ f }: { f: Frags["intercompany"] }) {
   return (
-    <div className="b-fx b-fx-ic">
+    <div className="b-fx b-fx-ic" data-r="view">
       <div className="b-fx-bar">
         <span className="b-fx-strong">{f.title}</span>
         <Status tone="review">{f.state}</Status>
@@ -228,6 +232,7 @@ function IntercompanyView({ f }: { f: Frags["intercompany"] }) {
           <span className="b-sh-c b-sh-n">{f.diff}</span>
         </div>
       </div>
+      <p className="b-fx-pad b-fx-cause">{f.cause}</p>
       <p className="b-fx-foot">
         <Status tone="draft">{f.elimination}</Status>
       </p>
@@ -237,7 +242,7 @@ function IntercompanyView({ f }: { f: Frags["intercompany"] }) {
 
 function FluxView({ f }: { f: Frags["flux"] }) {
   return (
-    <div className="b-fx b-fx-flux">
+    <div className="b-fx b-fx-flux" data-r="view">
       <div className="b-fx-bar">
         <span className="b-fx-strong">{f.title}</span>
       </div>
@@ -253,7 +258,10 @@ function FluxView({ f }: { f: Frags["flux"] }) {
             <span className="b-sh-c b-sh-strong">{r.account}</span>
             <span className="b-sh-c b-sh-n">{r.actual}</span>
             <span className="b-sh-c b-sh-n b-sh-budget">{r.budget}</span>
-            <span className="b-sh-c b-sh-n b-sh-var">{r.variance}</span>
+            <span className="b-sh-c b-sh-n b-sh-var">
+              <span>{r.varianceAmount}</span>
+              <span className="b-sh-pct">{r.variance}</span>
+            </span>
           </div>
         ))}
       </div>
@@ -269,31 +277,47 @@ function FluxView({ f }: { f: Frags["flux"] }) {
   );
 }
 
-function SignOffView({ f }: { f: Frags["monthEnd"] }) {
+// A small tick for a day whose tasks are all done.
+function Tick() {
   return (
-    <div className="b-fx b-fx-sign">
+    <svg className="b-cal-tick" viewBox="0 0 12 12" width="12" height="12" fill="none">
+      <path d="M2.5 6.4 5 8.8l4.6-5.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+// The close calendar: six working days, the tasks due each day with their
+// owners, today marked. Wide enough, it is a 3 x 2 calendar; narrow, a list
+// of days. Text colour carries each task's state: done recedes, today's work
+// is in ink, a break is amber, what is still to come is in the second ink.
+function CalendarView({ f }: { f: Frags["monthEnd"] }) {
+  return (
+    <div className="b-fx b-fx-cal" data-r="view">
       <div className="b-fx-bar">
         <span className="b-fx-strong">{f.title}</span>
         <span className="b-fx-meta b-fx-end">{f.progress}</span>
       </div>
-      <div className="b-sh b-sh-sign">
-        <div className="b-sh-row b-sh-head">
-          <span className="b-sh-c">{f.roleLabel}</span>
-          <span className="b-sh-c">{f.ownerLabel}</span>
-          <span className="b-sh-c b-sh-n">{f.stateLabel}</span>
-        </div>
-        {f.steps.map((st, i) => (
-          <div key={i} className="b-sh-row" data-tone={plain(st.tone)}>
-            <span className="b-sh-c">
-              <Status tone={st.tone}>{st.role}</Status>
-            </span>
-            <span className="b-sh-c">
-              <span className="b-fx-who">{st.owner}</span>
-            </span>
-            <span className="b-sh-c b-sh-n b-sh-when">{st.state}</span>
-          </div>
-        ))}
-      </div>
+      <ol className="b-cal">
+        {f.days.map((d, i) => {
+          const done = d.tasks.length > 0 && d.tasks.every((t) => plain(t.tone) === "done");
+          return (
+            <li key={i} className="b-cal-day" data-today={d.highlighted ? "" : undefined}>
+              <p className="b-cal-head">
+                <span className="b-cal-label">{d.label}</span>
+                {d.highlighted ? <span className="b-cal-today">{f.todayLabel}</span> : done ? <Tick /> : null}
+              </p>
+              <ul className="b-cal-tasks">
+                {d.tasks.map((t, j) => (
+                  <li key={j} className="b-cal-task" data-tone={plain(t.tone)}>
+                    <Initials who={t.owner} />
+                    <span className="b-cal-name">{t.task}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          );
+        })}
+      </ol>
       <p className="b-fx-foot">
         <Status tone="review">{f.blocked}</Status>
       </p>
@@ -303,7 +327,7 @@ function SignOffView({ f }: { f: Frags["monthEnd"] }) {
 
 function BoardPackView({ f }: { f: Frags["report"] }) {
   return (
-    <div className="b-fx b-fx-pack">
+    <div className="b-fx b-fx-pack" data-r="view">
       <div className="b-fx-bar">
         <span className="b-fx-strong">{f.title}</span>
         <span className="b-fx-meta b-fx-end">{f.state}</span>
@@ -338,6 +362,7 @@ function BoardPackView({ f }: { f: Frags["report"] }) {
   );
 }
 
+
 /* ------------------------------------------------------------------ */
 /* 07 Your close, your way                                             */
 /* ------------------------------------------------------------------ */
@@ -346,16 +371,16 @@ export function YourWay({ s }: { s: Home["yourWay"] }) {
   return (
     <section id="yourway" className="v3-section v3-paper v3-rule-top b-yw">
       <div className="v3-wrap">
-        <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} lead={s.sub} />
+        <SectionHead heading={s.heading} accent={s.headingAccent} lead={s.sub} />
         <div className="b-yw-grid">
-          <ul className="b-yw-points" data-rg>
+          <ul className="b-yw-points">
             {s.points.map((p, i) => (
               <li key={i}>{p}</li>
             ))}
           </ul>
-          <div className="b-yw-screen" data-r>
+          <div className="b-yw-screen">
             <CloseScreen s={s} />
-            <p className="b-note b-yw-note">{s.note}</p>
+            <p className="b-note">{s.note}</p>
           </div>
         </div>
       </div>
@@ -371,7 +396,7 @@ export function Calculator({ s }: { s: Home["calculator"] }) {
   return (
     <section id="calc" className="v3-section v3-night b-calc-sec">
       <div className="v3-wrap">
-        <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} lead={s.sub} />
+        <SectionHead heading={s.heading} accent={s.headingAccent} lead={s.sub} />
         <CloseCalculator s={s} />
       </div>
     </section>
@@ -379,106 +404,66 @@ export function Calculator({ s }: { s: Home["calculator"] }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* 09 Deployment: where the AI runs, relative to your network          */
+/* 09 Deployment: where each part runs, for each way of running it     */
 /* ------------------------------------------------------------------ */
 
 type Kind = "cloud" | "box" | "team";
-// The highlighted option is the box on premise; the others are the cloud
-// platform and the platform with engineers, in the order the content gives them.
+// The highlighted option is AI in a Box; the others are the platform and the
+// platform with engineers, in the order the content gives them.
 function kinds(options: Home["deployment"]["options"]): Kind[] {
   const rest: Kind[] = ["cloud", "team"];
   return options.map((o) => (o.highlighted ? "box" : (rest.shift() ?? "cloud")));
 }
 
-// The first part of a tag ("On-prem · Hybrid" -> "On-prem"), used only as the
-// small labels either side of the network edge; nothing new is written.
-const firstPart = (t: string) => plain(t).split("·")[0]?.trim() ?? "";
+type DepMap = Home["deployment"]["map"];
+type Chip = { label: string; standby?: boolean };
 
-// Every figure is drawn 1:1 in a 260 x 170 box. The line at y = 80 is the edge
-// of the customer's network: the shaded band below it (drawn in CSS across all
-// three columns) is inside. The white ball is the AI, wherever it runs.
-const EDGE = 80;
-const FIG_H = 170;
-
-/** The AI: a small white glass sphere, like the ball at the top of the page. */
-function Sphere({ x, y, id, r = 11 }: { x: number; y: number; id: string; r?: number }) {
-  return (
-    <g>
-      <ellipse className="dg-shadow" cx={x} cy={y + r + 3} rx={r * 0.8} ry="1.8" />
-      <circle cx={x} cy={y} r={r} fill={`url(#${id})`} className="dg-sphere" />
-      <ellipse cx={x - r * 0.32} cy={y - r * 0.4} rx={r * 0.38} ry={r * 0.24} fill="#ffffff" opacity="0.95" />
-    </g>
-  );
-}
-/** Where a line passes through the network edge. */
-function Port({ x }: { x: number }) {
-  return <circle className="dg-port" cx={x} cy={EDGE} r="2.75" />;
+// Only what the copy says: where the AI runs. Platform: the model and the
+// context library in the cloud. AI in a Box: both inside your network, a
+// cloud model on standby as failover. Platform + engineers: the platform,
+// plus engineers who embed with your finance team.
+function lanes(kind: Kind, m: DepMap): { cloud: Chip[]; network: Chip[] } {
+  if (kind === "box")
+    return {
+      cloud: [{ label: m.failoverChip, standby: true }],
+      network: [{ label: m.modelChip }, { label: m.contextChip }],
+    };
+  return {
+    cloud: [{ label: m.modelChip }, { label: m.contextChip }],
+    network: kind === "team" ? [{ label: m.engineersChip }] : [],
+  };
 }
 
-function DepFigure({ kind, id }: { kind: Kind; id: string }) {
-  const g = `b-sph-${id}`;
+function Lane({ name, chips, side }: { name: string; chips: Chip[]; side: "cloud" | "network" }) {
   return (
-    <svg className="dg" width="260" height={FIG_H} viewBox={`0 0 260 ${FIG_H}`} aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id={g} cx="0.4" cy="0.34" r="0.72">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.55" stopColor="#f2f4f7" />
-          <stop offset="1" stopColor="#c6ceda" />
-        </radialGradient>
-      </defs>
-
-      {kind === "cloud" || kind === "team" ? (
-        <>
-          <rect className="dg-cloud" x="94.5" y="18.5" width="71" height="40" rx="20" />
-          <path className="dg-link" d={`M130 59V${kind === "team" ? 118 : 116}`} />
-          {kind === "cloud" ? <circle className="dg-end" cx="130" cy="118" r="2.5" /> : null}
-          <Port x={130} />
-          <Sphere x={130} y={38} id={g} r={10} />
-        </>
-      ) : null}
-
-      {kind === "team" ? <circle className="dg-end dg-end--solid" cx="130" cy="122" r="3" /> : null}
-
-      {kind === "box" ? (
-        <>
-          <circle className="dg-standby-node" cx="130" cy="36" r="9.5" />
-          <path className="dg-standby" d={`M130 46V${EDGE + 21}`} />
-          <Port x={130} />
-          <rect className="dg-box" x="101.5" y={EDGE + 22.5} width="57" height="47" rx="10" />
-          <Sphere x={130} y={EDGE + 45} id={g} r={10} />
-        </>
-      ) : null}
-    </svg>
+    <div className="b-lane" data-side={side}>
+      <p className="b-lane-name">{name}</p>
+      <ul className="b-lane-chips">
+        {chips.map((c, i) => (
+          <li key={i} className="b-chip" data-standby={c.standby ? "" : undefined}>
+            {c.label}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
 export function Deployment({ s }: { s: Home["deployment"] }) {
   const k = kinds(s.options);
-  // The two sides of the edge, named with the content's own tags: the cloud
-  // option's ("Cloud") above, the on-premise option's ("On-prem") below.
-  const outside = firstPart(s.options[k.indexOf("cloud")]?.tag ?? "");
-  const inside = firstPart(s.options[k.indexOf("box")]?.tag ?? "");
   return (
     <section id="deploy" className="v3-section b-dep-sec">
-      <div className="v3-wrap">
-        <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} lead={s.sub} />
-        <div className="b-dep" data-r style={{ ["--edge" as string]: `${EDGE}px`, ["--fig-h" as string]: `${FIG_H}px` }}>
-          {s.options.map((o, i) => (
-            <article key={i} className="b-dep-col">
-              <div className="b-dep-fig">
-                {outside ? (
-                  <span className="b-dep-zone b-dep-zone--out" aria-hidden="true">
-                    {outside}
-                  </span>
-                ) : null}
-                {inside ? (
-                  <span className="b-dep-zone b-dep-zone--in" aria-hidden="true">
-                    {inside}
-                  </span>
-                ) : null}
-                <DepFigure kind={k[i]} id={`dep-${i}`} />
-              </div>
-              <div className="b-dep-body">
+      <div className="v3-wrap b-split">
+        <SectionHead size="compact" heading={s.heading} accent={s.headingAccent} lead={s.sub} />
+        {/* One table of where things run: two lanes drawn once across the
+            three options (on phones, a strip inside each option). */}
+        <div className="b-dep">
+          {s.options.map((o, i) => {
+            const l = lanes(k[i], s.map);
+            return (
+              <article key={i} className="b-dep-col">
+                <Lane side="cloud" name={s.map.cloudLane} chips={l.cloud} />
+                <Lane side="network" name={s.map.networkLane} chips={l.network} />
                 <p className="b-dep-top">
                   <span className="b-dep-tag">{o.tag}</span>
                   {plain(o.badge) ? <span className="b-dep-badge">{o.badge}</span> : null}
@@ -488,9 +473,9 @@ export function Deployment({ s }: { s: Home["deployment"] }) {
                 <p className="b-dep-best">
                   <span className="b-dep-best-label">{s.bestForLabel}</span> <span className="b-dep-best-text">{o.bestFor}</span>
                 </p>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -512,10 +497,10 @@ function verdict(text: string): "yes" | "no" | null {
 export function Compare({ s }: { s: Home["compare"] }) {
   const last = s.columns.length - 1;
   return (
-    <section id="compare" className="v3-section v3-paper v3-rule-top b-cmp-sec">
-      <div className="v3-wrap">
-        <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} />
-        <div className="b-cmp" data-r>
+    <section id="compare" className="v3-section v3-section--tight v3-paper v3-rule-top b-cmp-sec">
+      <div className="v3-wrap b-split">
+        <SectionHead size="compact" heading={s.heading} accent={s.headingAccent} />
+        <div className="b-cmp">
           {/* Explicit roles keep the table a table when phones restack its rows. */}
           <table className="b-cmp-table" role="table">
             <colgroup>
@@ -558,10 +543,8 @@ export function Compare({ s }: { s: Home["compare"] }) {
               ))}
             </tbody>
           </table>
+          <p className="b-note">{s.note}</p>
         </div>
-        <p className="b-note" data-r>
-          {s.note}
-        </p>
       </div>
     </section>
   );

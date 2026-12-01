@@ -16,14 +16,15 @@ function LinkArrow() {
 
 /* ---------- 11 Who it's for ---------- */
 
-// Two audiences side by side on one light ground, split by a single hairline:
-// the name set in the display face, a short paragraph, three points, a link.
+// A compact band: the heading in a left column, and beside it the two
+// audiences split by a single hairline: the name, a short paragraph, three
+// points, a link. No label: the heading says who it is for.
 export function Audiences({ s }: { s: Home["audiences"] }) {
   return (
-    <section id="who" className="v3-section v3-tint c-who">
-      <div className="v3-wrap">
-        <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} />
-        <div className="c-who-grid" data-rg>
+    <section id="who" className="v3-section v3-section--tight v3-paper c-who">
+      <div className="v3-wrap c-who-wrap">
+        <SectionHead heading={s.heading} accent={s.headingAccent} size="compact" />
+        <div className="c-who-grid">
           {s.items.map((a, i) => (
             <article key={i} className="c-who-col">
               <h3 className="c-who-name">{a.name}</h3>
@@ -36,7 +37,7 @@ export function Audiences({ s }: { s: Home["audiences"] }) {
               <p className="c-who-foot">
                 <a href={a.link.href} className="c-textlink">
                   <span className="c-textlink-label">{a.link.label}</span>
-                  {"\u00a0"}
+                  {" "}
                   <LinkArrow />
                 </a>
               </p>
@@ -51,15 +52,15 @@ export function Audiences({ s }: { s: Home["audiences"] }) {
 /* ---------- 12 Security and control ---------- */
 
 // The turn back to trust, set like a page of terms: each control is one row
-// on the night band, its name in the display face on the left and what it
-// means on the right, hairlines between. One reveal for the whole list.
+// on the night band, its name in the display face and what it means beside
+// or under it, hairlines between. Only the audit-trail crop arrives.
 export function Control({ s }: { s: Home["control"] }) {
   return (
     <section id="security" className="v3-section v3-night c-sec">
       <div className="v3-wrap">
         <div className="c-sec-head">
           <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} />
-          <div className="c-sec-cta" data-r>
+          <div className="c-sec-cta">
             <a href={s.link.href} className="v3-btn v3-btn--ghost c-sec-btn">
               {s.link.label}
               <LinkArrow />
@@ -67,7 +68,7 @@ export function Control({ s }: { s: Home["control"] }) {
           </div>
           <Trail t={s.trail} />
         </div>
-        <ul className="c-sec-list" data-r>
+        <ul className="c-sec-list">
           {s.items.map((it, i) => (
             <li key={i} className="c-sec-row">
               <h3 className="c-sec-name">{it.name}</h3>
@@ -89,7 +90,7 @@ const ID = /^[A-Z]{2,4}-[\d-]+$/;
 // screen readers.
 function Trail({ t }: { t: Home["control"]["trail"] }) {
   return (
-    <div className="c-trail" aria-hidden="true" data-r>
+    <div className="c-trail" aria-hidden="true" data-r="view">
       <div className="c-trail-top">
         <span>{t.pack}</span>
         <span className="c-trail-pos">{t.position}</span>
@@ -132,14 +133,19 @@ function Trail({ t }: { t: Home["control"]["trail"] }) {
 
 /* ---------- 13 Proof ---------- */
 
-// Two pull quotes set large in the display face, then a ledger band: two
-// numbers and who built it.
+// Two pull quotes at reading size, each under an ink rule with its opening
+// mark hung outside the column, then a ledger band: two numbers and who built
+// it. Quotes and band share one set of columns, so the second quote, the
+// second number and the "built by" line start on the same lines. The section
+// has no visible label; its words name the section for screen readers.
 export function Proof({ s }: { s: Home["proof"] }) {
   return (
-    <section id="proof" className="v3-section c-proof">
+    <section id="proof" className="v3-section c-proof" aria-labelledby="proof-title">
       <div className="v3-wrap">
-        <h2 className="v3-eyebrow c-proof-eyebrow">{s.eyebrow}</h2>
-        <div className="c-proof-quotes" data-rg>
+        <h2 id="proof-title" className="v3-sr">
+          {s.eyebrow}
+        </h2>
+        <div className="c-proof-quotes">
           {s.quotes.map((q, i) => (
             <figure key={i} className="c-quote">
               <blockquote className="c-quote-text">
@@ -149,14 +155,14 @@ export function Proof({ s }: { s: Home["proof"] }) {
             </figure>
           ))}
         </div>
-        <div className="c-proof-band" data-r>
+        <div className="c-proof-band">
           {s.stats.map((st, i) => (
-            <div key={i} className="c-proof-stat">
+            <div key={i} className="c-proof-cell c-proof-stat">
               <p className="c-proof-value">{st.value}</p>
               <p className="c-proof-label">{st.label}</p>
             </div>
           ))}
-          <p className="c-proof-built">
+          <p className="c-proof-cell c-proof-built">
             {s.builtBefore} <strong>{s.builtNames}</strong>
             {s.builtAfter}
           </p>
@@ -168,50 +174,57 @@ export function Proof({ s }: { s: Home["proof"] }) {
 
 /* ---------- 14 Book ---------- */
 
-// The closing moment, a bookend to the hero: the white glass ball comes back,
-// resting under the words with its ripples running out beneath the form.
+// The closing moment, a bookend to the hero: the words and the form, then
+// the white glass ball on the page's axis in a stage under both columns. The
+// form overlaps the film's empty sky, never its ripples. On phones the film
+// comes after the form.
 export function Book({ s }: { s: Home["book"] }) {
   return (
     <section id="book" className="v3-section v3-paper c-book">
       <div className="v3-wrap c-book-grid">
         <div className="c-book-copy">
-          <Heading text={s.heading} accent={s.headingAccent} serif className="v3-h2 c-book-title" />
-          <p className="v3-lead c-book-body" data-r>
-            {s.body}
-          </p>
-          <p className="c-book-mail" data-r>
+          <SectionHead heading={s.heading} accent={s.headingAccent} serif lead={s.body} size="display" />
+          <p className="c-book-mail">
             {s.emailLead}{" "}
             <a href={`mailto:${s.email}`} className="c-textlink c-book-mail-link">
               <span className="c-textlink-label">{s.email}</span>
             </a>
           </p>
         </div>
-        <div className="c-book-ball" aria-hidden="true">
-          <video
-            data-ambient
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/brand/selona-ball-white-poster.webp"
-            aria-hidden
-            tabIndex={-1}
-          >
-            <source media="(max-width: 767px)" src="/brand/selona-ball-white-mobile.mp4" type="video/mp4" />
-            <source src="/brand/selona-ball-white-desktop.mp4" type="video/mp4" />
-          </video>
-        </div>
-        {/* WCAG 2.2.2: the ball loops, so it can be stopped here too, not only
-            in the hero. Outside the hidden ball, resting at its lower right;
-            V3Motion wires every [data-motion-toggle] and keeps them in step. */}
-        <button type="button" className="c-book-still" data-motion-toggle aria-pressed="false" aria-label="Pause motion">
-          <span aria-hidden="true" className="c-book-still-icon" />
-        </button>
-        <div className="c-book-side" data-r>
+        <div className="c-book-side" data-r="view">
           <div className="c-book-card">
-            <BookForm form={s.form} email={s.email} />
+            <BookForm form={s.form} email={s.email} note={s.privacyLine} />
           </div>
+        </div>
+        <div className="c-book-stage">
+          <div className="c-book-ball" aria-hidden="true">
+            <video
+              data-ambient
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/brand/selona-ball-white-poster.webp"
+              aria-hidden
+              tabIndex={-1}
+            >
+              <source
+                media="(min-width: 768px) and (min-resolution: 2dppx)"
+                src="/brand/selona-ball-white-desktop-2x.mp4"
+                type="video/mp4"
+              />
+              <source media="(max-width: 767px)" src="/brand/selona-ball-white-mobile.mp4" type="video/mp4" />
+              <source src="/brand/selona-ball-white-desktop.mp4" type="video/mp4" />
+            </video>
+          </div>
+          {/* WCAG 2.2.2: the ball loops, so it can be stopped here too. The
+              hero's rule: the stage's lower right, on the content edge, clear
+              of the sphere and its ripples. V3Motion keeps every
+              [data-motion-toggle] in step. */}
+          <button type="button" className="c-book-still" data-motion-toggle aria-pressed="false" aria-label="Pause motion">
+            <span aria-hidden="true" className="c-book-still-icon" />
+          </button>
         </div>
       </div>
     </section>
@@ -229,12 +242,15 @@ export function Questions({ s }: { s: Home["questions"] }) {
         <div className="c-faq-side">
           <Heading text={s.heading} className="v3-h2 c-faq-title" />
         </div>
-        <div className="c-faq-list" data-r>
+        <div className="c-faq-list">
           {s.items.map((it, i) => (
             <details key={i} className="c-faq-item" open={i === 0}>
               <summary className="c-faq-q">
                 <span className="c-faq-q-text">{it.q}</span>
-                <span aria-hidden="true" className="c-faq-sign" />
+                <svg className="c-faq-sign" viewBox="0 0 16 16" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
+                  <path d="M0 8h16" />
+                  <path className="c-faq-sign-v" d="M8 0v16" />
+                </svg>
               </summary>
               <div className="c-faq-a">
                 <p>{it.a}</p>

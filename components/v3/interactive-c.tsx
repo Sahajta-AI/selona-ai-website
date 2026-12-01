@@ -35,7 +35,8 @@ function ErrorLine({ id, children }: { id: string; children: string }) {
 // while someone is still typing: fields are checked on submit, and after that
 // first try each one clears as soon as it is fixed. Each message sits under the
 // field it is about, and sending, failure and success are announced politely.
-export function BookForm({ form, email }: { form: Form; email: string }) {
+// One quiet line under the button says what the details are used for.
+export function BookForm({ form, email, note }: { form: Form; email: string; note?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [bad, setBad] = useState<Bad>({ name: false, email: false });
   // The thank-you panel keeps the form's height, so nothing below it jumps.
@@ -202,6 +203,7 @@ export function BookForm({ form, email }: { form: Form; email: string }) {
             {sending ? <span aria-hidden="true" className="c-spin" /> : null}
             {sending ? form.sending : form.submit}
           </button>
+          {note ? <p className="c-form-note">{note}</p> : null}
           {status === "error" ? (
             <p className="c-form-fail">
               <span aria-hidden="true" className="c-field-err-icon" />

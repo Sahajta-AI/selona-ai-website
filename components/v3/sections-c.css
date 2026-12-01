@@ -60,9 +60,25 @@
 }
 
 /* ================= 11 Who it's for ================= */
-/* Two columns on the tint, no boxes: one vertical hairline between them, a
-   top hairline once they stack. The columns share their rows on wide
-   screens, so the lists and links line up across the rule. */
+/* A compact band: the heading in the left 4 of 12 columns (the same split
+   as Integrations), the two audiences in the right 8, one vertical hairline
+   between them, a top hairline once they stack. The columns share their
+   rows, so the lists and links line up across the rule. */
+.c-who-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+.c-who-wrap > .v3-head + * {
+  margin-top: 0;
+}
+@media (min-width: 1024px) {
+  .c-who-wrap {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(48px, 6vw, 112px);
+    align-items: start;
+  }
+}
 .c-who-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -73,11 +89,11 @@
   min-width: 0;
 }
 .c-who-col + .c-who-col {
-  margin-top: 48px;
-  padding-top: 40px;
+  margin-top: 40px;
+  padding-top: 36px;
   border-top: 1px solid var(--line-2);
 }
-@media (min-width: 880px) {
+@media (min-width: 720px) {
   .c-who-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(4, auto);
@@ -88,29 +104,30 @@
     grid-template-rows: subgrid;
     row-gap: 0;
     align-content: start;
-    padding-right: clamp(40px, 5.5vw, 88px);
+    padding-right: clamp(28px, 3.6vw, 56px);
   }
   .c-who-col + .c-who-col {
     margin-top: 0;
     padding-top: 0;
     padding-right: 0;
-    padding-left: clamp(40px, 5.5vw, 88px);
+    padding-left: clamp(28px, 3.6vw, 56px);
     border-top: 0;
     border-left: 1px solid var(--line-2);
   }
 }
+/* 30px: a step under the compact heading beside it */
 .c-who-name {
   font-family: var(--f-display);
   font-variation-settings: "opsz" 48;
   font-weight: 400;
-  font-size: clamp(30px, 3vw, 40px);
-  line-height: 1.08;
-  letter-spacing: -0.022em;
+  font-size: clamp(26px, 2.1vw, 30px);
+  line-height: 1.1;
+  letter-spacing: -0.018em;
   color: var(--ink);
   text-wrap: balance;
 }
 .c-who-body {
-  margin-top: 16px;
+  margin-top: 14px;
   max-width: 46ch;
   font-size: 16px;
   line-height: 1.55;
@@ -120,22 +137,22 @@
 /* the three points as a quiet spec list, hairline between rows */
 .c-who-points {
   list-style: none;
-  margin-top: 32px;
+  margin-top: 28px;
   padding: 0;
   border-bottom: 1px solid var(--line-2);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.5;
   color: var(--ink-2);
 }
 .c-who-points > li {
-  padding: 13px 0;
+  padding: 12px 0;
   border-top: 1px solid var(--line-2);
 }
 .c-who-foot {
   margin-top: auto;
-  padding-top: 28px;
+  padding-top: 24px;
 }
-@media (min-width: 880px) {
+@media (min-width: 720px) {
   .c-who-foot {
     align-self: end;
   }
@@ -203,9 +220,9 @@
   font-family: var(--f-display);
   font-variation-settings: "opsz" 48;
   font-weight: 400;
-  font-size: clamp(26px, 2.3vw, 32px);
+  font-size: clamp(26px, 2.1vw, 30px);
   line-height: 1.12;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.018em;
   color: #ffffff;
   text-wrap: balance;
 }
@@ -220,14 +237,14 @@
 /* The audit-trail crop under the button: one close-pack line traced back to
    its ledger entry, source file and rule, then who signed it off. Product UI
    on the night ground: the UI face for words, mono for figures and
-   references, hairlines between, the selected line marked by a sky edge. */
+   references, hairlines between; the selected line is marked by its tint. */
 .c-trail {
   width: 100%;
   max-width: 460px;
   margin-top: 8px;
   overflow: hidden;
   border: 1px solid var(--night-line);
-  border-radius: var(--r-md);
+  border-radius: var(--r-lg);
   background: var(--night-2);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.03),
@@ -240,9 +257,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 11px 18px;
+  padding: 12px 20px;
   border-bottom: 1px solid var(--night-line);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--night-muted);
 }
@@ -259,15 +276,14 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 18px 17px;
+  padding: 16px 20px 17px;
   background: var(--night-3);
-  box-shadow: inset 2px 0 0 var(--sky);
 }
 .c-trail-what {
   min-width: 0;
 }
 .c-trail-name {
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.005em;
@@ -275,14 +291,14 @@
 }
 .c-trail-account {
   margin-top: 3px;
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.4;
   color: var(--night-muted);
 }
 .c-trail-amount {
   flex: none;
   font-family: var(--f-mono);
-  font-size: 16.5px;
+  font-size: 15px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
@@ -290,7 +306,7 @@
   white-space: nowrap;
 }
 .c-trail-src {
-  padding: 14px 18px 4px;
+  padding: 14px 20px 4px;
 }
 .c-trail-label {
   font-size: 12.5px;
@@ -311,13 +327,10 @@
   border-top: 1px solid var(--night-line);
 }
 .c-trail-row dt {
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--night-muted);
 }
 .c-trail-row dd {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
   min-width: 0;
   margin: 0;
   font-size: 13.5px;
@@ -326,18 +339,19 @@
   color: var(--night-text);
 }
 .c-trail-ref {
-  min-width: 0;
   overflow-wrap: anywhere;
 }
 .c-trail-ref[data-id] {
   font-family: var(--f-mono);
   font-size: 12.5px;
 }
+/* inline after the reference, so it follows the last word when it wraps */
 .c-trail-go {
-  flex: none;
-  align-self: center;
+  display: inline-block;
   width: 11px;
   height: 11px;
+  margin-left: 8px;
+  vertical-align: -0.5px;
   fill: none;
   stroke: var(--sky);
   stroke-width: 1.4;
@@ -350,9 +364,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 6px 16px;
-  padding: 12px 18px 13px;
+  padding: 12px 20px 13px;
   border-top: 1px solid var(--night-line);
-  font-size: 13px;
+  font-size: 13.5px;
 }
 .c-trail-ok {
   display: inline-flex;
@@ -363,8 +377,8 @@
 }
 .c-trail-dot {
   flex: none;
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--st-done);
 }
@@ -383,34 +397,44 @@
 }
 
 /* ================= 13 Proof ================= */
+/* Quotes and the ledger band share one set of columns and one gap, so the
+   second quote, the second number and the "built by" line start on the same
+   lines. Dividers sit in the middle of the gap. */
+.c-proof {
+  --c-pg: clamp(32px, 4vw, 56px);
+}
 .c-proof-quotes {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(48px, 6vw, 64px);
-  margin-top: clamp(28px, 3vw, 40px);
+  gap: 48px var(--c-pg);
 }
-@media (min-width: 900px) {
+@media (min-width: 760px) {
   .c-proof-quotes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(48px, 6vw, 96px);
   }
 }
 .c-quote {
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  padding-top: clamp(28px, 3vw, 40px);
+  gap: 24px;
+  padding-top: clamp(24px, 2.4vw, 32px);
   border-top: 1px solid var(--ink);
 }
+/* Reading size, not display size: 30px on about a 22ch measure, the opening
+   mark hung outside the column so the words align with the rule. */
 .c-quote-text {
+  max-width: 22ch;
   font-family: var(--f-display);
-  font-variation-settings: "opsz" 60;
+  font-variation-settings: "opsz" 36;
   font-weight: 400;
-  font-size: clamp(30px, 3.4vw, 48px);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: clamp(26px, 2.1vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.014em;
   color: var(--ink);
   text-wrap: balance;
+}
+.c-quote-text p {
+  text-indent: -0.42em;
 }
 .c-quote-by {
   margin-top: auto;
@@ -420,53 +444,39 @@
   color: var(--muted);
 }
 
-/* phones: the two figures stack, so a 48px "2 weeks" never runs past the edge */
 .c-proof-band {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  margin-top: clamp(64px, 8vw, 112px);
+  column-gap: var(--c-pg);
+  margin-top: clamp(64px, 7vw, 96px);
   border-top: 1px solid var(--line-2);
 }
-.c-proof-stat {
+.c-proof-cell {
+  position: relative;
+  min-width: 0;
   padding: 28px 0;
 }
-.c-proof-stat + .c-proof-stat {
+.c-proof-cell + .c-proof-cell {
   border-top: 1px solid var(--line-2);
-}
-@media (min-width: 560px) {
-  .c-proof-band {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .c-proof-stat {
-    padding-right: 16px;
-  }
-  .c-proof-stat + .c-proof-stat {
-    padding-left: 24px;
-    border-top: 0;
-    border-left: 1px solid var(--line-2);
-  }
 }
 .c-proof-value {
   font-family: var(--f-display);
   font-variation-settings: "opsz" 72;
   font-weight: 400;
-  font-size: clamp(48px, 5vw, 72px);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+  font-size: clamp(44px, 3.9vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.025em;
   font-variant-numeric: lining-nums tabular-nums;
   white-space: nowrap;
   color: var(--ink);
 }
 .c-proof-label {
-  margin-top: 14px;
+  margin-top: 12px;
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--muted);
 }
 .c-proof-built {
-  grid-column: 1 / -1;
-  padding: 26px 0 0;
-  border-top: 1px solid var(--line-2);
   font-size: 16px;
   line-height: 1.55;
   color: var(--muted);
@@ -476,83 +486,83 @@
   font-weight: 600;
   color: var(--ink);
 }
-@media (min-width: 900px) {
+/* the two numbers side by side, the "built by" line under them */
+@media (min-width: 560px) {
   .c-proof-band {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.3fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .c-proof-stat {
-    padding: 36px 32px 8px 0;
+  .c-proof-cell + .c-proof-cell {
+    border-top: 0;
   }
-  .c-proof-stat + .c-proof-stat {
-    padding-left: 40px;
+  .c-proof-stat + .c-proof-stat::before,
+  .c-proof-built::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--c-pg) / -2);
+    border-left: 1px solid var(--line-2);
   }
   .c-proof-built {
-    grid-column: auto;
-    padding: 36px 0 8px 40px;
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--line-2);
+  }
+  .c-proof-built::before {
+    content: none;
+  }
+}
+/* wide: one row on four columns, the "built by" line under the second quote */
+@media (min-width: 1100px) {
+  .c-proof-band {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .c-proof-cell {
+    padding: 32px 0 4px;
+  }
+  .c-proof-built {
+    grid-column: span 2;
+    max-width: 60ch;
     border-top: 0;
-    border-left: 1px solid var(--line-2);
+  }
+  .c-proof-built::before {
+    content: "";
   }
 }
 
 /* ================= 14 Book ================= */
+/* The page closes as it opens: the white glass ball on the page's axis, in a
+   stage under both columns. No squared paper here (it belongs to the hero),
+   so the film needs no blend: it is baked on white, like the section. */
 .c-book {
   overflow: clip;
   isolation: isolate;
+  padding-bottom: clamp(24px, 3vw, 48px);
   border-top: 1px solid var(--line);
 }
-/* The page closes as it opens: the ball on Rahul's squared paper (the same
-   grid as the hero field, centred on the page, ending at the section's rules) */
-.c-book::before {
-  content: "";
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-  --cell: 40px;
-  background-image:
-    linear-gradient(#e9edf2 1px, transparent 1px),
-    linear-gradient(90deg, #e9edf2 1px, transparent 1px);
-  background-size: var(--cell) var(--cell);
-  background-position: calc(50% - var(--cell) / 2) -1px;
-  pointer-events: none;
-}
-@media (min-width: 768px) {
-  .c-book::before {
-    --cell: 56px;
-  }
-}
 .c-book-grid {
-  /* where the ball sits in its area, shared by the film and its pause control */
-  --ball-x: min(50%, 320px);
-  --ball-y: 50%;
-  --film-w: clamp(620px, 168vw, 980px);
-  --still-dx: 0.15;
-  --still-dy: 0.035;
+  /* the film's width; the ball's centre sits at 50% across, 58% down it,
+     its radius about 10.8% of the width, its top 21.9% of the width down */
+  --film-w: clamp(560px, 168vw, 900px);
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "copy" "ball" "card";
+  grid-template-areas: "copy" "card" "stage";
 }
 .c-book-copy {
   grid-area: copy;
+  position: relative;
+  z-index: 1;
   max-width: 640px;
 }
-.c-book-title {
-  font-size: clamp(42px, 5.2vw, 76px);
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
 @media (min-width: 560px) {
-  .c-book-title .v3-cont,
-  .c-book-title .v3-accent {
+  .c-book .v3-accent {
     display: block;
   }
 }
-.c-book-body {
-  margin-top: 24px;
-  max-width: 30em;
+.c-book-copy > .c-book-mail {
+  margin-top: 18px;
 }
 .c-book-mail {
-  margin-top: 16px;
   font-size: 16px;
   line-height: 1.5;
   color: var(--muted);
@@ -567,37 +577,47 @@
   }
 }
 
-/* The white glass ball: its own white ground matches the section, and a mask
-   that reaches nothing at the video's edges lets the ripples run out softly */
-.c-book-ball {
-  grid-area: ball;
+.c-book-side {
+  grid-area: card;
   position: relative;
-  z-index: -1;
-  height: clamp(230px, 62vw, 360px);
+  z-index: 1;
+  margin-top: 40px;
+}
+.c-book-card {
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+}
+
+/* The stage: the film's empty sky slides up under the form, so the sphere
+   rests just below it and the ripples run out across the page. */
+.c-book-stage {
+  grid-area: stage;
+  position: relative;
+  z-index: 0;
+  margin-top: calc(var(--film-w) * -0.17);
+  padding-bottom: 16px;
   pointer-events: none;
 }
 .c-book-ball video {
-  position: absolute;
-  left: var(--ball-x);
-  top: var(--ball-y);
+  display: block;
   width: var(--film-w);
   max-width: none;
   height: auto;
   aspect-ratio: 16 / 9;
-  transform: translate(-50%, -60%);
-  mix-blend-mode: multiply; /* baked on white: the grid runs through its paper */
+  margin-inline: calc((100% - var(--film-w)) / 2);
   -webkit-mask-image: radial-gradient(closest-side at 50% 60%, #000 58%, transparent 100%);
   mask-image: radial-gradient(closest-side at 50% 60%, #000 58%, transparent 100%);
 }
-/* Pause motion (WCAG 2.2.2), the same small control as in the hero: it rests
-   on the water at the ball's lower right. The film puts the ball's centre at
-   (--ball-x, --ball-y) and its radius at about 11% of the film's width. */
+/* Pause motion (WCAG 2.2.2), the hero's control and the hero's rule: the
+   stage's lower right, its 32px circle on the content edge, where the film
+   has already faded (on phones, under the last ripple). A 44px target. */
 .c-book-still {
-  grid-area: ball;
   position: absolute;
-  z-index: 1;
-  left: calc(var(--ball-x) + var(--film-w) * var(--still-dx) - 22px);
-  top: calc(var(--ball-y) + var(--film-w) * var(--still-dy) - 22px);
+  right: -6px;
+  bottom: 0;
   display: grid;
   place-items: center;
   width: 44px;
@@ -606,8 +626,9 @@
   border: 0;
   border-radius: var(--r-pill);
   background: none;
-  color: var(--subtle);
+  color: var(--muted);
   cursor: pointer;
+  pointer-events: auto;
   -webkit-tap-highlight-color: transparent;
   transition: color 0.2s var(--c-ease);
 }
@@ -615,10 +636,18 @@
   content: "";
   position: absolute;
   inset: 6px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-2);
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 2px rgba(12, 20, 36, 0.06);
   transition: border-color 0.2s var(--c-ease);
+}
+.c-book-still:focus-visible {
+  outline: none;
+}
+.c-book-still:focus-visible::before {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }
 /* two thin bars; a play triangle once paused */
 .c-book-still-icon {
@@ -641,45 +670,43 @@
     color: var(--ink);
   }
   .c-book-still:hover::before {
-    border-color: var(--line-2);
+    border-color: var(--muted);
   }
 }
 
-.c-book-side {
-  grid-area: card;
-  position: relative;
-  max-width: 640px;
-  margin-top: -44px;
+/* Tablets: the words, then the form, then the ball across the full width */
+@media (min-width: 768px) {
+  .c-book-grid {
+    --film-w: 100%;
+  }
+  .c-book-side {
+    max-width: 640px;
+  }
+  .c-book-stage {
+    margin-top: calc(var(--film-w) * -0.185);
+    padding-bottom: 0;
+  }
+  .c-book-still {
+    bottom: 16%;
+  }
 }
-.c-book-card {
-  padding: clamp(20px, 3vw, 36px);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--paper);
-  box-shadow: var(--shadow-card);
-}
-
+/* Wide: words and form side by side; the stage spans both columns, its sky
+   under the form. The words keep 24px below them, so the sphere always
+   clears them by more than 48px, whichever column is taller. */
 @media (min-width: 1024px) {
   .c-book-grid {
-    --ball-x: 74%;
-    --ball-y: 58%;
-    --film-w: clamp(1020px, 80vw, 1180px);
-    --still-dx: 0.14;
-    --still-dy: 0.085;
     grid-template-columns: minmax(0, 1fr) minmax(0, 456px);
-    grid-template-rows: auto 1fr;
     grid-template-areas:
       "copy card"
-      "ball card";
+      "stage stage";
     column-gap: clamp(56px, 7vw, 120px);
     align-items: start;
   }
+  .c-book-copy {
+    padding-bottom: 24px;
+  }
   .c-book-side {
     margin-top: 0;
-  }
-  .c-book-ball {
-    height: 100%;
-    min-height: 340px;
   }
 }
 
@@ -711,15 +738,15 @@
   min-width: 0;
 }
 .c-field-label {
-  font-size: 14px;
-  font-weight: 550;
+  font-size: 13.5px;
+  font-weight: 500;
   line-height: 1.3;
   color: var(--ink-2);
 }
 .c-req {
   margin-left: 3px;
   font-weight: 400;
-  color: var(--subtle);
+  color: var(--muted);
 }
 .c-input {
   display: block;
@@ -737,12 +764,12 @@
     box-shadow 0.25s var(--c-ease);
 }
 .c-input::placeholder {
-  color: #6b7484;
+  color: var(--muted);
   opacity: 1;
 }
 @media (hover: hover) {
   .c-input:hover {
-    border-color: #bcc4cf;
+    border-color: var(--muted);
   }
 }
 .c-book .c-input:focus-visible,
@@ -789,7 +816,7 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.45;
   color: var(--amber);
   animation: cMsgIn 0.35s var(--c-ease) backwards;
@@ -859,6 +886,14 @@
   cursor: progress;
   --bg: var(--ink-2);
 }
+/* one reassurance line under the button, close to it */
+.c-form-note {
+  margin-top: -8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: balance;
+}
 .c-spin {
   width: 15px;
   height: 15px;
@@ -904,9 +939,9 @@
   font-family: var(--f-display);
   font-variation-settings: "opsz" 48;
   font-weight: 400;
-  font-size: clamp(26px, 2.4vw, 32px);
+  font-size: clamp(26px, 2.1vw, 30px);
   line-height: 1.12;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.018em;
   color: var(--ink);
 }
 .c-form-done-title:focus {
@@ -933,7 +968,7 @@
    two lines instead of leaving "Questions" and "finance" on lines of their own */
 @media (max-width: 359px) {
   .c-faq-title {
-    font-size: 34px;
+    font-size: 32px;
   }
 }
 @media (min-width: 960px) {
@@ -964,8 +999,8 @@
   cursor: pointer;
   list-style: none;
   font-family: var(--f-ui);
-  font-size: clamp(17.5px, 1.35vw, 19px);
-  font-weight: 550;
+  font-size: clamp(17px, 1.3vw, 19px);
+  font-weight: 500;
   line-height: 1.4;
   letter-spacing: -0.012em;
   color: var(--ink);
@@ -980,41 +1015,23 @@
 .c-faq-q::marker {
   content: "";
 }
-/* + that turns into −: two 1px strokes, no circle */
+/* + that becomes −: two 1px strokes in one colour, no circle, drawn crisp
+   so every row renders the same. Open hides the vertical stroke, so both
+   states have the same weight and colour. */
 .c-faq-sign {
-  position: relative;
   flex: none;
   width: 16px;
   height: 16px;
   margin-right: 2px;
-  color: var(--subtle);
-  transition: color 0.25s var(--c-ease);
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1;
 }
-.c-faq-sign::before,
-.c-faq-sign::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 16px;
-  height: 1.25px;
-  margin-top: -0.625px;
-  background: currentColor;
-  transition: transform 0.4s var(--c-ease);
+.c-faq-sign-v {
+  transition: opacity 0.3s var(--c-ease);
 }
-.c-faq-sign::after {
-  transform: rotate(90deg);
-}
-.c-faq-item[open] .c-faq-sign {
-  color: var(--ink);
-}
-.c-faq-item[open] .c-faq-sign::after {
-  transform: rotate(0deg);
-}
-@media (hover: hover) {
-  .c-faq-q:hover .c-faq-sign {
-    color: var(--ink);
-  }
+.c-faq-item[open] .c-faq-sign-v {
+  opacity: 0;
 }
 .c-faq-a p {
   max-width: 60ch;
@@ -1050,8 +1067,7 @@
 }
 
 /* ================= Page rhythm ================= */
-/* The questions at the end sit a little closer. The quotes take the common
-   step: after the dark security band they need no extra air. */
+/* The questions at the end sit a little closer. */
 .c-faq {
   padding-block: clamp(64px, 6.5vw, 96px);
 }

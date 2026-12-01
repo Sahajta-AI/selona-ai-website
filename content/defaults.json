@@ -46,6 +46,7 @@
         "label": "Book a walkthrough",
         "href": "/#book"
       },
+      "ctaShort": "Book",
       "menu": "Menu",
       "close": "Close",
       "skip": "Skip to content"
@@ -164,51 +165,52 @@
         "Keep your ERP",
         "A person signs off every break"
       ],
-      "runsOn": "Runs on",
       "demo": {
-        "promptLabel": "Tell Selona what to close",
-        "prompts": [
-          {
-            "label": "Reconcile the bank",
-            "text": "Reconcile the bank for all three entities and flag anything unmatched"
-          },
-          {
-            "label": "Draft accruals",
-            "text": "Draft November’s accruals using our Excel rules"
-          },
-          {
-            "label": "Build the board pack",
-            "text": "Close November for all three entities and build the board pack"
-          }
-        ],
-        "runLabel": "Run the close",
         "period": "November close",
-        "complete": "Ready for review",
         "company": "Acme Group Ltd · 3 entities",
         "badge": "Private deployment",
-        "steps": [
+        "listTitle": "Instructions this close",
+        "queued": "Queued",
+        "again": "Run again",
+        "log": [
           {
-            "name": "Pull",
-            "detail": "Ledger, bank, AR/AP and 14 Excel files",
-            "done": "Done"
+            "when": "09:12",
+            "who": "MR",
+            "request": "Reconcile the bank for all three entities and flag anything unmatched",
+            "run": [
+              { "name": "Pull the statements", "result": "3 accounts, 456 lines", "tone": "done" },
+              { "name": "Match to the ledger", "result": "453 of 456 lines matched", "tone": "done" },
+              { "name": "Check what is left", "result": "Largest break £3,200.00", "tone": "review" },
+              { "name": "Flag for a person", "result": "3 to review", "tone": "review" }
+            ],
+            "summary": "Ready for review: 3 lines with P. Shah"
           },
           {
-            "name": "Reconcile",
-            "detail": "2 of 3 entities matched",
-            "done": "3 to review"
+            "when": "09:47",
+            "who": "PS",
+            "request": "Draft November’s accruals using our Excel rules",
+            "run": [
+              { "name": "Read your Excel rules", "result": "14 rules", "tone": "done" },
+              { "name": "Check open purchase orders", "result": "38 checked, 2 to accrue", "tone": "done" },
+              { "name": "Draft the journals", "result": "JNL-1142, JNL-1143", "tone": "draft" },
+              { "name": "Send for approval", "result": "£22,620.00 awaiting approval", "tone": "review" }
+            ],
+            "summary": "Ready for approval: 2 journals with P. Shah"
           },
           {
-            "name": "Adjust",
-            "detail": "Accruals and journals from your Excel rules",
-            "done": "Drafted"
-          },
-          {
-            "name": "Report",
-            "detail": "Close pack, variance notes, audit evidence",
-            "done": "Draft ready"
+            "when": "10:30",
+            "who": "JD",
+            "request": "Close November for all three entities and build the board pack",
+            "run": [
+              { "name": "Consolidate the entities", "result": "3 trial balances in GBP", "tone": "done" },
+              { "name": "Eliminate intercompany", "result": "JNL-1150 drafted", "tone": "draft" },
+              { "name": "Compare with budget", "result": "3 variances over 10%", "tone": "review" },
+              { "name": "Draft the pack", "result": "Board pack drafted", "tone": "draft" }
+            ],
+            "summary": "Ready for review: board pack and 3 variance notes"
           }
         ],
-        "note": "Illustrative product view"
+        "note": "Illustrative."
       }
     },
     "integrations": {
@@ -261,110 +263,154 @@
       "answerLabel": "Selona’s answer",
       "items": [
         {
-          "q": "Reconcile the bank for all three entities.",
-          "title": "Two entities matched. Three breaks need your review.",
+          "q": "Why is marketing spend up on last month?",
+          "title": "Two December invoices landed in November.",
           "rows": [
             {
-              "label": "UK Ltd",
-              "value": "Matched",
-              "tone": "good"
+              "label": "Marketing, November",
+              "detail": "Up 39.2% on October’s £58,450",
+              "value": "£81,360",
+              "tone": "muted"
             },
             {
-              "label": "Ireland Ltd",
-              "value": "Matched",
-              "tone": "good"
+              "label": "INV-2291 Brightwave",
+              "detail": "28 Nov · December campaign",
+              "value": "£14,600",
+              "tone": "warn"
             },
             {
-              "label": "India Pvt",
-              "value": "3 breaks to review",
+              "label": "INV-2302 Northlight",
+              "detail": "29 Nov · December campaign",
+              "value": "£8,310",
               "tone": "warn"
             }
-          ]
+          ],
+          "foot": "Suggested: move £22,910 to prepayments"
         },
         {
           "q": "Draft this month’s accruals with our Excel rules.",
           "title": "Accruals drafted and awaiting your approval.",
           "rows": [
             {
-              "label": "Audit fee accrual",
-              "value": "Rule AF-02",
+              "label": "Accrued audit fee",
+              "detail": "JNL-1142 · Acme UK Ltd",
+              "value": "£18,500.00",
               "tone": "muted"
             },
             {
-              "label": "Utilities accrual",
-              "value": "Rule UT-01",
+              "label": "Accrued utilities",
+              "detail": "JNL-1143 · Acme UK Ltd",
+              "value": "£4,120.00",
               "tone": "muted"
             },
             {
-              "label": "Approval",
-              "value": "Review",
-              "tone": "ink"
+              "label": "Total",
+              "detail": "Awaiting approval",
+              "value": "£22,620.00",
+              "tone": "total"
             }
-          ]
+          ],
+          "foot": "Sent to P. Shah, each line linked to its Excel row"
         },
         {
-          "q": "Why is marketing spend up on last month?",
-          "title": "Two campaign invoices landed in this period rather than next.",
+          "q": "Reconcile the bank for all three entities.",
+          "title": "Two entities matched, three breaks to review.",
           "rows": [
             {
-              "label": "Sources",
-              "value": "2 linked",
-              "tone": "ink"
+              "label": "Acme UK Ltd",
+              "detail": "3 breaks to review",
+              "value": "214 of 217",
+              "tone": "warn"
+            },
+            {
+              "label": "Acme Ireland Ltd",
+              "detail": "All lines matched",
+              "value": "96 of 96",
+              "tone": "good"
+            },
+            {
+              "label": "Acme India Pvt Ltd",
+              "detail": "All lines matched",
+              "value": "143 of 143",
+              "tone": "good"
             }
-          ]
+          ],
+          "foot": "Largest break: £3,200.00 unidentified receipt"
         },
         {
           "q": "Build the audit evidence pack.",
-          "title": "Evidence pack assembled, every line linked to source.",
+          "title": "Evidence pack built and linked to source.",
           "rows": [
             {
               "label": "Bank reconciliations",
-              "value": "Included",
+              "detail": "3 entities, November",
+              "value": "456 lines",
               "tone": "good"
             },
             {
-              "label": "Journal approvals and trail",
-              "value": "Included",
+              "label": "Approved journals",
+              "detail": "Approver and time on each",
+              "value": "14",
               "tone": "good"
             },
             {
-              "label": "Source files",
-              "value": "Linked line by line",
-              "tone": "ink"
+              "label": "Close pack lines",
+              "detail": "Each linked to its source",
+              "value": "212 of 212",
+              "tone": "good"
             }
-          ]
+          ],
+          "foot": "Ready to send to your auditor as one file"
         },
         {
           "q": "Turn the close into this quarter’s board pack.",
-          "title": "Q4 board pack: results, variances and commentary.",
+          "title": "Board pack drafted for the quarter to December.",
           "rows": [
             {
-              "label": "Format",
-              "value": "Your board’s house style",
+              "label": "Revenue, November",
+              "detail": "Up 6.2% on October",
+              "value": "£4.82m",
+              "tone": "muted"
+            },
+            {
+              "label": "Gross margin, November",
+              "detail": "Up 1.2 pts on October",
+              "value": "61.4%",
+              "tone": "muted"
+            },
+            {
+              "label": "Variances over 10%",
+              "detail": "Each one explained",
+              "value": "3",
               "tone": "muted"
             }
-          ]
+          ],
+          "foot": "Set in your board’s house style"
         },
         {
           "q": "Set up our next client the same way.",
           "title": "New client configured and ready to close.",
           "rows": [
             {
-              "label": "Firm playbook",
-              "value": "Reused",
+              "label": "Close tasks",
+              "detail": "Reused from your firm’s playbook",
+              "value": "38",
               "tone": "muted"
             },
             {
-              "label": "Client’s own context",
-              "value": "Kept separate",
+              "label": "Excel rules",
+              "detail": "Reused, then adjusted",
+              "value": "26",
               "tone": "muted"
             },
             {
-              "label": "New client",
-              "value": "Ready to close",
-              "tone": "good"
+              "label": "Chart of accounts",
+              "detail": "Mapped to your reports",
+              "value": "164",
+              "tone": "muted"
             }
-          ]
+          ],
+          "foot": "Each client’s own context stays separate"
         }
       ],
       "note": "Illustrative example. Nothing is posted without your approval."
@@ -418,7 +464,8 @@
           "body": "of CFOs fully trust AI to produce accurate accounting data unaided. That is why a person signs off every break.",
           "highlighted": false
         }
-      ]
+      ],
+      "sources": "Sources: Kyriba survey of 1,400 CFOs, 2026; Protiviti Global Finance Trends Survey, 2025; Wakefield Research for Maximor, 2026."
     },
     "how": {
       "eyebrow": "How it works",
@@ -553,8 +600,8 @@
             },
             {
               "date": "28 Nov",
-              "text": "HMRC VAT, quarter to Sept",
-              "ref": "VAT-Q3",
+              "text": "HMRC VAT, quarter to Oct",
+              "ref": "VAT-OCT",
               "amount": "−41,215.60",
               "state": "Matched",
               "tone": "done"
@@ -591,7 +638,7 @@
           "state": "Difference",
           "entityLabel": "Entity",
           "bookedLabel": "Booked",
-          "gbpLabel": "GBP at 106.90",
+          "gbpLabel": "INR/GBP 106.90",
           "rows": [
             {
               "entity": "Acme UK",
@@ -608,6 +655,7 @@
           ],
           "diffLabel": "FX difference",
           "diff": "1,216.09",
+          "cause": "Invoiced on 3 Nov at INR/GBP 107.42, revalued at 106.90 on 30 Nov.",
           "elimination": "Elimination JNL-1150 drafted for consolidation"
         },
         "flux": {
@@ -615,12 +663,13 @@
           "accountLabel": "Account",
           "actualLabel": "Actual £",
           "budgetLabel": "Budget £",
-          "varianceLabel": "Var.",
+          "varianceLabel": "Var. £",
           "rows": [
             {
               "account": "Travel and subsistence",
               "actual": "84,210",
               "budget": "61,000",
+              "varianceAmount": "+23,210",
               "variance": "+38%",
               "tone": "review"
             },
@@ -628,6 +677,7 @@
               "account": "Professional fees",
               "actual": "27,300",
               "budget": "25,000",
+              "varianceAmount": "+2,300",
               "variance": "+9%",
               "tone": "done"
             },
@@ -635,44 +685,68 @@
               "account": "Software",
               "actual": "41,880",
               "budget": "42,500",
+              "varianceAmount": "−620",
               "variance": "−1%",
               "tone": "done"
             }
           ],
           "threshold": "Over your 10% threshold",
-          "comment": "Q4 sales offsite in Dublin, £19,860 across 3 invoices. Higher rail fares make up the rest.",
+          "comment": "Sales offsite in Dublin for the quarter to December, £19,860 across 3 invoices. Higher rail fares make up the rest.",
           "linked": "3 invoices linked"
         },
         "monthEnd": {
-          "title": "November close, Acme Ireland",
+          "title": "November close, Acme Group",
           "progress": "Day 4 of 6",
-          "roleLabel": "Sign-off",
-          "ownerLabel": "Owner",
-          "stateLabel": "Signed",
-          "steps": [
+          "todayLabel": "Today",
+          "days": [
             {
-              "role": "Prepared",
-              "owner": "AK",
-              "state": "2 Dec",
-              "tone": "done"
+              "label": "Day 1",
+              "highlighted": false,
+              "tasks": [
+                { "task": "Cut-off", "owner": "AK", "tone": "done" },
+                { "task": "Bank recs", "owner": "MR", "tone": "done" }
+              ]
             },
             {
-              "role": "Reviewed",
-              "owner": "MR",
-              "state": "3 Dec",
-              "tone": "done"
+              "label": "Day 2",
+              "highlighted": false,
+              "tasks": [
+                { "task": "Accruals", "owner": "PS", "tone": "draft" },
+                { "task": "Prepayments", "owner": "AK", "tone": "done" }
+              ]
             },
             {
-              "role": "FD approval",
-              "owner": "PS",
-              "state": "With PS",
-              "tone": "review"
+              "label": "Day 3",
+              "highlighted": false,
+              "tasks": [
+                { "task": "Interco match", "owner": "AK", "tone": "review" },
+                { "task": "Fixed assets", "owner": "MR", "tone": "done" }
+              ]
             },
             {
-              "role": "CFO sign-off",
-              "owner": "JD",
-              "state": "Next",
-              "tone": "wait"
+              "label": "Day 4",
+              "highlighted": true,
+              "tasks": [
+                { "task": "FX reval", "owner": "AK", "tone": "draft" },
+                { "task": "Payroll accrual", "owner": "PS", "tone": "review" },
+                { "task": "Flux review", "owner": "MR", "tone": "draft" }
+              ]
+            },
+            {
+              "label": "Day 5",
+              "highlighted": false,
+              "tasks": [
+                { "task": "Group accounts", "owner": "AK", "tone": "wait" },
+                { "task": "Reporting", "owner": "MR", "tone": "wait" }
+              ]
+            },
+            {
+              "label": "Day 6",
+              "highlighted": false,
+              "tasks": [
+                { "task": "Board pack", "owner": "PS", "tone": "wait" },
+                { "task": "CFO sign-off", "owner": "JD", "tone": "wait" }
+              ]
             }
           ],
           "blocked": "Payroll accrual is waiting on the payroll file"
@@ -680,7 +754,7 @@
         "report": {
           "title": "Board pack, November",
           "state": "Draft from approved numbers",
-          "lineLabel": "£ unless stated",
+          "lineLabel": "Key figures",
           "nowLabel": "Nov",
           "prevLabel": "Oct",
           "changeLabel": "Change",
@@ -715,7 +789,7 @@
           "source": "Linked to the trial balance and 14 approved journals"
         }
       },
-      "note": "Illustrative examples."
+      "note": "Illustrative."
     },
     "yourWay": {
       "eyebrow": "Your close, your way",
@@ -739,37 +813,53 @@
         "step": "Your sign-off step",
         "status": "Status"
       },
+      "progressOf": "of",
+      "progressDone": "signed off",
       "tasks": [
         {
           "task": "Bank reconciliation · UK",
-          "owner": "PS",
+          "owner": "MR",
           "step": "Controller review",
           "status": "Done",
           "tone": "done"
         },
         {
           "task": "Intercompany match · India",
-          "owner": "MR",
+          "owner": "AK",
           "step": "Treasury sign-off",
           "status": "3 breaks",
           "tone": "break"
         },
         {
           "task": "Accruals · Ireland",
-          "owner": "AK",
+          "owner": "PS",
           "step": "FD approval",
           "status": "Drafted",
           "tone": "draft"
         },
         {
+          "task": "Fixed assets · Ireland",
+          "owner": "MR",
+          "step": "Controller review",
+          "status": "Done",
+          "tone": "done"
+        },
+        {
           "task": "Flux commentary · UK",
-          "owner": "PS",
+          "owner": "JD",
           "step": "CFO review",
           "status": "Waiting",
           "tone": "wait"
+        },
+        {
+          "task": "Balance-sheet reconciliation · India",
+          "owner": "MR",
+          "step": "Controller review",
+          "status": "Drafted",
+          "tone": "draft"
         }
       ],
-      "note": "Illustrative view. Columns, steps and names follow your own close."
+      "note": "Illustrative."
     },
     "calculator": {
       "eyebrow": "What a faster close is worth",
@@ -796,6 +886,14 @@
       "headingAccent": "Three ways to run it.",
       "sub": "Selona learns your chart of accounts, entities, rules and review practices once. Move between deployment models as you grow, without rebuilding a thing.",
       "bestForLabel": "Best for",
+      "map": {
+        "cloudLane": "Cloud",
+        "networkLane": "Your network",
+        "modelChip": "AI model",
+        "contextChip": "Context layer",
+        "failoverChip": "Cloud failover",
+        "engineersChip": "Engineers"
+      },
       "options": [
         {
           "tag": "Cloud",
@@ -875,7 +973,7 @@
       "items": [
         {
           "name": "Finance teams",
-          "body": "For CFOs and controllers at companies with £30M–£1.5B in revenue. Begin with one entity’s monthly close, then extend to further entities, quarter-end and consolidation.",
+          "body": "For CFOs and controllers at companies with £30m–£1.5bn in revenue. Begin with one entity’s monthly close, then extend to further entities, quarter-end and consolidation.",
           "points": [
             "Single or multi-entity close",
             "Month-end and quarter-end",
@@ -986,6 +1084,7 @@
       "body": "Show us one close. We will map it, build your context and deliver your first result within two weeks, with no migration and no disruption.",
       "emailLead": "Prefer email? Write to",
       "email": "info@selona.ai",
+      "privacyLine": "We use these details only to arrange your walkthrough.",
       "form": {
         "name": "Name",
         "email": "Work email",

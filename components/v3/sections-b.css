@@ -1,14 +1,16 @@
-/* Homepage 3.0, sections 06 to 10 (Builder B). Class prefix b-.
-   Round 2: grotesk for everything that is interface, the display serif only
-   for headings and the calculator's numbers, hairlines and soft shadows, state
+/* Homepage 3.0, sections 06 to 10 (Builder B): Capabilities, Your close your
+   way, the calculator, Deployment and Compare. Class prefix b-.
+   The grotesk for everything that is interface, the display serif only for
+   headings and the calculator's numbers, hairlines rather than shadows, state
    shown by a 6px dot beside sentence-case text. Nothing here loops or ticks. */
 
-/* A quiet note under a block ("Illustrative…", sources) */
+/* The one note under a view ("Illustrative.") or a table (its source):
+   small, grey, bottom-left */
 .b-note {
-  margin-top: 20px;
+  margin-top: 16px;
   font-size: 13.5px;
   line-height: 1.5;
-  color: var(--subtle);
+  color: var(--muted);
   text-wrap: pretty;
 }
 
@@ -31,59 +33,66 @@
   background: var(--st-active);
 }
 
+/* Compact bands (Deployment, Compare): the heading in a left column beside
+   the content, on the same 4 / 8 split as Integrations, once the content
+   (three options, a four-column table) has room beside it */
+.b-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+/* In a left column each sentence of the heading starts its own line */
+.b-split .v3-cont {
+  display: block;
+}
+@media (min-width: 1280px) {
+  .b-split {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: clamp(48px, 6vw, 112px);
+    align-items: start;
+  }
+  .b-split > .v3-head + * {
+    margin-top: 0;
+  }
+}
+
 /* ================================================================== */
-/* 06 Capabilities: the six parts on one hairline sheet                 */
+/* 06 Capabilities: the six parts on one ruled sheet                    */
 /* ================================================================== */
-/* The tiles are cells of one ruled block (1px lines shared like a
-   spreadsheet's, one small outer radius), sized on a 12-column grid: a
-   narrow and a wide cell, three thirds, then the board pack across the
-   row. Each cell has its words on top and, below, a crop of the product
-   on a faint 56px ruling, open at the cell's bottom edge as if the
-   window carries on. The crops are sheets too: a column header row,
-   hairlines between rows and columns, figures in mono. */
+/* One sheet of shared 1px lines (the cells' gaps show the sheet's line
+   colour), on one 12-column grid so every divider lines up:
+     1280 and up   5 | 7,  4 | 4 | 4,  board pack 4 | 8 (a column subgrid,
+                   so its divider sits under the first third)
+     768 to 1279   6 | 6,  6 | 6,  month-end 6 | 6,  board pack 6 | 6
+     phones        one column
+   Each cell spans two rows of the sheet (words, view) as a row subgrid, so
+   the views in a row start on the same line, a fixed step below the words,
+   and run open off the cell's bottom edge. */
 .b-caps-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1px;
   border: 1px solid var(--line);
-  border-radius: var(--r-md);
+  border-radius: var(--r-lg);
   background: var(--line);
   overflow: hidden;
 }
-@media (min-width: 680px) {
-  .b-caps-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1040px) {
-  .b-caps-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-  .b-cap[data-shape="narrow"] {
-    grid-column: span 5;
-  }
-  .b-cap[data-shape="wide"] {
-    grid-column: span 7;
-  }
-  .b-cap[data-shape="third"] {
-    grid-column: span 4;
-  }
-  .b-cap[data-shape="pano"] {
-    grid-column: 1 / -1;
-  }
-}
 .b-cap {
-  --pad: 22px;
-  display: flex;
-  flex-direction: column;
+  --pad: 24px;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   min-width: 0;
-  padding: calc(var(--pad) + 4px) var(--pad) 0;
   background: var(--paper);
 }
-@media (min-width: 680px) {
+@media (min-width: 768px) {
   .b-cap {
     --pad: 32px;
   }
+}
+.b-cap-copy {
+  min-width: 0;
+  padding: calc(var(--pad) + 4px) var(--pad) 0;
 }
 .b-cap-title {
   margin: 0;
@@ -113,9 +122,6 @@
   line-height: 1.45;
   color: var(--ink-2);
 }
-.b-cap-points.v3-sr {
-  margin: -1px;
-}
 .b-cap-points > li {
   position: relative;
   padding-left: 18px;
@@ -131,58 +137,137 @@
   background: currentColor;
   opacity: 0.55;
 }
-/* The crop's stage: the empty part of the cell, ruled in 56px squares
-   (very faint, no fade), from the cell's side edges down to its bottom */
+/* In a third the view shows what the points say: they stay for screen
+   readers only. Month-end is a third on wide screens and on phones. */
+.b-cap[data-shape="third"] .b-cap-points {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+@media (max-width: 767px), (min-width: 1280px) {
+  .b-cap[data-shape="turn"] .b-cap-points {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+/* The view: a fixed step under the words, filling the cell to its bottom
+   edge, where its window is left open */
 .b-cap-shot {
-  margin: auto calc(var(--pad) * -1) 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   padding: 28px var(--pad) 0;
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(to bottom, #eef1f5 1px, transparent 1px),
-    linear-gradient(to right, #eef1f5 1px, transparent 1px);
-  background-size: 56px 56px;
-  background-position: -1px 13px;
 }
 .b-cap-shot > .b-fx {
+  flex: 1 0 auto;
   border-bottom: 0;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
 }
-/* The board pack across the row: words left, the crop running off the
-   right and bottom edges */
-@media (min-width: 1040px) {
-  .b-cap[data-shape="pano"] {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    padding: 0 0 0 var(--pad);
+
+@media (min-width: 768px) {
+  .b-caps-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
-  .b-cap[data-shape="pano"] .b-cap-copy {
-    padding: calc(var(--pad) + 4px) clamp(28px, 3.5vw, 48px) var(--pad) 0;
+  .b-cap {
+    grid-column: span 6;
   }
-  .b-cap[data-shape="pano"] .b-cap-shot {
-    display: flex;
-    align-items: flex-end;
-    margin: 0;
-    padding: 36px 0 0 40px;
-    border-left: 1px solid var(--line);
+}
+/* A whole row: words on the left, the view on the right running off the
+   right and bottom edges. The cell itself is clear, so the sheet's line
+   shows between its two halves, under the dividers above. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .b-cap:is([data-shape="turn"], [data-shape="pano"]) {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    background: transparent;
   }
-  .b-cap[data-shape="pano"] .b-cap-shot > .b-fx {
-    flex: 1;
+  .b-cap:is([data-shape="turn"], [data-shape="pano"]) > * {
+    grid-row: 1 / -1;
+    background: var(--paper);
+  }
+  .b-cap:is([data-shape="turn"], [data-shape="pano"]) .b-cap-copy {
+    grid-column: 1 / span 6;
+    padding-bottom: var(--pad);
+  }
+  .b-cap:is([data-shape="turn"], [data-shape="pano"]) .b-cap-shot {
+    grid-column: 7 / -1;
+    padding: calc(var(--pad) + 4px) 0 0 var(--pad);
+  }
+  .b-cap:is([data-shape="turn"], [data-shape="pano"]) .b-cap-shot > .b-fx {
     border-right: 0;
     border-top-right-radius: 0;
   }
 }
-.b-caps .b-note {
-  margin-top: 20px;
+@media (min-width: 1280px) {
+  .b-cap[data-shape="narrow"] {
+    grid-column: span 5;
+  }
+  .b-cap[data-shape="wide"] {
+    grid-column: span 7;
+  }
+  .b-cap:is([data-shape="third"], [data-shape="turn"]) {
+    grid-column: span 4;
+  }
+  .b-cap[data-shape="pano"] {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    background: transparent;
+  }
+  .b-cap[data-shape="pano"] > * {
+    grid-row: 1 / -1;
+    background: var(--paper);
+  }
+  .b-cap[data-shape="pano"] .b-cap-copy {
+    grid-column: 1 / span 4;
+    padding-bottom: var(--pad);
+  }
+  .b-cap[data-shape="pano"] .b-cap-shot {
+    grid-column: 5 / -1;
+    padding: calc(var(--pad) + 4px) 0 0 var(--pad);
+  }
+  .b-cap[data-shape="pano"] .b-cap-shot > .b-fx {
+    border-right: 0;
+    border-top-right-radius: 0;
+  }
+}
+/* Small phones: no outer frame and no side padding round the views, so
+   they run out to 16px from the screen edge; the words keep the page's
+   left edge */
+@media (max-width: 399px) {
+  .b-caps-grid {
+    margin-inline: calc(16px - var(--gutter));
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .b-cap {
+    --pad: calc(var(--gutter) - 16px);
+  }
+  .b-cap-copy {
+    padding-top: 28px;
+  }
+  .b-cap-shot {
+    padding-inline: 0;
+  }
 }
 
 /* ---------- The product crops ---------- */
 .b-fx {
   container-type: inline-size;
   border: 1px solid var(--line-2);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   background: var(--paper);
-  box-shadow: 0 1px 2px rgba(12, 20, 36, 0.04), 0 18px 40px -24px rgba(12, 20, 36, 0.16);
   font-family: var(--f-ui);
   font-size: 13px;
   line-height: 1.4;
@@ -214,7 +299,7 @@
   margin-left: auto;
 }
 .b-fx-meta {
-  color: var(--subtle);
+  color: var(--muted);
 }
 .b-fx-strong {
   color: var(--ink);
@@ -252,11 +337,11 @@
   padding: 10px 14px 13px;
   border-top: 1px solid var(--line);
   font-size: 12.5px;
-  color: var(--subtle);
+  color: var(--muted);
 }
 .b-fx-clip {
   flex: none;
-  color: var(--subtle);
+  color: var(--muted);
 }
 .b-fx-linked {
   display: flex;
@@ -320,7 +405,7 @@
   font-family: var(--f-ui);
   font-size: 11.5px;
   font-weight: 400;
-  color: var(--subtle);
+  color: var(--muted);
   white-space: nowrap;
 }
 .b-sh-n {
@@ -333,26 +418,29 @@
 .b-sh-mono {
   font-family: var(--f-mono);
   font-size: 12px;
-  color: var(--subtle);
+  color: var(--muted);
   white-space: nowrap;
 }
 .b-sh-strong {
   color: var(--ink);
 }
 .b-sh-dim {
-  color: var(--subtle);
+  color: var(--muted);
+}
+/* Row tints sit on the row, so every cell of it is the same height */
+.b-sh-total {
+  background: #fbfcfd;
 }
 .b-sh-total .b-sh-c {
   font-weight: 600;
   color: var(--ink);
-  background: #fbfcfd;
 }
 .b-sh-total .b-sh-n {
   font-weight: 500;
   border-top: 1px solid var(--ink-2);
 }
-.b-sh-row[data-tone="review"] .b-sh-c,
-.b-sh-flag .b-sh-c {
+.b-sh-row[data-tone="review"],
+.b-sh-flag {
   background: #fdf8ef;
 }
 .b-sh-flag .b-sh-c {
@@ -392,7 +480,7 @@
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: var(--subtle);
+  color: var(--muted);
 }
 .b-fx-actions {
   display: flex;
@@ -441,7 +529,7 @@
     margin-right: 8px;
     font-family: var(--f-ui);
     font-size: 11.5px;
-    color: var(--subtle);
+    color: var(--muted);
   }
 }
 
@@ -554,6 +642,13 @@
   }
 }
 
+/* Why the difference arose, under the sheet */
+.b-fx-cause {
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
 /* Variance against budget */
 .b-sh-flux {
   grid-template-columns: minmax(0, 1fr) auto auto auto;
@@ -561,9 +656,27 @@
 .b-sh-flux .b-sh-c {
   padding-inline: 10px;
 }
-.b-sh-flux .b-sh-row[data-tone="review"] .b-sh-var {
+/* Variance: pounds, with the percentage beside them (under them when narrow) */
+.b-sh-var {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+.b-sh-pct {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.b-sh-flux .b-sh-row[data-tone="review"] :is(.b-sh-var, .b-sh-pct) {
   color: var(--st-review-text);
   font-weight: 500;
+}
+@container (min-width: 400px) {
+  .b-sh-var {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+  }
 }
 .b-fx-why {
   border-top: 1px solid var(--line);
@@ -582,51 +695,131 @@
   }
 }
 
-/* Sign-off chain */
-.b-sh-sign {
-  grid-template-columns: minmax(0, 1fr) auto auto;
+/* Close calendar: six working days as a 3 x 2 calendar; a list of days
+   when the view is narrow. Today has a 2px ink rule along its top. */
+.b-cal {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.b-sh-sign .b-sh-c {
+.b-cal-day {
+  min-width: 0;
+  padding: 10px 8px 14px;
+  border-top: 1px solid var(--line);
+}
+.b-cal-day:nth-child(-n + 3) {
+  border-top: 0;
+}
+.b-cal-day:not(:nth-child(3n + 1)) {
+  border-left: 1px solid var(--line);
+}
+.b-cal-day[data-today] {
+  background: #f7f9fb;
+  box-shadow: inset 0 2px 0 var(--ink);
+}
+.b-cal-head {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 18px;
+  font-size: 12px;
+  line-height: 1;
 }
-.b-sh-sign .b-sh-n {
-  justify-content: flex-end;
+.b-cal-label {
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
 }
-.b-sh-sign .b-fx-state {
+[data-today] > .b-cal-head .b-cal-label {
+  font-weight: 600;
   color: var(--ink);
-  font-weight: 400;
 }
-.b-sh-sign [data-tone="wait"] .b-fx-state,
-.b-sh-sign [data-tone="wait"] .b-sh-when {
-  color: var(--subtle);
+.b-cal-today {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 7px;
+  border: 1px solid var(--ink);
+  border-radius: var(--r-pill);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink);
 }
-.b-sh-sign [data-tone="review"] .b-sh-when {
+.b-cal-tick {
+  flex: none;
+  color: var(--st-done);
+}
+.b-cal-tasks {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+.b-cal-task {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.b-cal-name {
+  min-width: 0;
+  padding-top: 1px;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.b-cal-task[data-tone="done"] {
+  color: var(--muted);
+}
+.b-cal-task[data-tone="draft"] {
+  color: var(--ink);
+  font-weight: 500;
+}
+.b-cal-task[data-tone="review"] {
   color: var(--st-review-text);
   font-weight: 500;
 }
-.b-sh-sign .b-sh-row[data-tone="review"] .b-sh-c {
-  background: transparent;
+/* Narrow: one row per day, the day on the left, its tasks under each other */
+@container (max-width: 329px) {
+  .b-cal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .b-cal-day,
+  .b-cal-day:nth-child(-n + 3) {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 12px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .b-cal-day:first-child {
+    border-top: 0;
+  }
+  .b-cal-head {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 6px;
+    padding-top: 2px;
+  }
+  .b-cal-tasks {
+    margin: 0;
+  }
 }
-.b-sh-when {
-  font-family: var(--f-ui);
-  font-size: 12.5px;
-}
-.b-fx-who {
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--tint);
-  color: var(--ink-2);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-.b-fx-sign .b-fx-foot .b-fx-state,
-.b-fx-ic .b-fx-foot .b-fx-state {
-  font-size: 12.5px;
+/* A tablet's half row: the day's tasks run on, one line a day */
+@container (min-width: 310px) and (max-width: 329px) {
+  .b-cal-tasks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 14px;
+  }
 }
 
 /* Board pack */
@@ -676,7 +869,7 @@
 .b-fx-note-label {
   margin-bottom: 7px !important;
   font-size: 11.5px;
-  color: var(--subtle);
+  color: var(--muted);
 }
 .b-fx-note-text {
   font-size: 13.5px;
@@ -686,7 +879,7 @@
 }
 
 /* ================================================================== */
-/* 07 Your way: copy left, the close screen right                      */
+/* 07 Your way: the three points left, the close screen right           */
 /* ================================================================== */
 .b-yw-grid {
   display: grid;
@@ -704,7 +897,7 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 16.5px;
+  font-size: 17px;
   line-height: 1.5;
   color: var(--ink-2);
 }
@@ -728,9 +921,6 @@
     padding-bottom: 0;
     border-bottom: 0;
   }
-}
-.b-yw-note {
-  margin-top: 24px;
 }
 
 /* The window */
@@ -756,7 +946,9 @@
   gap: 2px;
   min-width: 0;
 }
+/* Drawn 34px tall, pressed anywhere in a 44px band */
 .b-tab {
+  position: relative;
   flex: none;
   min-height: 34px;
   padding: 0 12px;
@@ -772,6 +964,11 @@
   transition:
     background-color 0.25s var(--ease),
     color 0.25s var(--ease);
+}
+.b-tab::after {
+  content: "";
+  position: absolute;
+  inset: -5px 0;
 }
 .b-tab:hover {
   color: var(--ink);
@@ -790,6 +987,7 @@
   align-items: center;
   gap: 10px;
   flex: none;
+  margin: 0;
 }
 .b-app-meter {
   position: relative;
@@ -812,27 +1010,36 @@
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+/* Narrow: the tabs are one row that scrolls sideways (the last one fades
+   at the edge to show there is more); the count moves under them */
 @container (max-width: 560px) {
-  .b-app-progress {
-    display: none;
-  }
   .b-app-bar {
     display: block;
-    padding: 8px;
+    padding: 8px 0 0;
   }
   .b-tabs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: 0 32px 8px 8px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+  }
+  .b-tabs::-webkit-scrollbar {
+    display: none;
   }
   .b-tab {
     min-height: 44px;
-    padding: 0 10px;
+    padding: 0 12px;
+  }
+  .b-app-progress {
+    padding: 10px 16px;
+    border-top: 1px solid var(--line);
   }
 }
 
+/* Each view is as tall as its own rows: no empty panel under a short one */
 .b-app-body {
-  min-height: 300px;
   padding: 4px 8px 10px;
   border-radius: 0 0 var(--r-lg) var(--r-lg);
 }
@@ -853,7 +1060,7 @@
   animation: bView 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-/* Initials, in three quiet tints */
+/* Initials: one neutral style on the whole page, a hairline ring, no fill */
 .b-av {
   display: inline-flex;
   align-items: center;
@@ -861,23 +1068,22 @@
   flex: none;
   width: 24px;
   height: 24px;
+  border: 1px solid var(--line-2);
   border-radius: 50%;
-  font-size: 10.5px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1;
+  font-variant-numeric: normal;
 }
-.b-av--0 {
-  background: #e4ecf8;
-  color: #1c4a8a;
-}
-.b-av--1 {
-  background: #efe8dc;
-  color: #6a4b1c;
-}
-.b-av--2 {
-  background: #e3efe8;
-  color: #23573c;
+.b-av--sm {
+  width: 18px;
+  height: 18px;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 /* Status: a dot and sentence-case text */
@@ -893,7 +1099,7 @@
 }
 .b-count {
   font-size: 12.5px;
-  color: var(--subtle);
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1129,6 +1335,7 @@
   padding: 8px 4px 2px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
   gap: 10px;
 }
 @container (max-width: 640px) {
@@ -1136,7 +1343,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@container (max-width: 330px) {
+@container (max-width: 440px) {
   .b-board {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
@@ -1202,9 +1409,14 @@
   gap: 8px;
 }
 
+
 /* ================================================================== */
 /* 08 Calculator (night)                                               */
 /* ================================================================== */
+/* Wide: the sliders and, under them, the formula on the left; the result
+   and the button on the right. Both columns start on the same line and end
+   on the same line. Phones: the result first (it rides under the header
+   while the sliders move), then the sliders, the button, the formula. */
 .b-calc {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1212,11 +1424,11 @@
     "intro"
     "result"
     "controls"
-    "actions";
+    "actions"
+    "note";
   border: 1px solid var(--night-line);
   border-radius: var(--r-lg);
   background: var(--night-2);
-  box-shadow: var(--shadow-card);
 }
 @media (min-width: 960px) {
   .b-calc {
@@ -1224,21 +1436,21 @@
     grid-template-areas:
       "controls intro"
       "controls result"
-      "controls actions";
-    grid-template-rows: auto auto 1fr;
+      "note actions";
+    grid-template-rows: auto 1fr auto;
   }
 }
 .b-calc-controls {
   grid-area: controls;
   display: grid;
-  align-content: center;
+  align-content: start;
   gap: 30px;
-  padding: 28px 22px 32px;
+  padding: 28px 22px 8px;
 }
 @media (min-width: 960px) {
   .b-calc-controls {
-    gap: 36px;
-    padding: 52px 52px 52px 48px;
+    gap: 44px;
+    padding: 52px 52px 40px 48px;
     border-right: 1px solid var(--night-line);
   }
 }
@@ -1273,7 +1485,7 @@
 .b-range {
   --thumb: 20px;
   position: relative;
-  height: 36px;
+  height: 44px;
   margin-top: 8px;
 }
 .b-range-track,
@@ -1305,7 +1517,7 @@
   z-index: 1;
   display: block;
   width: calc(var(--thumb) + (100% - var(--thumb)) * var(--f, 1));
-  height: 36px;
+  height: 44px;
   margin: 0;
   background: transparent;
   -webkit-appearance: none;
@@ -1317,12 +1529,12 @@
   outline: none;
 }
 .b-range input::-webkit-slider-runnable-track {
-  height: 36px;
+  height: 44px;
   background: transparent;
   border: 0;
 }
 .b-range input::-moz-range-track {
-  height: 36px;
+  height: 44px;
   background: transparent;
   border: 0;
 }
@@ -1331,7 +1543,7 @@
   appearance: none;
   width: var(--thumb);
   height: var(--thumb);
-  margin-top: calc((36px - var(--thumb)) / 2);
+  margin-top: calc((44px - var(--thumb)) / 2);
   border: 0;
   border-radius: 50%;
   background: #ffffff;
@@ -1403,6 +1615,8 @@
   align-items: baseline;
   column-gap: 14px;
 }
+/* The big number is white like every other display number on the page;
+   sky is kept for the sliders' fill */
 .b-calc-num {
   font-family: var(--f-display);
   font-variation-settings: "opsz" 72;
@@ -1410,14 +1624,14 @@
   font-size: 64px;
   line-height: 1;
   letter-spacing: -0.035em;
-  color: var(--sky);
+  color: var(--night-text);
   font-variant-numeric: lining-nums tabular-nums;
 }
 .b-calc-big-label {
   font-size: 15px;
   font-weight: 500;
   line-height: 1.3;
-  color: #ffffff;
+  color: var(--night-text);
 }
 .b-calc-sub {
   display: grid;
@@ -1434,7 +1648,7 @@
 }
 .b-calc-sub dt {
   order: 2;
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.35;
   color: var(--night-muted);
 }
@@ -1447,7 +1661,7 @@
   font-size: 26px;
   line-height: 1;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--night-text);
   font-variant-numeric: lining-nums tabular-nums;
 }
 /* Narrow phones: the two smaller figures as two short lines */
@@ -1465,7 +1679,7 @@
 @media (min-width: 960px) {
   .b-calc-intro {
     padding: 52px 52px 0;
-    font-size: 16px;
+    font-size: 17px;
   }
   .b-calc-result {
     padding: 20px 52px 0;
@@ -1493,11 +1707,8 @@
     align-items: flex-start;
     gap: 6px;
   }
-  .b-calc-sub dt {
-    font-size: 13.5px;
-  }
   .b-calc-sub dd {
-    font-size: clamp(30px, 3vw, 42px);
+    font-size: 40px;
   }
 }
 .b-calc-actions {
@@ -1505,200 +1716,219 @@
   display: grid;
   justify-items: start;
   align-content: end;
-  gap: 16px;
-  padding: 24px 22px 28px;
+  padding: 24px 22px 0;
   border-top: 1px solid var(--night-line);
+}
+.b-calc-note {
+  grid-area: note;
+  padding: 16px 22px 28px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--night-muted);
+  text-wrap: pretty;
 }
 @media (min-width: 960px) {
   .b-calc-actions {
     padding: 36px 52px 48px;
     border-top: 0;
   }
-}
-.b-calc-note {
-  max-width: 52ch;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--night-muted);
-  text-wrap: pretty;
+  /* The formula closes the left column, level with the button */
+  .b-calc-note {
+    display: grid;
+    align-content: end;
+    padding: 0 52px 52px 48px;
+    border-right: 1px solid var(--night-line);
+  }
 }
 
+
 /* ================================================================== */
-/* 09 Deployment: one map across three options                         */
+/* 09 Deployment: where each part runs, for each way of running it      */
 /* ================================================================== */
+/* Wide: three columns that share their rows (a row subgrid), so the two
+   lanes at the top, Cloud and Your network, run straight across all three
+   options as one table of where things live, named once at the left; the
+   options' words then start on shared lines below. Phones: each option is
+   a block with its own small two-lane strip. */
 .b-dep {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   border-block: 1px solid var(--line);
 }
-/* AI in a Box, the most private option, takes the widest column */
-@media (min-width: 860px) {
-  .b-dep {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
-  }
-}
+/* Phones: the option's name first, then its strip, then its words */
 .b-dep-col {
-  position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  padding: 24px 0 28px;
+}
+.b-dep-col > .b-lane {
+  order: 1;
+}
+.b-dep-col > .b-lane[data-side="cloud"] {
+  margin-top: 18px;
+}
+.b-dep-col > :is(.b-dep-text, .b-dep-best) {
+  order: 2;
 }
 .b-dep-col + .b-dep-col {
   border-top: 1px solid var(--line);
 }
+
+/* A lane: its name, then the parts that live there */
+.b-lane {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+}
+.b-lane[data-side="cloud"] {
+  border-bottom-color: var(--line-2);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+}
+/* Inside your network: a light ground below the network's edge */
+.b-lane[data-side="network"] {
+  margin-bottom: 4px;
+  border-top: 0;
+  border-radius: 0 0 var(--r-md) var(--r-md);
+  background: #f5f7fa;
+}
+.b-lane-name {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.b-lane-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.b-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+/* On standby only: a dashed outline, no ground */
+.b-chip[data-standby] {
+  border-style: dashed;
+  border-color: #b9c1cd;
+  background: transparent;
+  color: var(--muted);
+}
+
 @media (min-width: 860px) {
+  .b-dep {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .b-dep-col {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    padding: 0;
+  }
   .b-dep-col + .b-dep-col {
     border-top: 0;
     border-left: 1px solid var(--line);
   }
-}
-
-/* The figure: above the line is outside your network, the shaded band below
-   it is inside. Drawn per column at the same height so the edge runs through. */
-.b-dep-fig {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  height: var(--fig-h, 170px);
-  border-bottom: 1px solid var(--line);
-  overflow: hidden;
-}
-/* The two sides of the edge, named once at the left of the strip (on phones,
-   where the options stack, in each figure) */
-.b-dep-zone {
-  position: absolute;
-  z-index: 1;
-  left: 20px;
-  font-size: 12.5px;
-  line-height: 1;
-  color: var(--subtle);
-}
-.b-dep-zone--out {
-  top: calc(var(--edge, 80px) - 22px);
-}
-.b-dep-zone--in {
-  top: calc(var(--edge, 80px) + 12px);
-}
-@media (min-width: 860px) {
-  .b-dep-col + .b-dep-col .b-dep-zone {
-    display: none;
+  .b-lane,
+  .b-lane[data-side="network"] {
+    position: relative;
+    display: block;
+    margin: 0;
+    padding: 40px 20px 16px;
+    border: 0;
+    border-radius: 0;
   }
-}
-.b-dep-fig::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: var(--edge, 92px);
-  bottom: 0;
-  background: #f4f6f9;
-}
-.b-dep-fig::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: var(--edge, 92px);
-  height: 1px;
-  background: #d5dbe3;
-}
-.dg {
-  position: relative;
-  z-index: 1;
-  display: block;
-  flex: none;
-}
-.dg-link {
-  fill: none;
-  stroke: #a9b3c1;
-  stroke-width: 1;
-}
-.dg-cloud {
-  fill: none;
-  stroke: none;
-}
-.dg-standby {
-  fill: none;
-  stroke: #a9b3c1;
-  stroke-width: 1;
-  stroke-dasharray: 2 4;
-  stroke-linecap: round;
-}
-.dg-standby-node {
-  fill: #ffffff;
-  stroke: #a9b3c1;
-  stroke-width: 1;
-}
-.dg-port,
-.dg-end {
-  fill: #ffffff;
-  stroke: #8d98a8;
-  stroke-width: 1;
-}
-.dg-end--solid {
-  fill: #5d6878;
-  stroke: none;
-}
-.dg-box {
-  fill: #ffffff;
-  stroke: #5d6878;
-  stroke-width: 1;
-}
-.dg-sphere {
-  stroke: rgba(12, 20, 36, 0.16);
-  stroke-width: 0.75;
-}
-.dg-shadow {
-  fill: rgba(12, 20, 36, 0.07);
-}
-
-.b-dep-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 26px 28px 28px;
-}
-/* Side by side, the columns share rows, so names, texts and the "Best for"
-   lines start on the same lines whatever the length of each text. */
-@media (min-width: 860px) {
-  .b-dep-col {
-    display: grid;
-    grid-row: span 5;
-    grid-template-rows: subgrid;
-    row-gap: 0;
+  .b-lane[data-side="cloud"] {
+    border-bottom: 1px solid var(--line-2);
   }
-  .b-dep-body {
-    display: contents;
+  .b-lane[data-side="network"] {
+    border-bottom: 1px solid var(--line);
   }
-  .b-dep-body > * {
-    margin-inline: 28px;
+  .b-lane-name {
+    position: absolute;
+    top: 14px;
+    left: 20px;
+  }
+  /* Named once, in the first column; the others keep the name for
+     screen readers */
+  .b-dep-col + .b-dep-col .b-lane-name {
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .b-dep-col > :not(.b-lane) {
+    margin-inline: 24px;
+  }
+  .b-dep-col > .b-lane,
+  .b-dep-col > .b-lane[data-side="cloud"] {
+    order: 0;
+    margin-top: 0;
   }
   .b-dep-top {
-    margin-top: 26px;
+    align-content: flex-start;
+    margin-top: 24px;
   }
   .b-dep-best {
     margin-bottom: 28px;
   }
 }
+
 .b-dep-top {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 4px 12px;
+  gap: 6px 12px;
+  min-height: 24px;
   font-size: 14px;
   line-height: 1.4;
   color: var(--muted);
 }
-/* "Most private": a plain fact beside the tag, not a tier badge */
+.b-dep-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+/* "Most private": a small outlined tag */
 .b-dep-badge {
-  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink-2);
+  white-space: nowrap;
 }
 .b-dep-name {
   margin-top: 10px;
   font-family: var(--f-display);
-  font-size: clamp(26px, 2.2vw, 32px);
+  font-size: 30px;
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--ink);
   text-wrap: balance;
@@ -1706,7 +1936,7 @@
 .b-dep-text {
   flex: 1;
   margin-top: 10px;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.55;
   color: var(--muted);
   text-wrap: pretty;
@@ -1715,7 +1945,7 @@
   margin-top: 24px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.45;
   color: var(--ink);
 }
@@ -1726,48 +1956,42 @@
 /* ================================================================== */
 /* 10 Compare                                                          */
 /* ================================================================== */
+/* No tinted column: Selona's column is marked by a 2px ink rule over its
+   heading and set in ink; the other answers are grey. */
 .b-cmp-table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 15.5px;
+  font-size: 15px;
   line-height: 1.45;
 }
 .b-cmp-c0 {
   width: 25%;
 }
 .b-cmp-table thead th {
-  padding: 22px 24px 16px;
+  padding: 18px 20px 14px;
   text-align: left;
   vertical-align: bottom;
   font-family: var(--f-ui);
-  font-size: 15.5px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--ink-2);
-}
-.b-cmp-table :is(th, td).is-us {
-  background: #f3f7fd;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--muted);
 }
 .b-cmp-table thead th.is-us {
   color: var(--ink);
-  border-radius: var(--r-md) var(--r-md) 0 0;
-}
-.b-cmp-table tbody tr:last-child td.is-us {
-  border-radius: 0 0 var(--r-md) var(--r-md);
+  font-weight: 600;
+  box-shadow: inset 0 2px 0 var(--ink);
 }
 .b-cmp-table tbody th,
 .b-cmp-table tbody td {
-  padding: 20px 24px;
+  padding: 18px 20px;
   text-align: left;
   vertical-align: top;
   border-top: 1px solid var(--line);
 }
 .b-cmp-table tbody tr:last-child :is(th, td) {
   border-bottom: 1px solid var(--line);
-}
-.b-cmp-table tbody tr:last-child td.is-us {
-  border-bottom-color: transparent;
 }
 .b-cmp-label {
   padding-left: 0 !important;
@@ -1823,11 +2047,9 @@
 .b-cmp-g--no::after {
   transform: rotate(-45deg);
 }
-.is-us .b-cmp-g--yes {
-  color: var(--ink);
-}
 
-/* Phones: each row becomes a short list of the three answers */
+/* Phones: each row becomes a short list of the three answers, Selona's in
+   ink under a hairline, the others in grey */
 @media (max-width: 719px) {
   .b-cmp-table,
   .b-cmp-table tbody,
@@ -1845,7 +2067,7 @@
     white-space: nowrap;
   }
   .b-cmp-table tbody tr {
-    padding: 22px 0 18px;
+    padding: 20px 0 14px;
     border-top: 1px solid var(--line);
   }
   .b-cmp-table tbody tr:last-child {
@@ -1857,7 +2079,7 @@
     border: 0;
   }
   .b-cmp-table tbody th {
-    padding: 0 0 10px;
+    padding: 0 0 8px;
     font-size: 16.5px;
     font-weight: 600;
   }
@@ -1865,22 +2087,22 @@
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: 12px;
-    padding: 9px 12px;
+    padding: 7px 0;
     font-size: 15px;
   }
-  .b-cmp-table tbody td.is-us,
-  .b-cmp-table tbody tr:last-child td.is-us {
+  .b-cmp-table tbody tr td.is-us {
     margin-top: 4px;
-    border-radius: var(--r-sm);
+    padding-top: 11px;
+    border-top: 2px solid var(--ink);
   }
   .b-cmp-col {
     display: block;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 500;
     color: var(--muted);
   }
   .is-us .b-cmp-col {
-    color: var(--ink-2);
+    color: var(--ink);
     font-weight: 600;
   }
 }

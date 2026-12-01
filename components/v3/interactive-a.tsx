@@ -5,10 +5,12 @@ import type { Content } from "@/lib/content/paths";
 
 type AskContent = Content["home"]["ask"];
 
-// "See it think": example requests on the left as a tablist, Selona's answer on
-// the right as a light product panel. Every request and answer is rendered and
-// stacked in one grid cell, so the panel keeps the height of the tallest one and
-// nothing below it jumps; picking another request crossfades the answer.
+// Ask: example requests on the left as a tablist, Selona's answer on the right
+// as a light product panel. Every answer is a short ledger: a title, three
+// rows (label, detail, amount) and the line Selona would act on. All answers
+// are rendered and stacked in one grid cell, so the panel keeps the height of
+// the tallest and nothing below it jumps; picking another request crossfades
+// the answer. The list stretches to the panel, so both end on one line.
 // No auto-advance: people read at their own pace.
 export function AskDemo({ s }: { s: AskContent }) {
   const [cur, setCur] = useState(0);
@@ -60,8 +62,8 @@ export function AskDemo({ s }: { s: AskContent }) {
   }
 
   return (
-    <div className="a-ask-grid" data-r>
-      <div ref={list} role="tablist" aria-orientation="vertical" aria-label={s.eyebrow} className="a-ask-list">
+    <div className="a-ask-grid">
+      <div ref={list} role="tablist" aria-orientation="vertical" aria-label={s.heading} className="a-ask-list">
         {s.items.map((item, i) => (
           <button
             key={i}
@@ -83,51 +85,54 @@ export function AskDemo({ s }: { s: AskContent }) {
         ))}
       </div>
 
-      <div className="a-ask-side">
-        <div
-          role="tabpanel"
-          id={`${uid}-panel`}
-          aria-labelledby={`${uid}-tab-${cur}`}
-          tabIndex={0}
-          className="a-ask-card"
-        >
-          <div className="a-ask-req">
-            <div className="a-ask-stack">
-              {s.items.map((item, i) => (
-                <p key={i} className="a-ask-layer a-ask-req-text" data-on={i === cur} aria-hidden={i !== cur}>
-                  {item.q}
-                </p>
-              ))}
-            </div>
-          </div>
-          <div className="a-ask-res">
-            <p className="a-ask-label">{s.answerLabel}</p>
-            <div className="a-ask-stack">
-              {s.items.map((item, i) => (
-                <div key={i} className="a-ask-layer" data-on={i === cur} aria-hidden={i !== cur}>
-                  <h3 className="a-ask-title">{item.title}</h3>
-                  <table className="a-ask-table">
-                    <tbody>
-                      {item.rows.map((r, j) => (
-                        <tr key={j}>
-                          <th scope="row">{r.label}</th>
-                          <td>
-                            <span className={`a-tone a-tone--${r.tone}`}>{r.value}</span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              ))}
-            </div>
+      <div
+        role="tabpanel"
+        id={`${uid}-panel`}
+        aria-labelledby={`${uid}-tab-${cur}`}
+        tabIndex={0}
+        className="a-ask-card"
+        data-r="view"
+      >
+        <div className="a-ask-req">
+          <div className="a-ask-stack">
+            {s.items.map((item, i) => (
+              <p key={i} className="a-ask-layer a-ask-req-text" data-on={i === cur} aria-hidden={i !== cur}>
+                {item.q}
+              </p>
+            ))}
           </div>
         </div>
-        <p className="v3-sr" aria-live="polite">
-          {current.title}
-        </p>
-        <p className="a-ask-note">{s.note}</p>
+        <div className="a-ask-res">
+          <p className="a-ask-label">{s.answerLabel}</p>
+          <div className="a-ask-stack">
+            {s.items.map((item, i) => (
+              <div key={i} className="a-ask-layer a-ask-answer" data-on={i === cur} aria-hidden={i !== cur}>
+                <h3 className="a-ask-title">{item.title}</h3>
+                <table className="a-ask-table">
+                  <tbody>
+                    {item.rows.map((r, j) => (
+                      <tr key={j} data-tone={r.tone}>
+                        <th scope="row" className="a-ask-l">
+                          {r.label}
+                        </th>
+                        <td className="a-ask-d">
+                          <span className="a-ask-detail">{r.detail}</span>
+                        </td>
+                        <td className="a-ask-v">{r.value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="a-ask-foot">{item.foot}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
+      <p className="v3-sr" aria-live="polite">
+        {current.title}
+      </p>
+      <p className="a-ask-note">{s.note}</p>
     </div>
   );
 }

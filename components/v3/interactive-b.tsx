@@ -33,10 +33,9 @@ function entityOf(task: string) {
   return at < 0 ? "" : t.slice(at + 1).trim();
 }
 
+// Initials, one neutral style everywhere: a hairline ring, no fill.
 function Avatar({ who }: { who: string }) {
-  let h = 0;
-  for (const ch of plain(who)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return <span className={`b-av b-av--${h % 3}`}>{who}</span>;
+  return <span className="b-av">{who}</span>;
 }
 
 function Status({ t }: { t: Task }) {
@@ -70,7 +69,7 @@ export function CloseScreen({ s }: { s: YourWay }) {
   }
 
   return (
-    <div className="b-app">
+    <div className="b-app" data-r="view">
       <div className="b-app-bar">
         <div className="b-tabs" role="tablist" aria-label={s.eyebrow} onKeyDown={onKey}>
           {s.views.map((v, i) => (
@@ -92,12 +91,12 @@ export function CloseScreen({ s }: { s: YourWay }) {
             </button>
           ))}
         </div>
-        <div className="b-app-progress" aria-hidden="true">
-          <span className="b-app-meter" style={{ ["--p" as string]: total ? done / total : 0 } as CSSProperties} />
+        <p className="b-app-progress">
+          <span className="b-app-meter" aria-hidden="true" style={{ ["--p" as string]: total ? done / total : 0 } as CSSProperties} />
           <span className="b-app-count">
-            {done}/{total}
+            {done} {s.progressOf} {total} {s.progressDone}
           </span>
-        </div>
+        </p>
       </div>
 
       <div id="b-view-panel" role="tabpanel" tabIndex={0} aria-labelledby={`b-view-tab-${view}`} className="b-app-body">
@@ -345,7 +344,7 @@ export function CloseCalculator({ s }: { s: Home["calculator"] }) {
   const setPeople = update((p, v) => ({ ...p, people: v }));
 
   return (
-    <div className="b-calc" data-r>
+    <div className="b-calc">
       <div className="b-calc-controls">
         <Slider id="b-calc-days" label={s.daysLabel} value={c.days} min={DAYS_MIN} max={DAYS_MAX} onChange={setDays} />
         <Slider
@@ -383,8 +382,8 @@ export function CloseCalculator({ s }: { s: Home["calculator"] }) {
         <a href={s.cta.href} className="v3-btn">
           {s.cta.label}
         </a>
-        <p className="b-calc-note">{s.note}</p>
       </div>
+      <p className="b-calc-note">{s.note}</p>
       <p className="v3-sr" aria-live="polite">
         {said}
       </p>

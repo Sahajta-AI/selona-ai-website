@@ -6,21 +6,18 @@ import "./sections-a.css";
 
 type Home = Content["home"];
 
-// 01 Integrations: a calm "works with" list under the hero. The copy sits left;
-// each system group is one hairline row on the right, its tools set as quiet
-// monochrome marks or type, with no frames around them.
+// 01 Integrations: a compact band. The heading sits in the left column, its
+// cap height on the table's top rule; each system group is one hairline row
+// on the right, its tools set as quiet monochrome marks or type, one tone.
 export function Integrations({ s }: { s: Home["integrations"] }) {
   return (
     <section id="integrations" className="v3-section v3-section--tight v3-paper v3-rule-top a-int">
       <div className="v3-wrap a-int-grid">
         <div className="a-int-copy">
-          <Eyebrow>{s.eyebrow}</Eyebrow>
-          <Heading text={s.heading} className="v3-h2 a-int-h" />
-          <p className="v3-body a-int-sub" data-r>
-            {s.sub}
-          </p>
+          <Heading text={s.heading} className="v3-h2 v3-h2--compact a-int-h" />
+          <p className="a-int-sub">{s.sub}</p>
         </div>
-        <div className="a-int-matrix" data-r>
+        <div className="a-int-matrix">
           <ul className="a-int-rows">
             {s.groups.map((g, i) => (
               <li key={i} className="a-int-row">
@@ -31,14 +28,13 @@ export function Integrations({ s }: { s: Home["integrations"] }) {
                 <ul className="a-int-tools">
                   {g.tools.map((t, j) => (
                     <li key={j} className="a-int-tool">
-                      <ToolLogo name={t} height={19} />
+                      <ToolLogo name={t} height={17} />
                     </li>
                   ))}
                 </ul>
               </li>
             ))}
           </ul>
-          <p className="a-int-more">{s.more}</p>
         </div>
       </div>
     </section>
@@ -50,31 +46,30 @@ export function Ask({ s }: { s: Home["ask"] }) {
   return (
     <section id="ask" className="v3-section a-ask">
       <div className="v3-wrap">
-        <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} />
+        <SectionHead heading={s.heading} accent={s.headingAccent} />
         <AskDemo s={s} />
       </div>
     </section>
   );
 }
 
-// 03 Problem: four figures set like an editorial exhibit. A quiet rule, the
-// figure in the display serif, one line under it. Numbers stand still.
+// 03 Problem: the four figures as a ruled ledger. One row per figure, the
+// number right-aligned in the display serif's tabular figures, the line it
+// stands for beside it on the same baseline. Numbers stand still.
 export function Problem({ s }: { s: Home["problem"] }) {
   return (
-    <section id="problem" className="v3-section v3-tint a-prob">
+    <section id="problem" className="v3-section v3-section--loose a-prob">
       <div className="v3-wrap">
-        <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} />
-        <ul className="a-prob-stats" data-rg>
+        <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} size="display" />
+        <ul className="a-prob-ledger">
           {s.stats.map((st, i) => (
-            <li key={i} className="a-prob-stat" data-hi={st.highlighted || undefined}>
+            <li key={i} className="a-prob-row" data-hi={st.highlighted || undefined}>
               <p className="a-prob-value">{st.value}</p>
               <p className="a-prob-body">{st.body}</p>
             </li>
           ))}
         </ul>
-        <p className="a-prob-sources" data-r>
-          {s.sources}
-        </p>
+        <p className="a-prob-sources">{s.sources}</p>
       </div>
     </section>
   );
@@ -88,47 +83,42 @@ export function Why({ s }: { s: Home["why"] }) {
         <div className="a-why-copy">
           <Eyebrow>{s.eyebrow}</Eyebrow>
           <Heading text={s.heading} accent={s.headingAccent} className="v3-h2 a-why-h" />
-          <p className="v3-lead a-why-body" data-r>
-            {s.body}
-          </p>
+          <p className="v3-lead a-why-body">{s.body}</p>
         </div>
-        <ul className="a-why-stats" data-r>
-          {s.stats.map((st, i) => (
-            <li key={i} className="a-why-stat" data-hi={st.highlighted || undefined}>
-              <p className="a-why-value">{st.value}</p>
-              <p className="a-why-text">{st.body}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="a-why-side">
+          <ul className="a-why-stats">
+            {s.stats.map((st, i) => (
+              <li key={i} className="a-why-stat" data-hi={st.highlighted || undefined}>
+                <p className="a-why-value">{st.value}</p>
+                <p className="a-why-text">{st.body}</p>
+              </li>
+            ))}
+          </ul>
+          {s.sources ? <p className="a-why-sources">{s.sources}</p> : null}
+        </div>
       </div>
     </section>
   );
 }
 
-// 05 How: a two-sentence statement, then the four steps of the close on a
-// single hairline with a small dot where each starts. The line draws once as
-// the section arrives; nothing ticks.
+// 05 How: a compact heading beside its lead, then the close as one process
+// strip: a single 1px rule with four stations on it, each a small square (a
+// cell of the squared paper), the step and what happens in it beneath. On
+// phones the strip turns upright, the rule running down the left.
 export function How({ s }: { s: Home["how"] }) {
   return (
     <section id="how" className="v3-section v3-paper a-how">
       <div className="v3-wrap">
-        <Eyebrow>{s.eyebrow}</Eyebrow>
         <div className="a-how-top">
-          <Heading text={s.lineOne} accent={s.lineTwo} className="a-how-h" />
-          <p className="v3-lead a-how-sub" data-r>
-            {s.sub}
-          </p>
+          <Heading text={s.lineOne} accent={s.lineTwo} className="v3-h2 v3-h2--compact a-how-h" />
+          <p className="a-how-sub">{s.sub}</p>
         </div>
-        <ol className="a-how-steps" data-r>
+        <ol className="a-how-strip">
           {s.steps.map((st, i) => (
-            <li key={i} className="a-how-step">
-              <h3 className="v3-h3 a-how-name">
-                <span className="a-how-n" aria-hidden="true">
-                  {i + 1}
-                </span>
-                {st.name}
-              </h3>
-              <p className="v3-body a-how-body">{st.body}</p>
+            <li key={i} className="a-how-stop">
+              <span className="a-how-mark" aria-hidden="true" />
+              <h3 className="a-how-name">{st.name}</h3>
+              <p className="a-how-body">{st.body}</p>
             </li>
           ))}
         </ol>

@@ -34,10 +34,6 @@
           "href": "/#who"
         },
         {
-          "label": "Security",
-          "href": "/#security"
-        },
-        {
           "label": "Questions",
           "href": "/#faq"
         }
@@ -87,10 +83,6 @@
         {
           "title": "Company",
           "links": [
-            {
-              "label": "Security",
-              "href": "/#security"
-            },
             {
               "label": "Contact",
               "href": "/#book"
@@ -227,14 +219,16 @@
             "SAP",
             "Sage",
             "Zoho"
-          ]
+          ],
+          "more": []
         },
         {
           "name": "CRM",
           "desc": "Customers, deals and billing",
           "tools": [
             "HubSpot"
-          ]
+          ],
+          "more": []
         },
         {
           "name": "Communication",
@@ -244,17 +238,20 @@
             "Gmail",
             "Outlook",
             "Granola"
-          ]
+          ],
+          "more": []
         },
         {
           "name": "Spreadsheets",
           "desc": "Schedules, models and your rules",
           "tools": [
             "Excel"
-          ]
+          ],
+          "more": []
         }
       ],
-      "more": "+ more"
+      "more": "More",
+      "less": "Less"
     },
     "ask": {
       "eyebrow": "See it think",
@@ -415,57 +412,25 @@
       ],
       "note": "Illustrative example. Nothing is posted without your approval."
     },
-    "problem": {
-      "eyebrow": "The problem",
-      "heading": "The close still consumes a week or more.",
-      "headingAccent": "Every single month.",
-      "stats": [
-        {
-          "value": "6.4",
-          "body": "days for the median close. The slowest quartile takes more than ten.",
-          "highlighted": false
-        },
-        {
-          "value": "50%",
-          "body": "of finance teams need more than five business days.",
-          "highlighted": false
-        },
-        {
-          "value": "78%",
-          "body": "have corrected numbers after the close was marked complete.",
-          "highlighted": false
-        },
-        {
-          "value": "300K+",
-          "body": "US accountants and auditors left their roles in two years.",
-          "highlighted": true
-        }
-      ],
-      "sources": "Sources: APQC benchmark of 2,300 organisations; Ledge, Month-End Close Benchmarks 2025; Vena Solutions survey; WSJ via Fortune, 2023."
-    },
     "why": {
       "eyebrow": "Why Selona is different",
       "heading": "Finance wants AI.",
       "headingAccent": "It also wants to know where the ledger goes.",
       "body": "So Selona lets you choose where the AI runs. Run it in the cloud, or run the AI infrastructure on-premises, inside your own network. Either way, the decision about your ledger stays with you.",
-      "stats": [
+      "points": [
         {
-          "value": "77%",
-          "body": "of CFOs call security and privacy a critical risk of adopting AI.",
-          "highlighted": true
+          "name": "Data security and privacy",
+          "body": "Your ledger stays on the infrastructure you choose, and each client’s context is kept separate."
         },
         {
-          "value": "#1",
-          "body": "Data security and privacy is CFOs’ top concern, two years running.",
-          "highlighted": false
+          "name": "Data that is traceable and deterministic",
+          "body": "Every figure links back to the ledger entry or file it came from, and the same rules on the same data give the same result."
         },
         {
-          "value": "14%",
-          "body": "of CFOs fully trust AI to produce accurate accounting data unaided. That is why a person signs off every break.",
-          "highlighted": false
+          "name": "A person signs off every break",
+          "body": "Selona handles the routine matching. Breaks and journals wait for your team’s approval, and nothing is posted without it."
         }
-      ],
-      "sources": "Sources: Kyriba survey of 1,400 CFOs, 2026; Protiviti Global Finance Trends Survey, 2025; Wakefield Research for Maximor, 2026."
+      ]
     },
     "how": {
       "eyebrow": "How it works",
@@ -1025,10 +990,6 @@
           "body": "Context and Excel logic are versioned, so you can see exactly which rules shaped each month."
         }
       ],
-      "link": {
-        "label": "Request security documentation",
-        "href": "/#book"
-      },
       "trail": {
         "pack": "November close pack",
         "position": "Line 14 of 212",

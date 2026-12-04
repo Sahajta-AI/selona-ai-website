@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import type { Content } from "@/lib/content/paths";
+import { ToolLogo } from "./ToolMark";
 
 type AskContent = Content["home"]["ask"];
 
@@ -139,5 +140,52 @@ export function AskDemo({ s }: { s: AskContent }) {
       </p>
       <p className="a-ask-note">{s.note}</p>
     </div>
+  );
+}
+
+// Integrations: one group's tools. When the group has more systems than the
+// row shows, a "More" button at the end of the row adds them in place, in the
+// same marks and tone, and turns into "Less". With nothing more to show there
+// is no button.
+export function IntTools({
+  group,
+  tools,
+  more,
+  moreLabel,
+  lessLabel,
+}: {
+  group: string;
+  tools: string[];
+  more: string[];
+  moreLabel: string;
+  lessLabel: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const extra = more.filter((t) => t.trim());
+  return (
+    <ul className="a-int-tools" id={id}>
+      {tools.map((t, j) => (
+        <li key={j} className="a-int-tool">
+          <ToolLogo name={t} height={17} />
+        </li>
+      ))}
+      {open
+        ? extra.map((t, j) => (
+            <li key={`m${j}`} className="a-int-tool a-int-tool--more" style={{ ["--j" as string]: j }}>
+              <ToolLogo name={t} height={17} />
+            </li>
+          ))
+        : null}
+      {extra.length ? (
+        <li className="a-int-tool a-int-tool--btn">
+          <button type="button" className="a-int-more" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
+            <span className="a-int-more-icon" aria-hidden="true" />
+            {open ? lessLabel : moreLabel}
+            <span className="v3-sr"> {group}</span>
+          </button>
+        </li>
+      ) : null}
+    </ul>
   );
 }

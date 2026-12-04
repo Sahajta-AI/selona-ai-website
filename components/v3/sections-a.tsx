@@ -1,7 +1,6 @@
 import type { Content } from "@/lib/content/paths";
 import { Eyebrow, Heading, SectionHead } from "./parts";
-import { AskDemo } from "./interactive-a";
-import { ToolLogo } from "./ToolMark";
+import { AskDemo, IntTools } from "./interactive-a";
 import "./sections-a.css";
 
 type Home = Content["home"];
@@ -25,13 +24,7 @@ export function Integrations({ s }: { s: Home["integrations"] }) {
                   <h3 className="a-int-name">{g.name}</h3>
                   <p className="a-int-desc">{g.desc}</p>
                 </div>
-                <ul className="a-int-tools">
-                  {g.tools.map((t, j) => (
-                    <li key={j} className="a-int-tool">
-                      <ToolLogo name={t} height={17} />
-                    </li>
-                  ))}
-                </ul>
+                <IntTools group={g.name} tools={g.tools} more={g.more} moreLabel={s.more} lessLabel={s.less} />
               </li>
             ))}
           </ul>
@@ -53,29 +46,8 @@ export function Ask({ s }: { s: Home["ask"] }) {
   );
 }
 
-// 03 Problem: the four figures as a ruled ledger. One row per figure, the
-// number right-aligned in the display serif's tabular figures, the line it
-// stands for beside it on the same baseline. Numbers stand still.
-export function Problem({ s }: { s: Home["problem"] }) {
-  return (
-    <section id="problem" className="v3-section v3-section--loose a-prob">
-      <div className="v3-wrap">
-        <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} size="display" />
-        <ul className="a-prob-ledger">
-          {s.stats.map((st, i) => (
-            <li key={i} className="a-prob-row" data-hi={st.highlighted || undefined}>
-              <p className="a-prob-value">{st.value}</p>
-              <p className="a-prob-body">{st.body}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="a-prob-sources">{s.sources}</p>
-      </div>
-    </section>
-  );
-}
-
-// 04 Why (night): the turn of the story. Where the AI runs is the buyer's call.
+// 03 Why (night): the turn of the story. Where the AI runs is the buyer's call,
+// then the three things Selona holds to, each named and said plainly.
 export function Why({ s }: { s: Home["why"] }) {
   return (
     <section id="pov" className="v3-section v3-night a-why">
@@ -85,23 +57,20 @@ export function Why({ s }: { s: Home["why"] }) {
           <Heading text={s.heading} accent={s.headingAccent} className="v3-h2 a-why-h" />
           <p className="v3-lead a-why-body">{s.body}</p>
         </div>
-        <div className="a-why-side">
-          <ul className="a-why-stats">
-            {s.stats.map((st, i) => (
-              <li key={i} className="a-why-stat" data-hi={st.highlighted || undefined}>
-                <p className="a-why-value">{st.value}</p>
-                <p className="a-why-text">{st.body}</p>
-              </li>
-            ))}
-          </ul>
-          {s.sources ? <p className="a-why-sources">{s.sources}</p> : null}
-        </div>
+        <ul className="a-why-side a-why-points">
+          {s.points.map((pt, i) => (
+            <li key={i} className="a-why-point">
+              <h3 className="a-why-name">{pt.name}</h3>
+              <p className="a-why-text">{pt.body}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
-// 05 How: a compact heading beside its lead, then the close as one process
+// 04 How: a compact heading beside its lead, then the close as one process
 // strip: a single 1px rule with four stations on it, each a small square (a
 // cell of the squared paper), the step and what happens in it beneath. On
 // phones the strip turns upright, the rule running down the left.

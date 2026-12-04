@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash } from "crypto";
 import { cache } from "react";
 import { draftMode } from "next/headers";
 import { unstable_cache } from "next/cache";
@@ -21,6 +22,10 @@ async function loadPublished(): Promise<{ id: string; content: Content }> {
     return { id: "default", content: defaultContent };
   }
 }
+// The cached copy is keyed by the repo default it was merged with, so a
+// deployment that changes content/defaults.json (new sections, removed ones,
+// new wording) never serves a copy cached by the one before it.
+const defaultsKey = createHash("sha256").update(JSON.stringify(defaultContent)).digest("hex").slice(0, 12);
 // Local development reads fresh on every request, so edits to
 // content/defaults.json show on reload instead of after a cache clear.
 const getPublished =
@@ -29,7 +34,7 @@ const getPublished =
     : unstable_cache(
         loadPublished,
         // keyed by environment so preview and production never share a cached copy
-        ["published-content", contentEnv],
+        ["published-content", contentEnv, defaultsKey],
         // shortcut: an hourly refresh heals a cached fallback after a store outage; Publish refreshes at once
         { tags: ["content"], revalidate: 3600 },
       );

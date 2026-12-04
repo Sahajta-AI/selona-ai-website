@@ -61,12 +61,6 @@ export function Control({ s }: { s: Home["control"] }) {
       <div className="v3-wrap">
         <div className="c-sec-head">
           <SectionHead eyebrow={s.eyebrow} heading={s.heading} accent={s.headingAccent} />
-          <div className="c-sec-cta">
-            <a href={s.link.href} className="v3-btn v3-btn--ghost c-sec-btn">
-              {s.link.label}
-              <LinkArrow />
-            </a>
-          </div>
           <Trail t={s.trail} />
         </div>
         <ul className="c-sec-list">

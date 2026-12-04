@@ -138,6 +138,77 @@
   font-weight: 600;
   letter-spacing: -0.02em;
 }
+/* "More" closes the row: a quiet pill on a dashed hairline, so it reads as
+   "there are more" rather than as one more system. The systems it adds come
+   in beside the others in the same tone. */
+.a-int-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0 13px 0 11px;
+  border: 1px dashed var(--line-2);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--f-ui);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .a-int-more:hover {
+    border-style: solid;
+    border-color: var(--muted);
+    color: var(--ink);
+  }
+}
+.a-int-more:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+/* A plus that turns to a minus */
+.a-int-more-icon {
+  position: relative;
+  width: 10px;
+  height: 10px;
+}
+.a-int-more-icon::before,
+.a-int-more-icon::after {
+  content: "";
+  position: absolute;
+  inset: 4.25px 0 auto;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.25s var(--ease-out);
+}
+.a-int-more-icon::after {
+  transform: rotate(90deg);
+}
+.a-int-more[aria-expanded="true"] .a-int-more-icon::after {
+  transform: rotate(0deg);
+}
+@media (max-width: 639px) {
+  .a-int-tool--btn {
+    grid-column: span 1;
+  }
+}
+.a-int-tool--more {
+  animation: aIntIn 0.32s var(--ease-out) backwards;
+  animation-delay: calc(min(var(--j, 0), 8) * 30ms);
+}
+@keyframes aIntIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+}
 
 /* =========================================================
    02 Ask: requests and the answer panel
@@ -145,7 +216,6 @@
 /* These headings are two sentences: the second starts its own line. Run
    on, they strand "Get", "It" or "Every" at the end of a line. */
 .a-ask .v3-cont,
-.a-prob .v3-cont,
 .a-why .v3-cont,
 .a-how-h .v3-cont {
   display: block;
@@ -527,96 +597,7 @@
 }
 
 /* =========================================================
-   03 Problem: the ledger
-   ========================================================= */
-/* Phones: the statement steps down to the scale's 40px, so "Every single
-   month." keeps one line from 375px up (it needs 333px at 40, 349 at 42) */
-@media (max-width: 479px) {
-  .a-prob .v3-h2--display {
-    font-size: 40px;
-  }
-}
-/* One ruled sheet: a figure column four squares of the paper wide, a
-   square's gap, then the line. Phones: the figure column is as wide as the
-   widest figure. */
-.a-prob-ledger {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  column-gap: 18px;
-  border-top: 1px solid var(--ink-2);
-}
-@media (min-width: 768px) {
-  .a-prob {
-    --a-prob-lead: calc(var(--cell) * 5);
-  }
-  .a-prob-ledger {
-    grid-template-columns: calc(var(--cell) * 4) minmax(0, 1fr);
-    column-gap: var(--cell);
-  }
-}
-.a-prob-row {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-  align-items: baseline;
-  padding: 24px 0 18px;
-  border-bottom: 1px solid var(--line-2);
-}
-/* The padding is uneven on purpose: the figure's cap top sits as far below
-   its rule as its baseline sits above the next one */
-@media (min-width: 768px) {
-  .a-prob-row {
-    padding: 32px 0 22px;
-  }
-}
-/* All four figures are ink: the calculator's result further down is the
-   page's one display number in colour (none, since round 3) */
-.a-prob-value {
-  font-family: var(--f-display);
-  font-variation-settings: "opsz" 72;
-  font-weight: 400;
-  font-size: clamp(32px, 8.6vw, 40px);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: lining-nums tabular-nums;
-  text-align: right;
-  white-space: nowrap;
-  color: var(--ink);
-}
-.a-prob-body {
-  max-width: 36em;
-  font-size: 17px;
-  line-height: 1.45;
-  color: var(--ink-2);
-  text-wrap: pretty;
-}
-@media (min-width: 768px) {
-  .a-prob-value {
-    font-size: clamp(40px, 3.9vw, 56px);
-  }
-  .a-prob-body {
-    font-size: 20px;
-  }
-}
-/* The sources sit in the line column, under the last rule */
-.a-prob-sources {
-  margin-top: 24px;
-  max-width: 880px;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--muted);
-  text-wrap: pretty;
-}
-@media (min-width: 768px) {
-  .a-prob-sources {
-    padding-left: var(--a-prob-lead, 0px);
-  }
-}
-
-/* =========================================================
-   04 Why (night): the turn
+   03 Why (night): the turn, then three things Selona holds to
    ========================================================= */
 .a-why-grid {
   display: grid;
@@ -650,58 +631,59 @@
     margin-top: 42px;
   }
 }
-.a-why-stats {
+/* Three aspects, ruled like the figures they replace: each named in the
+   display serif with a small accent square (the eyebrow's mark) on its cap
+   line, what it means under it in the muted text. */
+.a-why-points {
   list-style: none;
   padding: 0;
   border-top: 1px solid var(--night-line);
 }
-/* The figures in the display serif at 40px, their tops on the cap height of
-   the first line beside them (17px text on a 1.55 line: cap top at 7.2px) */
-.a-why-stat {
-  display: grid;
-  grid-template-columns: 88px minmax(0, 1fr);
-  gap: 16px;
-  align-items: start;
-  padding: 24px 0 26px;
+.a-why-point {
+  position: relative;
+  padding: 26px 0 28px 26px;
   border-bottom: 1px solid var(--night-line);
 }
 @media (min-width: 640px) {
-  .a-why-stat {
-    grid-template-columns: 112px minmax(0, 1fr);
-    gap: 24px;
-    padding: 28px 0 30px;
+  .a-why-point {
+    padding: 30px 0 32px 30px;
   }
 }
-.a-why-value {
-  margin-top: 7px;
+.a-why-point::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(26px + 0.42em);
+  width: 6px;
+  height: 6px;
+  background: var(--sky);
+}
+@media (min-width: 640px) {
+  .a-why-point::before {
+    top: calc(30px + 0.45em);
+  }
+}
+.a-why-name {
   font-family: var(--f-display);
-  font-variation-settings: "opsz" 72;
+  font-variation-settings: "opsz" 48;
   font-weight: 400;
-  font-size: 40px;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: lining-nums tabular-nums;
-  white-space: nowrap;
+  font-size: clamp(24px, 2vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.018em;
   color: var(--night-text);
+  text-wrap: balance;
 }
 .a-why-text {
-  max-width: 34ch;
+  margin-top: 10px;
+  max-width: 40ch;
   font-size: 17px;
   line-height: 1.55;
   color: var(--night-muted);
   text-wrap: pretty;
 }
-/* Same note style as the problem's sources, on the night ground */
-.a-why-sources {
-  margin-top: 24px;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--night-muted);
-  text-wrap: pretty;
-}
 
 /* =========================================================
-   05 How: the compact heading and the process strip
+   04 How: the compact heading and the process strip
    ========================================================= */
 .a-how-top {
   display: grid;

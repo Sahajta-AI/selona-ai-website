@@ -159,38 +159,15 @@
 }
 
 /* ================= 12 Security and control ================= */
+/* The heading, then the audit-trail crop a clear step below it: one square
+   of the paper on wide screens, so the card reads as the heading's evidence
+   rather than its caption. */
 .c-sec-head {
   display: grid;
-  gap: 28px;
+  gap: 40px;
 }
 .c-sec-head > .v3-head + * {
   margin-top: 0;
-}
-@media (min-width: 1000px) {
-  .c-sec-head {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 48px;
-  }
-}
-.c-sec-btn {
-  white-space: normal;
-  text-align: left;
-}
-/* the smallest phones: keep the pill on one line */
-@media (max-width: 359px) {
-  .c-sec-btn {
-    gap: 8px;
-    padding-inline: 16px;
-    font-size: 14.5px;
-  }
-}
-.v3-night .c-sec-btn {
-  border-color: rgba(255, 255, 255, 0.18);
-}
-.v3-night .c-sec-btn:hover {
-  border-color: rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.04);
 }
 
 /* Four rows, set like terms: the control's name in the display face on the
@@ -1117,7 +1094,7 @@
   padding-block: clamp(64px, 6.5vw, 96px);
 }
 
-/* Security from 1000px: the heading, its button and the audit-trail crop hold
+/* Security from 1000px: the heading and the audit-trail crop hold
    still in a left column while the four controls pass on the right. The column
    sticks closer to the bar on shorter screens so all of it stays in view, and
    scrolls with the page on the shortest. */
@@ -1131,9 +1108,8 @@
   .c-sec-head {
     position: sticky;
     top: clamp(96px, calc(100vh - 720px), 140px);
-    grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: 36px;
+    gap: var(--cell);
   }
   .c-sec-list {
     margin-top: 0;

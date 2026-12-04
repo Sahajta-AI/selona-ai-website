@@ -3,7 +3,7 @@ import { getContent, isEditing } from "@/lib/content";
 import { V3Motion } from "@/components/v3/V3Motion";
 import { Hero } from "@/components/v3/Hero";
 import "@/components/v3/hero.css";
-import { Ask, Integrations, Problem, Why, How } from "@/components/v3/sections-a";
+import { Ask, Integrations, Why, How } from "@/components/v3/sections-a";
 import { Capabilities, YourWay, Calculator, Deployment, Compare } from "@/components/v3/sections-b";
 import { Audiences, Control, Proof, Book, Questions } from "@/components/v3/sections-c";
 
@@ -37,7 +37,6 @@ export default async function Home() {
       <Hero top={home.top} />
       <Integrations s={home.integrations} />
       <Ask s={home.ask} />
-      <Problem s={home.problem} />
       <Why s={home.why} />
       <How s={home.how} />
       <Capabilities s={home.capabilities} />

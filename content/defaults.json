@@ -220,8 +220,7 @@
             "Sage",
             "Zoho"
           ],
-          "more": [],
-          "expand": true
+          "more": true
         },
         {
           "name": "CRM",
@@ -229,8 +228,7 @@
           "tools": [
             "HubSpot"
           ],
-          "more": [],
-          "expand": true
+          "more": true
         },
         {
           "name": "Communication",
@@ -241,8 +239,7 @@
             "Outlook",
             "Granola"
           ],
-          "more": [],
-          "expand": true
+          "more": true
         },
         {
           "name": "Spreadsheets",
@@ -250,15 +247,10 @@
           "tools": [
             "Excel"
           ],
-          "more": [],
-          "expand": false
+          "more": false
         }
       ],
-      "more": "More",
-      "less": "Less",
-      "other": "Using another system?",
-      "otherLink": "Ask us",
-      "otherHref": "/#book"
+      "moreLabel": "More"
     },
     "ask": {
       "eyebrow": "See it think",

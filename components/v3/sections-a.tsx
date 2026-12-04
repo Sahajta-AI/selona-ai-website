@@ -1,6 +1,7 @@
 import type { Content } from "@/lib/content/paths";
 import { Eyebrow, Heading, SectionHead } from "./parts";
-import { AskDemo, IntTools } from "./interactive-a";
+import { AskDemo } from "./interactive-a";
+import { ToolLogo } from "./ToolMark";
 import "./sections-a.css";
 
 type Home = Content["home"];
@@ -8,6 +9,8 @@ type Home = Content["home"];
 // 01 Integrations: a compact band. The heading sits in the left column, its
 // cap height on the table's top rule; each system group is one hairline row
 // on the right, its tools set as quiet monochrome marks or type, one tone.
+// The main systems are named; a quiet "More" pill closes the ERP, CRM and
+// Communication rows to say the list goes on. It is a label, not a control.
 export function Integrations({ s }: { s: Home["integrations"] }) {
   return (
     <section id="integrations" className="v3-section v3-section--tight v3-paper v3-rule-top a-int">
@@ -24,13 +27,18 @@ export function Integrations({ s }: { s: Home["integrations"] }) {
                   <h3 className="a-int-name">{g.name}</h3>
                   <p className="a-int-desc">{g.desc}</p>
                 </div>
-                <IntTools
-                  group={g.name}
-                  tools={g.tools}
-                  more={g.more}
-                  expand={g.expand}
-                  labels={{ more: s.more, less: s.less, other: s.other, otherLink: s.otherLink, otherHref: s.otherHref }}
-                />
+                <ul className="a-int-tools">
+                  {g.tools.map((t, j) => (
+                    <li key={j} className="a-int-tool">
+                      <ToolLogo name={t} height={17} />
+                    </li>
+                  ))}
+                  {g.more ? (
+                    <li className="a-int-tool a-int-etc">
+                      <span className="a-int-etc-pill">{s.moreLabel}</span>
+                    </li>
+                  ) : null}
+                </ul>
               </li>
             ))}
           </ul>

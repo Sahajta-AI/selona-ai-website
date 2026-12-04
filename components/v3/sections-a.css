@@ -135,93 +135,25 @@
   font-weight: 600;
   letter-spacing: -0.02em;
 }
-/* "More" closes the row: a quiet pill on a dashed hairline, so it reads as
-   "there are more" rather than as one more system. The systems it adds come
-   in beside the others in the same tone. */
-.a-int-more {
+/* "More" closes the ERP, CRM and Communication rows: a quiet pill on a
+   hairline, smaller and lighter than the marks, so it reads as "and more"
+   rather than as one more system. It is a label, not a control: no hover,
+   no pointer, nothing to press. */
+.a-int-etc-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 28px;
-  padding: 0 11px 0 9px;
-  border: 1px dashed var(--line-2);
-  border-radius: 999px;
-  background: transparent;
+  min-height: 26px;
+  padding: 0 11px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
   font-family: var(--f-ui);
   font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  color: var(--ink-2);
-  cursor: pointer;
-  transition:
-    border-color 0.2s var(--ease-out),
-    color 0.2s var(--ease-out),
-    background-color 0.2s var(--ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
-  .a-int-more:hover {
-    border-style: solid;
-    border-color: var(--muted);
-    color: var(--ink);
-  }
-}
-.a-int-more:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 2px;
-}
-/* A plus that turns to a minus */
-.a-int-more-icon {
-  position: relative;
-  width: 10px;
-  height: 10px;
-}
-.a-int-more-icon::before,
-.a-int-more-icon::after {
-  content: "";
-  position: absolute;
-  inset: 4.25px 0 auto;
-  height: 1.5px;
-  border-radius: 1px;
-  background: currentColor;
-  transition: transform 0.25s var(--ease-out);
-}
-.a-int-more-icon::after {
-  transform: rotate(90deg);
-}
-.a-int-more[aria-expanded="true"] .a-int-more-icon::after {
-  transform: rotate(0deg);
-}
-@media (max-width: 639px) {
-  .a-int-tool--btn {
-    grid-column: span 1;
-  }
-}
-.a-int-tool--more {
-  animation: aIntIn 0.32s var(--ease-out) backwards;
-  animation-delay: calc(min(var(--j, 0), 8) * 30ms);
-}
-/* The line under an opened row: for anyone whose system isn't shown. It
-   takes a line of its own beneath the marks. */
-.a-int-ask {
-  flex-basis: 100%;
-  margin-top: -4px;
-  font-size: 15px;
-  line-height: 1.5;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
   color: var(--muted);
-  animation: aIntIn 0.32s var(--ease-out) backwards;
-  animation-delay: calc(min(var(--j, 0), 8) * 30ms + 40ms);
-}
-@media (max-width: 639px) {
-  .a-int-ask {
-    grid-column: 1 / -1;
-    margin-top: 2px;
-  }
-}
-@keyframes aIntIn {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 4px, 0);
-  }
+  cursor: default;
+  user-select: none;
 }
 
 /* =========================================================

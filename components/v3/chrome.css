@@ -1,5 +1,5 @@
 /* Site chrome for Homepage 3.0 (every page): the floating header bar, the
-   full-screen menu and the light footer with the giant logo.
+   menu that drops down from it and the light footer with the giant logo.
    One motion curve for state changes, an expo curve for arrivals. */
 
 .v3-chrome {
@@ -60,9 +60,9 @@
   position: fixed;
   top: var(--bar-top);
   left: 0;
-  right: var(--v3-sbw, 0px);
+  right: 0;
   z-index: 60;
-  width: min(calc(var(--wrap) + var(--gutter) * 2), calc(100% - var(--v3-sbw, 0px) - var(--bar-inset) * 2));
+  width: min(calc(var(--wrap) + var(--gutter) * 2), calc(100% - var(--bar-inset) * 2));
   height: var(--bar-h);
   margin-inline: auto;
   /* the logo lines up with the page's content edge at every width */
@@ -273,176 +273,193 @@
   outline-color: var(--sky);
 }
 
-/* ---------- Menu: full-screen panel ---------- */
-.v3-ov {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  overflow: hidden;
-  background: #ffffff;
-  color: var(--ink);
-  font-family: var(--f-ui);
-  visibility: hidden;
-  clip-path: inset(0 0 100% 0);
-  transition:
-    clip-path 0.34s cubic-bezier(0.65, 0, 0.35, 1),
-    visibility 0s linear 0.34s;
+/* Open: the button holds a soft press and its two lines cross */
+.v3-menu-btn[aria-expanded="true"] {
+  background: rgba(12, 20, 36, 0.05);
 }
-.v3-ov[data-open] {
-  visibility: visible;
-  clip-path: inset(0 0 0 0);
-  transition:
-    clip-path 0.64s var(--ease-expo),
-    visibility 0s;
+.v3-header[data-tone="dark"] .v3-menu-btn[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.08);
 }
-/* The white ball from the hero, faint, bleeding in from the lower right */
-.v3-ov-ball {
-  position: absolute;
-  right: -16%;
-  bottom: -18%;
-  width: clamp(720px, 82vw, 1280px);
-  aspect-ratio: 16 / 9;
-  background: url("/brand/selona-ball-white-poster.webp") center / cover no-repeat;
-  opacity: 0.5;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  -webkit-mask-image: radial-gradient(60% 70% at 55% 62%, #000 40%, transparent 100%);
-  mask-image: radial-gradient(60% 70% at 55% 62%, #000 40%, transparent 100%);
-}
-@media (max-width: 767px) {
-  .v3-ov-ball {
-    right: -62%;
-    bottom: -6%;
-    width: 170vw;
-  }
-}
-/* Inside the menu the bar sits exactly where the header's bar is, on white */
-.v3-ov-bar {
-  position: absolute;
-  z-index: 2;
-  border-color: var(--line);
-  background: #ffffff;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-.v3-ov[data-open] .v3-burger::before {
+.v3-menu-btn[aria-expanded="true"] .v3-burger::before {
   transform: rotate(45deg);
 }
-.v3-ov[data-open] .v3-burger::after {
+.v3-menu-btn[aria-expanded="true"] .v3-burger::after {
   transform: rotate(-45deg);
 }
-.v3-ov-scroll {
+
+/* ---------- Menu: a dropdown that hangs from the bar ---------- */
+/* Under the Menu button, its right edge on the bar's; on phones it takes the
+   bar's full width. Same glass, line and radius family as the bar. */
+.v3-dd {
   position: absolute;
-  inset: 0;
-  z-index: 1;
+  top: calc(100% + 9px);
+  right: -1px;
+  width: 312px;
+  max-height: calc(100dvh - var(--bar-top) - var(--bar-h) - 24px);
   overflow-y: auto;
   overscroll-behavior: contain;
+  padding: 8px;
+  border: 1px solid rgba(12, 20, 36, 0.08);
+  border-radius: 24px;
+  /* solid: the hero's large type must not ghost through the menu */
+  background: #ffffff;
+  box-shadow:
+    0 1px 2px rgba(12, 20, 36, 0.04),
+    0 28px 56px -24px rgba(12, 20, 36, 0.3);
+  color: var(--ink);
+  text-align: left;
+  transform-origin: calc(100% - 48px) 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, -6px, 0) scale(0.98);
+  transition:
+    opacity 0.14s ease,
+    transform 0.2s ease,
+    visibility 0s linear 0.2s,
+    background-color 0.4s var(--ease-chrome),
+    border-color 0.4s var(--ease-chrome),
+    color 0.4s var(--ease-chrome);
 }
-.v3-ov-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100%;
-  width: 100%;
-  max-width: calc(var(--wrap) + var(--gutter) * 2);
-  margin-inline: auto;
-  padding: calc(var(--bar-top) + var(--bar-h) + clamp(36px, 9vh, 104px)) var(--gutter) clamp(28px, 6vh, 56px);
+.v3-dd[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.22s var(--ease-chrome),
+    transform 0.46s var(--ease-expo),
+    visibility 0s,
+    background-color 0.4s var(--ease-chrome),
+    border-color 0.4s var(--ease-chrome),
+    color 0.4s var(--ease-chrome);
 }
-.v3-ov-links {
+@media (max-width: 559px) {
+  .v3-dd {
+    left: -1px;
+    width: auto;
+    border-radius: 22px;
+    transform-origin: 50% 0;
+  }
+}
+.v3-dd-links {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  justify-items: start;
-  gap: clamp(0px, 0.8vh, 8px);
+  gap: 2px;
 }
-.v3-ov-link {
-  display: inline-block;
-  padding: 2px 0 6px;
-  font-family: var(--f-display);
-  font-variation-settings: "opsz" 72;
-  font-weight: 400;
-  font-size: clamp(44px, 5.4vw, 72px);
-  line-height: 1.04;
-  letter-spacing: -0.028em;
-  color: var(--ink);
-  text-decoration: none;
-  transition:
-    color 0.35s var(--ease-chrome),
-    transform 0.45s var(--ease-chrome);
-}
-@media (max-width: 419px) {
-  .v3-ov-link {
-    font-size: 38px;
-  }
-}
-/* Point at one link and the others step back */
-.v3-ov-links:has(.v3-ov-link:hover, .v3-ov-link:focus-visible) .v3-ov-link {
-  color: var(--muted);
-}
-.v3-ov-links .v3-ov-link:is(:hover, :focus-visible),
-.v3-ov-links:has(.v3-ov-link:hover, .v3-ov-link:focus-visible) .v3-ov-link:is(:hover, :focus-visible) {
-  color: var(--ink);
-  transform: translateX(8px);
-}
-.v3-ov-foot {
-  margin-top: auto;
-  padding-top: clamp(40px, 8vh, 88px);
+.v3-dd-link {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px 32px;
-}
-.v3-ov-contact {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-.v3-ov-contact a {
-  color: var(--ink);
+  gap: 16px;
+  min-height: 46px;
+  padding: 0 14px 0 16px;
+  border-radius: 16px;
+  color: inherit;
+  font-size: 15.5px;
   font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
   text-decoration: none;
-}
-.v3-ov-cta {
-  flex: none;
+  transition: background-color 0.2s var(--ease-chrome);
 }
 @media (max-width: 559px) {
-  .v3-ov-foot {
-    flex-direction: column;
-    align-items: stretch;
+  .v3-dd-link {
+    min-height: 50px;
+    font-size: 17px;
   }
-  .v3-ov-cta {
+}
+.v3-dd-link:hover,
+.v3-dd-link:focus-visible {
+  background: rgba(12, 20, 36, 0.045);
+}
+.v3-dd-arrow {
+  flex: none;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 0.2s var(--ease-chrome),
+    transform 0.3s var(--ease-chrome);
+}
+.v3-dd-link:hover .v3-dd-arrow,
+.v3-dd-link:focus-visible .v3-dd-arrow {
+  opacity: 0.6;
+  transform: none;
+}
+.v3-dd-foot {
+  display: grid;
+  gap: 14px;
+  margin: 6px 8px 0;
+  padding: 14px 8px 8px;
+  border-top: 1px solid var(--line);
+}
+.v3-dd-contact {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.v3-dd-contact a {
+  color: var(--ink);
+  font-weight: 500;
+}
+/* Phones, where the bar has no room for the full button: it closes the menu */
+.v3-dd .v3-dd-cta {
+  display: none;
+}
+@media (max-width: 479px) {
+  .v3-dd .v3-dd-cta {
+    display: flex;
     width: 100%;
   }
 }
 
-/* Arrival: links settle in one after another; leaving is quicker and plain */
-.v3-ov-links > li,
-.v3-ov-foot {
-  opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  transition:
-    opacity 0.18s ease,
-    transform 0.3s ease;
+/* Over the night bands the menu turns dark with the bar */
+.v3-header[data-tone="dark"] .v3-dd {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgb(22, 31, 50);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 28px 56px -24px rgba(0, 0, 0, 0.6);
+  color: var(--night-text);
 }
-.v3-ov[data-open] .v3-ov-links > li,
-.v3-ov[data-open] .v3-ov-foot {
+.v3-header[data-tone="dark"] .v3-dd-link:hover,
+.v3-header[data-tone="dark"] .v3-dd-link:focus-visible {
+  background: rgba(255, 255, 255, 0.07);
+}
+.v3-header[data-tone="dark"] .v3-dd-foot {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+.v3-header[data-tone="dark"] .v3-dd-contact {
+  color: var(--night-muted);
+}
+.v3-header[data-tone="dark"] .v3-dd-contact a {
+  color: var(--night-text);
+}
+.v3-header[data-tone="dark"] .v3-dd-cta {
+  --bg: #ffffff;
+  --fg: var(--ink);
+}
+.v3-header[data-tone="dark"] .v3-dd-cta:hover {
+  --bg: var(--tint);
+}
+
+/* Arrival: the rows settle a beat after the panel; leaving is plain */
+.v3-dd-links > li,
+.v3-dd-foot {
+  opacity: 0;
+  transform: translate3d(0, -4px, 0);
+  transition:
+    opacity 0.12s ease,
+    transform 0.2s ease;
+}
+.v3-dd[data-open] .v3-dd-links > li,
+.v3-dd[data-open] .v3-dd-foot {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.6s var(--ease-expo) calc(120ms + min(var(--i, 0), 3) * 40ms),
-    transform 0.9s var(--ease-expo) calc(120ms + min(var(--i, 0), 3) * 40ms);
-}
-
-/* Page behind the open menu holds still */
-html.v3-menu-open,
-html.v3-menu-open body {
-  overflow: hidden;
-}
-html.v3-menu-open body {
-  padding-right: var(--v3-sbw, 0px);
+    opacity 0.3s var(--ease-chrome) calc(50ms + var(--i, 0) * 22ms),
+    transform 0.5s var(--ease-expo) calc(50ms + var(--i, 0) * 22ms);
 }
 
 /* ---------- Underline that draws in from the left (chrome links) ---------- */
@@ -648,46 +665,45 @@ html.v3-menu-open body {
 .v3-footer-base p {
   margin: 0;
 }
-.v3-footer :focus-visible,
-.v3-ov :focus-visible {
+.v3-footer :focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
   border-radius: 4px;
 }
-.v3-footer .v3-footer-email:focus-visible,
-.v3-ov .v3-ov-link:focus-visible {
+.v3-footer .v3-footer-email:focus-visible {
   outline-offset: 6px;
 }
-.v3-ov .v3-btn:focus-visible,
-.v3-ov .v3-menu-btn:focus-visible,
 .v3-bar :focus-visible {
   border-radius: 999px;
 }
 .v3-bar .v3-bar-logo:focus-visible {
   border-radius: 6px;
 }
+.v3-bar .v3-dd-link:focus-visible {
+  outline-offset: -2px;
+  border-radius: 16px;
+}
+.v3-bar .v3-dd-contact a:focus-visible {
+  outline-offset: 3px;
+  border-radius: 4px;
+}
 
 /* ---------- Reduced motion: everything arrives complete ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .v3-ov,
-  .v3-ov[data-open],
-  .v3-ov *,
   .v3-bar,
   .v3-bar *,
   .v3-bar *::before,
   .v3-bar *::after,
-  .v3-ov *::before,
-  .v3-ov *::after,
   .v3-skip,
   .v3-uline {
     transition: none !important;
   }
-  .v3-ov-links > li,
-  .v3-ov-foot {
-    opacity: 1;
+  .v3-dd,
+  .v3-dd-links > li,
+  .v3-dd-foot {
     transform: none;
   }
-  .v3-ov-links .v3-ov-link:is(:hover, :focus-visible) {
+  .v3-dd-link:is(:hover, :focus-visible) .v3-dd-arrow {
     transform: none;
   }
 }

@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import type { Content } from "@/lib/content/paths";
-import { MenuOverlay } from "./MenuOverlay";
 import "./chrome.css";
 
 // Labels the header needs beyond the link list. Until they exist in
@@ -17,8 +16,9 @@ const DARK_BANDS = ".v3-night, .bg-ink-deep, [data-header-tone='dark']";
 const LOGO_ON_DARK = "/brand/selona-logo-light.svg";
 
 // A floating pill bar: logo, the walkthrough button (a compact "Book" pill on
-// phones) and a Menu button that opens the full-screen menu. No inline links
-// at any width; it never hides on scroll.
+// phones) and a Menu button that drops the section links down from the bar
+// (Rahul, 4 Dec: a dropdown, not a page of links). No inline links at any
+// width; it never hides on scroll.
 export function Header({
   header,
   brand,
@@ -30,7 +30,6 @@ export function Header({
 }) {
   const text = header as HeaderContent;
   const menuLabel = text.menu ?? "Menu";
-  const closeLabel = text.close ?? "Close";
   const skipLabel = text.skip ?? "Skip to content";
 
   const [open, setOpen] = useState(false);
@@ -40,7 +39,7 @@ export function Header({
   const banner = useRef<HTMLElement | null>(null);
   const bar = useRef<HTMLDivElement | null>(null);
   const menuButton = useRef<HTMLButtonElement | null>(null);
-  const close = useCallback(() => setOpen(false), []);
+  const panel = useRef<HTMLDivElement | null>(null);
 
   // Watch a one-pixel line through the middle of the bar: when a dark band
   // crosses it, the bar switches to its dark glass.
@@ -81,23 +80,43 @@ export function Header({
     };
   }, []);
 
-  // While the menu is open: the page behind can't scroll or take focus.
-  // On close, focus goes back to the Menu button.
+  // While the menu is open it closes on Escape (focus back on the Menu
+  // button), on a press anywhere outside the bar, and when focus moves out of
+  // the bar. The page behind stays live: it can scroll and take clicks.
+  // Arrow keys step through the links.
   useEffect(() => {
     if (!open) return;
-    const html = document.documentElement;
-    html.style.setProperty("--v3-sbw", `${Math.max(0, window.innerWidth - html.clientWidth)}px`);
-    html.classList.add("v3-menu-open");
-    const behind = [skip.current, banner.current, document.querySelector("main"), document.querySelector(".v3-footer")].filter(
-      (n): n is HTMLElement => n instanceof HTMLElement,
-    );
-    behind.forEach((n) => n.setAttribute("inert", ""));
-    const button = menuButton.current;
+    const el = bar.current;
+    const links = () => Array.from(panel.current?.querySelectorAll<HTMLElement>(".v3-dd-link") ?? []);
+    const onDown = (e: PointerEvent) => {
+      if (el && e.target instanceof Node && !el.contains(e.target)) setOpen(false);
+    };
+    const onFocus = (e: FocusEvent) => {
+      if (el && e.target instanceof Node && !el.contains(e.target)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false);
+        menuButton.current?.focus({ preventScroll: true });
+        return;
+      }
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      const items = links();
+      if (!items.length) return;
+      const at = items.indexOf(document.activeElement as HTMLElement);
+      if (at < 0 && document.activeElement !== menuButton.current) return;
+      e.preventDefault();
+      const next = e.key === "ArrowDown" ? (at + 1) % items.length : at <= 0 ? items.length - 1 : at - 1;
+      items[next].focus();
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("focusin", onFocus);
+    document.addEventListener("keydown", onKey);
     return () => {
-      behind.forEach((n) => n.removeAttribute("inert"));
-      html.classList.remove("v3-menu-open");
-      html.style.removeProperty("--v3-sbw");
-      button?.focus({ preventScroll: true });
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("focusin", onFocus);
+      document.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -127,28 +146,45 @@ export function Header({
               ref={menuButton}
               type="button"
               className="v3-menu-btn"
-              aria-haspopup="dialog"
               aria-expanded={open}
               aria-controls={menuId}
-              onClick={() => setOpen(true)}
+              onClick={() => setOpen((v) => !v)}
             >
               <span className="v3-menu-word">{menuLabel}</span>
               <span className="v3-burger" aria-hidden="true" />
             </button>
           </div>
+          {/* The menu hangs from the bar: under the Menu button on wider
+              screens, the bar's full width on phones. */}
+          <div ref={panel} id={menuId} className="v3-dd" data-open={open ? "" : undefined} inert={!open}>
+            <nav aria-label={menuLabel}>
+              <ul className="v3-dd-links">
+                {header.links.map((l, i) => (
+                  <li key={i} style={{ "--i": i } as CSSProperties}>
+                    <a className="v3-dd-link" href={l.href} onClick={() => setOpen(false)}>
+                      {l.label}
+                      <svg className="v3-dd-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
+                        <path d="M1.5 7h10.5M8 3l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div className="v3-dd-foot" style={{ "--i": header.links.length } as CSSProperties}>
+                <p className="v3-dd-contact">
+                  <span>{contact.enquiriesLabel}</span>{" "}
+                  <a className="v3-uline" href={`mailto:${contact.email}`}>
+                    {contact.email}
+                  </a>
+                </p>
+                <a className="v3-btn v3-dd-cta" href={header.cta.href} onClick={() => setOpen(false)}>
+                  {header.cta.label}
+                </a>
+              </div>
+            </nav>
+          </div>
         </div>
       </header>
-      <MenuOverlay
-        id={menuId}
-        open={open}
-        onClose={close}
-        links={header.links}
-        cta={header.cta}
-        brand={brand}
-        contact={contact}
-        menuLabel={menuLabel}
-        closeLabel={closeLabel}
-      />
     </>
   );
 }

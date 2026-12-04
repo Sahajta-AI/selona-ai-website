@@ -18,11 +18,9 @@ export function V3Motion() {
     const cleanups: (() => void)[] = [];
 
     // The page's width without a classic scrollbar, for the squared paper's
-    // squares (--cell in v3.css). Held while the menu locks the scroll.
+    // squares (--cell in v3.css).
     const html = document.documentElement;
-    const setWidth = () => {
-      if (!html.classList.contains("v3-menu-open")) html.style.setProperty("--v3-vw", `${html.clientWidth}px`);
-    };
+    const setWidth = () => html.style.setProperty("--v3-vw", `${html.clientWidth}px`);
     setWidth();
     const ro = new ResizeObserver(setWidth);
     ro.observe(html);
@@ -197,8 +195,7 @@ export function V3Motion() {
       showNow(section);
       section.querySelectorAll<HTMLVideoElement>("video[data-ambient]").forEach((v) => (v.preload = "auto"));
       if (url.hash !== window.location.hash) history.pushState(null, "", url.hash);
-      // A link inside the open menu closes it first; start once the page
-      // behind it can scroll again.
+      // A link in the menu closes it in the same click; start on the next frame.
       requestAnimationFrame(() => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         const ms = travel(Math.max(0, Math.min(max, target.getBoundingClientRect().top + window.scrollY)));

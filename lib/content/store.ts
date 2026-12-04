@@ -7,7 +7,12 @@ import path from "path";
 // that the newest file of a folder sorts first: list(limit 1) = latest.
 // Preview and production keep their files apart under their own prefix.
 export const contentEnv = process.env.CONTENT_ENV || process.env.VERCEL_ENV || "development";
-const prefix = `selona-content/${contentEnv}/`;
+// Homepage 3.0 starts a fresh store. Versions published for the earlier site
+// are whole copies of that site's words; merged over the v3 defaults they
+// would put the old wording back wherever a key kept its name. They stay in
+// the store, untouched, under selona-content/<env>/ if they are ever needed.
+const GENERATION = "v3";
+const prefix = `selona-content/${GENERATION}/${contentEnv}/`;
 // Blob auth: Vercel's short-lived OIDC identity + BLOB_STORE_ID (no long-lived secret), or a read-write token.
 const useBlob = Boolean(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN);
 // shortcut: local disk store for development and local tests only; Vercel always uses Blob

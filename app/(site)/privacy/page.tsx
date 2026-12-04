@@ -1,45 +1,40 @@
 import type { Metadata } from "next";
 import { getContent } from "@/lib/content";
+import { Eyebrow } from "@/components/v3/parts";
+import "@/components/v3/legal.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return (await getContent()).privacy.meta;
+  return { ...(await getContent()).privacy.meta, alternates: { canonical: "/privacy" } };
 }
 
+// The privacy policy, set in the homepage's type: a reading column on white.
 export default async function PrivacyPage() {
   const t = (await getContent()).privacy;
   return (
-    <section className="gutter pb-24">
-      <div className="mx-auto max-w-3xl pt-36 md:pt-44">
-        <p className="type-eyebrow mb-4 text-action">{t.eyebrow}</p>
-        <h1 className="type-display mb-3">{t.heading}</h1>
-        <p className="type-body mb-10 text-body-60">{t.updated}</p>
-        <p className="type-lead mb-12 text-body-60">{t.intro}</p>
-
-        <div className="flex flex-col gap-10">
+    <div className="v3">
+      <article className="v3-legal">
+        <div className="v3-legal-col">
+          <Eyebrow>{t.eyebrow}</Eyebrow>
+          <h1 className="v3-h2 v3-legal-h">{t.heading}</h1>
+          <p className="v3-legal-date">{t.updated}</p>
+          <p className="v3-lead v3-legal-intro">{t.intro}</p>
           {t.sections.map((section, si) => (
-            <section key={si} className="border-t border-line pt-8">
-              <h2 className="type-h3 mb-3 text-ink-deep">{section.heading}</h2>
+            <section key={si} className="v3-legal-part">
+              <h2 className="v3-legal-sub">{section.heading}</h2>
               {section.paragraphs.map((paragraph, pi) => (
-                <p
-                  key={pi}
-                  className="type-body mb-3 text-body-60"
-                >
-                  {paragraph}
-                </p>
+                <p key={pi}>{paragraph}</p>
               ))}
-              {section.list.length > 0 && (
-                <ul className="mt-4 list-disc space-y-2 pl-6">
+              {section.list.length > 0 ? (
+                <ul>
                   {section.list.map((item, li) => (
-                    <li key={li} className="type-body text-body-60">
-                      {item}
-                    </li>
+                    <li key={li}>{item}</li>
                   ))}
                 </ul>
-              )}
+              ) : null}
             </section>
           ))}
         </div>
-      </div>
-    </section>
+      </article>
+    </div>
   );
 }

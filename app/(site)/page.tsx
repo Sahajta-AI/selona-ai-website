@@ -10,7 +10,22 @@ import { Audiences, Control, Proof, Book, Questions } from "@/components/v3/sect
 // Own title and description under new keys, so an older saved site title can't replace them.
 export async function generateMetadata(): Promise<Metadata> {
   const { meta } = (await getContent()).home;
-  return { title: { absolute: meta.title }, description: meta.description };
+  return {
+    title: { absolute: meta.title },
+    description: meta.description,
+    alternates: { canonical: "/" },
+    // Setting openGraph here replaces the inherited image, so it is named again
+    openGraph: {
+      type: "website",
+      siteName: "Selona",
+      locale: "en_GB",
+      url: "/",
+      title: meta.title,
+      description: meta.description,
+      images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Selona: Close the books faster. With far less manual work." }],
+    },
+    twitter: { card: "summary_large_image", title: meta.title, description: meta.description, images: ["/twitter-image.jpg"] },
+  };
 }
 
 // The questions section as FAQ structured data, for search and answer engines.

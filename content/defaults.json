@@ -1233,99 +1233,91 @@
   "privacy": {
     "meta": {
       "title": "Privacy Policy",
-      "description": "How Selona handles website, enquiry, and pilot information."
+      "description": "How Selona handles information from this website, walkthrough requests and pilot discussions."
     },
     "eyebrow": "PRIVACY",
     "heading": "Privacy Policy",
-    "updated": "Last updated: July 5, 2026",
-    "intro": "This policy explains how Selona handles information collected through this website, walkthrough requests, calendar bookings, and ThinkAIWork pilot discussions.",
+    "updated": "Last updated: 4 December 2026",
+    "intro": "This policy explains how Selona handles information collected through this website, walkthrough requests and pilot discussions.",
     "sections": [
       {
         "heading": "Information we collect",
         "paragraphs": [
-          "We collect information you choose to provide when you contact Selona, request a walkthrough, ask for security review materials, or discuss a ThinkAIWork pilot."
+          "We collect the information you choose to give us when you request a walkthrough, email us or discuss a Selona pilot."
         ],
         "list": [
-          "Contact details such as name, work email, company, role, and message content.",
-          "Workflow information you provide, such as the first finance workflow you want to automate.",
-          "Calendar booking details if you use the meeting link on this website.",
-          "Technical information normally sent by a browser, such as IP address, device type, browser type, referring page, and pages visited."
+          "Walkthrough requests: your name, work email, role and main ERP.",
+          "Emails you send us, and anything you include in them.",
+          "Technical information a browser normally sends, such as IP address, device and browser type, kept in our hosting provider's server logs."
         ]
       },
       {
-        "heading": "Contact forms and email",
+        "heading": "Walkthrough requests",
         "paragraphs": [
-          "The contact form on this website opens a prefilled email to Selona rather than submitting to a hidden form backend. If you send that email, your email provider and our email provider will process the message in the normal course of delivery.",
-          "We use contact information to respond to enquiries, arrange walkthroughs, assess pilot fit, and keep a record of business conversations."
+          "When you send the walkthrough form, your details are saved securely with our hosting provider and emailed to info@selona.ai through our email delivery provider. We use them to reply and arrange your walkthrough.",
+          "To stop automated abuse, we keep a one-way hash of your IP address for about an hour to limit how many requests one address can send. The hash cannot be turned back into your IP address."
         ],
         "list": []
       },
       {
-        "heading": "Calendar booking provider",
+        "heading": "Cookies and analytics",
         "paragraphs": [
-          "This website links to a HubSpot Meetings booking page. If you use that link, HubSpot may process the information you provide to schedule the meeting and operate the booking flow. HubSpot’s own privacy terms apply to that booking experience."
-        ],
-        "list": []
-      },
-      {
-        "heading": "Website analytics and cookies",
-        "paragraphs": [
-          "At the time this policy was last updated, this website does not include a dedicated analytics script such as Google Analytics, Plausible, PostHog, or Segment.",
-          "Hosting, browser, and security infrastructure may still generate basic server logs or technical records. If we add analytics or cookie-based tracking later, we will update this policy to describe it."
+          "This website does not use advertising or analytics cookies, and it does not include analytics scripts such as Google Analytics.",
+          "If you choose to pause the site's motion, that choice is remembered in your own browser and is not sent to us. If we add analytics later, we will update this policy first."
         ],
         "list": []
       },
       {
         "heading": "Product and pilot data",
         "paragraphs": [
-          "During a ThinkAIWork pilot, teams may choose to provide source files, company context, workflow requirements, output templates, and review preferences. The handling of pilot or deployment data is governed by the pilot scope, commercial terms, and security review materials agreed with the customer.",
-          "Do not send confidential product or pilot materials through the website contact form unless you are comfortable sending them by email."
+          "During a Selona pilot, teams may share ledgers, source files, company context and review preferences. How that data is handled is set out in the pilot scope, commercial terms and security materials agreed with each customer.",
+          "Please do not send confidential financial data through the website form."
         ],
         "list": []
       },
       {
         "heading": "How we use information",
         "paragraphs": [
-          "We use information to respond to enquiries, arrange walkthroughs, evaluate pilot fit, provide requested security or deployment materials, improve the website, and administer business relationships.",
-          "We do not sell personal information. We may share information with service providers who help us operate email, scheduling, hosting, and business systems, or where required by law."
+          "We use information to answer enquiries, arrange walkthroughs, assess pilot fit, share requested security or deployment materials, run and improve the website, and manage business relationships.",
+          "We do not sell personal information. We share it only with service providers that help us run hosting, storage, email and business systems, or where the law requires it."
         ],
         "list": []
       },
       {
         "heading": "Retention and deletion",
         "paragraphs": [
-          "We keep enquiry and business-contact information for as long as needed to manage the relationship, respond to the request, maintain business records, or comply with legal obligations.",
-          "You can ask us to update, export, or delete personal information by contacting info@selona.ai. We may need to retain limited records where required for legal, accounting, security, or legitimate business purposes."
+          "We keep enquiry and business contact information for as long as we need it to manage the relationship, answer the request, keep business records or meet legal obligations.",
+          "You can ask us to update, export or delete your personal information by emailing info@selona.ai. We may keep limited records where the law or our accounting, security or legitimate business needs require it."
         ],
         "list": []
       },
       {
         "heading": "UK and EU privacy rights",
         "paragraphs": [
-          "Where UK GDPR or EU GDPR applies, you may have rights to access, correct, delete, restrict, object to processing, and request portability of your personal data. You may also have the right to complain to your local supervisory authority.",
-          "Where we rely on legitimate interests, those interests include responding to business enquiries, operating and improving the website, arranging pilots, and maintaining appropriate business records."
+          "Where UK GDPR or EU GDPR applies, you may have the right to access, correct, delete or restrict the processing of your personal data, to object to processing, and to ask for a portable copy. You may also complain to your local supervisory authority; in the UK this is the Information Commissioner's Office.",
+          "Where we rely on legitimate interests, those interests are answering business enquiries, running and improving the website, arranging pilots and keeping proper business records."
         ],
         "list": []
       },
       {
         "heading": "Security",
         "paragraphs": [
-          "We take reasonable steps to protect information we handle. No website, email flow, or internet transmission can be guaranteed to be completely secure.",
-          "Security review materials for ThinkAIWork pilots or deployments are available during qualified discussions."
+          "We take reasonable steps to protect the information we hold. No website, email or internet transmission can be guaranteed to be completely secure.",
+          "Security materials for Selona pilots and deployments are available on request."
         ],
         "list": []
       },
       {
         "heading": "Changes to this policy",
         "paragraphs": [
-          "We may update this policy as Selona, ThinkAIWork, or our website operations evolve. The updated date below will show when the policy was last changed."
+          "We may update this policy as Selona and this website change. The date at the top shows when it last changed."
         ],
         "list": []
       },
       {
         "heading": "Contact",
         "paragraphs": [
-          "For privacy questions, data requests, or deletion requests, contact info@selona.ai."
+          "For privacy questions, data requests or deletion requests, email info@selona.ai."
         ],
         "list": []
       }
@@ -1366,6 +1358,6 @@
     "heading": "This page seems to have automated itself away.",
     "body": "The page you are looking for does not exist or has moved.",
     "home": "Back to home",
-    "contact": "Contact Us"
+    "contact": "Book a walkthrough"
   }
 }

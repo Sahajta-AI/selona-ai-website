@@ -50,6 +50,9 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL("https://selona.ai"),
     title: { default: meta.title, template: meta.titleTemplate },
     description: meta.description,
+    // Link previews (WhatsApp, LinkedIn, Slack, X); the image is app/opengraph-image.png
+    openGraph: { type: "website", siteName: "Selona", locale: "en_GB" },
+    twitter: { card: "summary_large_image" },
     // which content version this page shows (the editor waits for it after Publish)
     other: { "content-version": await getContentVersion() },
   };

@@ -151,18 +151,22 @@ export function IntTools({
   group,
   tools,
   more,
-  moreLabel,
-  lessLabel,
+  expand,
+  labels,
 }: {
   group: string;
   tools: string[];
   more: string[];
-  moreLabel: string;
-  lessLabel: string;
+  expand: boolean;
+  labels: { more: string; less: string; other: string; otherLink: string; otherHref: string };
 }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const extra = more.filter((t) => t.trim());
+  // A group shows "More" when it is marked expandable or has extra systems.
+  // Opening it lists the extra systems, if any, then one line that sends
+  // anyone on a system not shown to the walkthrough form.
+  const hasMore = expand || extra.length > 0;
   return (
     <ul className="a-int-tools" id={id}>
       {tools.map((t, j) => (
@@ -177,13 +181,21 @@ export function IntTools({
             </li>
           ))
         : null}
-      {extra.length ? (
+      {hasMore ? (
         <li className="a-int-tool a-int-tool--btn">
           <button type="button" className="a-int-more" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
             <span className="a-int-more-icon" aria-hidden="true" />
-            {open ? lessLabel : moreLabel}
+            {open ? labels.less : labels.more}
             <span className="v3-sr"> {group}</span>
           </button>
+        </li>
+      ) : null}
+      {open && labels.other ? (
+        <li className="a-int-ask" style={{ ["--j" as string]: extra.length }}>
+          {labels.other}{" "}
+          <a className="v3-link" href={labels.otherHref}>
+            {labels.otherLink}
+          </a>
         </li>
       ) : null}
     </ul>

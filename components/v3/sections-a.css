@@ -98,12 +98,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 32px;
-}
-@media (min-width: 1280px) {
-  .a-int-tools {
-    column-gap: 40px;
-  }
+  /* 28px keeps Communication's four marks and its "More" on one line from
+     1180px up, with room to spare */
+  gap: 16px 28px;
 }
 /* Phones: the marks fall into three even columns, a small matrix */
 @media (max-width: 639px) {
@@ -144,16 +141,16 @@
 .a-int-more {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 30px;
-  padding: 0 13px 0 11px;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 11px 0 9px;
   border: 1px dashed var(--line-2);
   border-radius: 999px;
   background: transparent;
   font-family: var(--f-ui);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
   color: var(--ink-2);
   cursor: pointer;
   transition:
@@ -202,6 +199,23 @@
 .a-int-tool--more {
   animation: aIntIn 0.32s var(--ease-out) backwards;
   animation-delay: calc(min(var(--j, 0), 8) * 30ms);
+}
+/* The line under an opened row: for anyone whose system isn't shown. It
+   takes a line of its own beneath the marks. */
+.a-int-ask {
+  flex-basis: 100%;
+  margin-top: -4px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+  animation: aIntIn 0.32s var(--ease-out) backwards;
+  animation-delay: calc(min(var(--j, 0), 8) * 30ms + 40ms);
+}
+@media (max-width: 639px) {
+  .a-int-ask {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+  }
 }
 @keyframes aIntIn {
   from {

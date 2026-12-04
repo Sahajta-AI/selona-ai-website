@@ -24,7 +24,13 @@ export function Integrations({ s }: { s: Home["integrations"] }) {
                   <h3 className="a-int-name">{g.name}</h3>
                   <p className="a-int-desc">{g.desc}</p>
                 </div>
-                <IntTools group={g.name} tools={g.tools} more={g.more} moreLabel={s.more} lessLabel={s.less} />
+                <IntTools
+                  group={g.name}
+                  tools={g.tools}
+                  more={g.more}
+                  expand={g.expand}
+                  labels={{ more: s.more, less: s.less, other: s.other, otherLink: s.otherLink, otherHref: s.otherHref }}
+                />
               </li>
             ))}
           </ul>

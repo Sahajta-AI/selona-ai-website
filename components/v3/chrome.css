@@ -665,6 +665,20 @@
 .v3-footer-base p {
   margin: 0;
 }
+/* the company's address follows the copyright, after a quiet dot; on narrow
+   screens it drops to its own line instead */
+.v3-footer-addr::before {
+  content: "·";
+  margin: 0 0.6em;
+}
+@media (max-width: 559px) {
+  .v3-footer-addr {
+    display: block;
+  }
+  .v3-footer-addr::before {
+    content: none;
+  }
+}
 .v3-footer :focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;

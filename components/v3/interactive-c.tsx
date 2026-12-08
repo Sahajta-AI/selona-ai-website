@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import type { Content } from "@/lib/content/paths";
 
 // Per-field messages are read when the content has them (nameError, emailError);
@@ -32,8 +32,9 @@ function ErrorLine({ id, children }: { id: string; children: string }) {
 // while someone is still typing: fields are checked on submit, and after that
 // first try each one clears as soon as it is fixed. Each message sits under the
 // field it is about, and sending, failure and success are announced politely.
-// One quiet line under the button says what the details are used for.
-export function BookForm({ form, email, note }: { form: Form; email: string; note?: string }) {
+// One quiet line under the button says what the details are used for, and
+// links the privacy policy and terms.
+export function BookForm({ form, email, note }: { form: Form; email: string; note?: ReactNode }) {
   const [status, setStatus] = useState<Status>("idle");
   const [bad, setBad] = useState<Bad>({ name: false, email: false });
   // The thank-you panel keeps the form's height, so nothing below it jumps.

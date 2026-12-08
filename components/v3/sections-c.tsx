@@ -187,10 +187,35 @@ export function Book({ s }: { s: Home["book"] }) {
               <span className="c-textlink-label">{s.email}</span>
             </a>
           </p>
+          {/* The calendar link waits for its URL; until then the line is left out. */}
+          {s.calendar.href ? (
+            <p className="c-book-mail c-book-cal">
+              {s.calendar.lead}{" "}
+              <a href={s.calendar.href} target="_blank" rel="noopener noreferrer" className="c-textlink c-book-mail-link">
+                <span className="c-textlink-label">{s.calendar.label}</span>
+              </a>
+            </p>
+          ) : null}
         </div>
         <div className="c-book-side">
           <div className="c-book-card">
-            <BookForm form={s.form} email={s.email} note={s.privacyLine} />
+            <BookForm
+              form={s.form}
+              email={s.email}
+              note={
+                <>
+                  {s.privacyLine} {s.legalLead}{" "}
+                  <a href={s.privacyLink.href} className="c-form-note-link">
+                    {s.privacyLink.label}
+                  </a>{" "}
+                  {s.legalJoin}{" "}
+                  <a href={s.termsLink.href} className="c-form-note-link">
+                    {s.termsLink.label}
+                  </a>
+                  .
+                </>
+              }
+            />
           </div>
         </div>
         <div className="c-book-stage">

@@ -48,7 +48,7 @@
       "skip": "Skip to content"
     },
     "siteFooter": {
-      "tagline": "Privacy-first AI for the month-end and quarter-end close. London.",
+      "tagline": "Privacy-first AI agents for the month-end and quarter-end close.",
       "columns": [
         {
           "title": "Product",
@@ -84,13 +84,34 @@
           "title": "Company",
           "links": [
             {
+              "label": "About",
+              "href": ""
+            },
+            {
+              "label": "Insights",
+              "href": ""
+            },
+            {
+              "label": "LinkedIn",
+              "href": ""
+            },
+            {
               "label": "Contact",
               "href": "/#book"
+            },
+            {
+              "label": "Privacy",
+              "href": "/privacy"
+            },
+            {
+              "label": "Terms",
+              "href": "/terms"
             }
           ]
         }
       ],
-      "copyright": "© 2026 Selona"
+      "copyright": "© 2026 Selona Ltd",
+      "address": "1 Fore Street Avenue, London EC2Y 9DT"
     },
     "cta": {
       "eyebrow": "SEE THE CONTROL LAYER",
@@ -140,7 +161,7 @@
       "description": "Selona runs your month-end and quarter-end close on your ERP and Excel. It learns your rules, handles the routine matching and brings only genuine breaks to a person. Run it in the cloud or on-premises."
     },
     "top": {
-      "eyebrow": "Privacy-first AI for the month-end and quarter-end close",
+      "eyebrow": "Privacy-first AI agents for the month-end and quarter-end close",
       "headline": "Close the books faster.",
       "headlineAccent": "With far less manual work.",
       "sub": "Selona runs your close on your ERP and Excel. It learns your rules, handles the routine matching and brings only genuine breaks to a person. Run it in the cloud or on-premises, inside your own network.",
@@ -255,7 +276,7 @@
     "ask": {
       "eyebrow": "See it think",
       "heading": "Ask in plain English.",
-      "headingAccent": "Get work your auditor accepts.",
+      "headingAccent": "Get work your auditor can trace.",
       "answerLabel": "Selona’s answer",
       "items": [
         {
@@ -359,7 +380,7 @@
           "foot": "Ready to send to your auditor as one file"
         },
         {
-          "q": "Turn the close into this quarter’s board pack.",
+          "q": "Turn November’s close into the board pack.",
           "title": "November board pack drafted, with commentary.",
           "rows": [
             {
@@ -840,7 +861,7 @@
       "soonerLabel": "days sooner to final numbers",
       "soonerLabelOne": "day sooner to final numbers",
       "cta": {
-        "label": "See it on our books",
+        "label": "See it on your books",
         "href": "/#book"
       },
       "note": "A simple estimate: (days today − target days) × people × 12. It is not a Selona result; your outcome depends on your close."
@@ -1047,6 +1068,21 @@
       "emailLead": "Prefer email? Write to",
       "email": "info@selona.ai",
       "privacyLine": "We use these details only to arrange your walkthrough.",
+      "legalLead": "See our",
+      "legalJoin": "and",
+      "privacyLink": {
+        "label": "Privacy Policy",
+        "href": "/privacy"
+      },
+      "termsLink": {
+        "label": "Terms",
+        "href": "/terms"
+      },
+      "calendar": {
+        "lead": "Prefer to pick a time?",
+        "label": "Choose a slot in our calendar",
+        "href": ""
+      },
       "form": {
         "name": "Name",
         "email": "Work email",
@@ -1233,13 +1269,21 @@
   "privacy": {
     "meta": {
       "title": "Privacy Policy",
-      "description": "How Selona handles information from this website, walkthrough requests and pilot discussions."
+      "description": "How Selona Ltd handles personal information from this website and walkthrough requests, under UK GDPR."
     },
     "eyebrow": "PRIVACY",
     "heading": "Privacy Policy",
-    "updated": "Last updated: 4 December 2026",
-    "intro": "This policy explains how Selona handles information collected through this website, walkthrough requests and pilot discussions.",
+    "updated": "Last updated: 8 December 2026",
+    "intro": "This policy explains how Selona Ltd collects and uses personal information through this website, walkthrough requests and pilot discussions, and the rights you have under UK data protection law.",
     "sections": [
+      {
+        "heading": "Who we are",
+        "paragraphs": [
+          "Selona Ltd (“Selona”, “we”, “us”) is the controller of the personal information described in this policy. Our address is 1 Fore Street Avenue, London EC2Y 9DT, United Kingdom.",
+          "For anything about this policy or your information, email info@selona.ai."
+        ],
+        "list": []
+      },
       {
         "heading": "Information we collect",
         "paragraphs": [
@@ -1260,6 +1304,17 @@
         "list": []
       },
       {
+        "heading": "Our lawful bases",
+        "paragraphs": [
+          "Under UK GDPR we rely on these lawful bases:"
+        ],
+        "list": [
+          "Legitimate interests: answering business enquiries, arranging walkthroughs and pilots, keeping the website secure and working, and keeping proper business records.",
+          "Contract: where we are taking steps, at your request, towards an agreement with you or your organisation.",
+          "Legal obligation: where the law requires us to keep or share information."
+        ]
+      },
+      {
         "heading": "Cookies and analytics",
         "paragraphs": [
           "This website does not use advertising or analytics cookies, and it does not include analytics scripts such as Google Analytics.",
@@ -1270,40 +1325,50 @@
       {
         "heading": "Product and pilot data",
         "paragraphs": [
-          "During a Selona pilot, teams may share ledgers, source files, company context and review preferences. How that data is handled is set out in the pilot scope, commercial terms and security materials agreed with each customer.",
+          "During a Selona pilot, teams may share ledgers, source files, company context and review preferences. How that data is handled is set out in the pilot scope, commercial terms and data processing terms agreed with each customer, not in this policy.",
           "Please do not send confidential financial data through the website form."
         ],
         "list": []
       },
       {
-        "heading": "How we use information",
+        "heading": "Who we share it with",
         "paragraphs": [
-          "We use information to answer enquiries, arrange walkthroughs, assess pilot fit, share requested security or deployment materials, run and improve the website, and manage business relationships.",
-          "We do not sell personal information. We share it only with service providers that help us run hosting, storage, email and business systems, or where the law requires it."
+          "We do not sell personal information. We share it only with service providers that help us run this website and our business, under contracts that require them to protect it, or where the law requires it. These include:"
+        ],
+        "list": [
+          "Vercel, which hosts this website and stores walkthrough requests.",
+          "Resend, which delivers walkthrough requests to our inbox.",
+          "Our email and business software providers."
+        ]
+      },
+      {
+        "heading": "International transfers",
+        "paragraphs": [
+          "Some of these providers process information outside the UK, including in the United States. Where they do, we rely on safeguards recognised under UK data protection law, such as the UK International Data Transfer Addendum or the UK Extension to the EU-US Data Privacy Framework."
         ],
         "list": []
       },
       {
-        "heading": "Retention and deletion",
+        "heading": "How long we keep it",
         "paragraphs": [
           "We keep enquiry and business contact information for as long as we need it to manage the relationship, answer the request, keep business records or meet legal obligations.",
-          "You can ask us to update, export or delete your personal information by emailing info@selona.ai. We may keep limited records where the law or our accounting, security or legitimate business needs require it."
+          "You can ask us to update, export or delete your personal information at any time by emailing info@selona.ai."
         ],
         "list": []
       },
       {
-        "heading": "UK and EU privacy rights",
+        "heading": "Your rights",
         "paragraphs": [
-          "Where UK GDPR or EU GDPR applies, you may have the right to access, correct, delete or restrict the processing of your personal data, to object to processing, and to ask for a portable copy. You may also complain to your local supervisory authority; in the UK this is the Information Commissioner's Office.",
-          "Where we rely on legitimate interests, those interests are answering business enquiries, running and improving the website, arranging pilots and keeping proper business records."
+          "Under UK GDPR you have the right to access your personal information, to have it corrected or deleted, to restrict or object to how we use it, and to receive a portable copy. Where we rely on legitimate interests, you can object at any time.",
+          "To use any of these rights, email info@selona.ai. We will reply within one month.",
+          "If you are unhappy with how we handle your information, you can complain to the Information Commissioner's Office (ico.org.uk, 0303 123 1113). We would appreciate the chance to put things right first."
         ],
         "list": []
       },
       {
         "heading": "Security",
         "paragraphs": [
-          "We take reasonable steps to protect the information we hold. No website, email or internet transmission can be guaranteed to be completely secure.",
-          "Security materials for Selona pilots and deployments are available on request."
+          "We take reasonable technical and organisational steps to protect the information we hold. No website, email or internet transmission can be guaranteed to be completely secure."
         ],
         "list": []
       },
@@ -1317,7 +1382,104 @@
       {
         "heading": "Contact",
         "paragraphs": [
-          "For privacy questions, data requests or deletion requests, email info@selona.ai."
+          "Selona Ltd, 1 Fore Street Avenue, London EC2Y 9DT. Email info@selona.ai."
+        ],
+        "list": []
+      }
+    ]
+  },
+  "terms": {
+    "meta": {
+      "title": "Terms of Use",
+      "description": "The terms that apply when you use the Selona Ltd website."
+    },
+    "eyebrow": "TERMS",
+    "heading": "Terms of Use",
+    "updated": "Last updated: 8 December 2026",
+    "intro": "These terms apply when you use selona.ai. By using the website you accept them. If you do not agree, please do not use the website.",
+    "sections": [
+      {
+        "heading": "Who we are",
+        "paragraphs": [
+          "This website is run by Selona Ltd (“Selona”, “we”, “us”), 1 Fore Street Avenue, London EC2Y 9DT, United Kingdom. You can reach us at info@selona.ai."
+        ],
+        "list": []
+      },
+      {
+        "heading": "Using this website",
+        "paragraphs": [
+          "You may use this website to learn about Selona and to contact us. You must not:"
+        ],
+        "list": [
+          "use it in a way that breaks the law or harms others;",
+          "try to get unauthorised access to the website, its servers or any connected system;",
+          "send spam, malicious code or automated requests through its forms;",
+          "copy or scrape its content in bulk."
+        ]
+      },
+      {
+        "heading": "Information on this website",
+        "paragraphs": [
+          "The content on this website is general information about Selona. It is not financial, accounting, tax or legal advice.",
+          "Examples, figures and company names shown in product views are illustrative. The close calculator gives a simple estimate, not a Selona result; your outcome depends on your close.",
+          "We work to keep the website accurate and available, but we do not promise that it will always be complete, up to date or free of interruptions."
+        ],
+        "list": []
+      },
+      {
+        "heading": "Selona's services",
+        "paragraphs": [
+          "Requesting a walkthrough does not create a contract. Any pilot or use of Selona's product is governed by a separate written agreement between Selona and your organisation, which takes priority over these terms."
+        ],
+        "list": []
+      },
+      {
+        "heading": "Intellectual property",
+        "paragraphs": [
+          "Selona and its licensors own the content, design, logos and software of this website. You may view and share pages for your own business purposes, but you may not reuse them commercially without our written permission."
+        ],
+        "list": []
+      },
+      {
+        "heading": "Links to other websites",
+        "paragraphs": [
+          "Where this website links to other websites, we do not control them and are not responsible for their content or how they handle your information."
+        ],
+        "list": []
+      },
+      {
+        "heading": "Our liability",
+        "paragraphs": [
+          "Nothing in these terms limits liability that cannot be limited by law, including liability for death or personal injury caused by negligence, or for fraud.",
+          "Otherwise, to the extent the law allows, we are not liable for any loss arising from your use of, or reliance on, this website. This website is provided free of charge for business use."
+        ],
+        "list": []
+      },
+      {
+        "heading": "Privacy",
+        "paragraphs": [
+          "Our Privacy Policy at selona.ai/privacy explains how we handle personal information you give us through this website."
+        ],
+        "list": []
+      },
+      {
+        "heading": "Changes to these terms",
+        "paragraphs": [
+          "We may update these terms from time to time. The date at the top shows when they last changed."
+        ],
+        "list": []
+      },
+      {
+        "heading": "Governing law",
+        "paragraphs": [
+          "These terms are governed by the law of England and Wales, and the courts of England and Wales have exclusive jurisdiction over any dispute about them."
+        ],
+        "list": []
+      },
+      {
+        "heading": "Contact",
+        "paragraphs": [
+          "Selona Ltd, 1 Fore Street Avenue, London EC2Y 9DT. Email info@selona.ai."
         ],
         "list": []
       }

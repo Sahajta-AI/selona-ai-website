@@ -85,3 +85,26 @@
   gap: 16px 28px;
   margin-top: 32px;
 }
+
+/* About ends on its links: the main one as a button, the next as a text link */
+.v3-legal-links {
+  margin-top: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+.v3-legal-link {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+@media (hover: hover) {
+  .v3-legal-link:hover {
+    text-decoration-color: currentColor;
+  }
+}

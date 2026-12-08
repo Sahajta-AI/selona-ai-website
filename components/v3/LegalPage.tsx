@@ -2,9 +2,13 @@ import { Eyebrow } from "./parts";
 import type { Content } from "@/lib/content/paths";
 import "./legal.css";
 
-type Legal = Content["privacy"];
+type Legal = Omit<Content["privacy"], "updated"> & {
+  updated?: string;
+  links?: { label: string; href: string }[];
+};
 
-// A legal page (privacy, terms), set in the homepage's type: a reading column on white.
+// A reading page (privacy, terms, about), set in the homepage's type: a
+// reading column on white. About has no date and ends on a row of links.
 export function LegalPage({ t }: { t: Legal }) {
   return (
     <div className="v3">
@@ -12,7 +16,7 @@ export function LegalPage({ t }: { t: Legal }) {
         <div className="v3-legal-col">
           <Eyebrow>{t.eyebrow}</Eyebrow>
           <h1 className="v3-h2 v3-legal-h">{t.heading}</h1>
-          <p className="v3-legal-date">{t.updated}</p>
+          {t.updated ? <p className="v3-legal-date">{t.updated}</p> : null}
           <p className="v3-lead v3-legal-intro">{t.intro}</p>
           {t.sections.map((section, si) => (
             <section key={si} className="v3-legal-part">
@@ -29,6 +33,23 @@ export function LegalPage({ t }: { t: Legal }) {
               ) : null}
             </section>
           ))}
+          {t.links && t.links.length > 0 ? (
+            <p className="v3-legal-links">
+              {t.links.map((l, i) => {
+                const external = /^https?:/.test(l.href);
+                return (
+                  <a
+                    key={i}
+                    href={l.href}
+                    className={i === 0 ? "v3-btn v3-btn--lg" : "v3-legal-link"}
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  >
+                    {l.label}
+                  </a>
+                );
+              })}
+            </p>
+          ) : null}
         </div>
       </article>
     </div>

@@ -13,6 +13,7 @@ export const PAGES: Record<string, { label: string; path: string; groups: string
   security: { label: "Security review", path: "/security", groups: ["security", "shared"] },
   privacy: { label: "Privacy policy", path: "/privacy", groups: ["privacy", "shared"] },
   terms: { label: "Terms of use", path: "/terms", groups: ["terms", "shared"] },
+  about: { label: "About", path: "/about", groups: ["about", "shared"] },
   applyNow: { label: "Apply now", path: "/apply-now", groups: ["applyNow", "shared"] },
   notFound: { label: "Page not found", path: "/this-page-does-not-exist", groups: ["notFound", "shared"] },
 };
@@ -106,7 +107,7 @@ function sameItemSet(a: unknown[], b: unknown[]) {
 // Plain words for the parts of a content key, so nothing technical shows in the editor.
 const WORDS: Record<string, string> = {
   shared: "Every page", home: "Home page", pricing: "Pricing page", contact: "Contact page", security: "Security page",
-  privacy: "Privacy page", terms: "Terms page", applyNow: "Apply page", notFound: "Page not found",
+  privacy: "Privacy page", terms: "Terms page", about: "About page", applyNow: "Apply page", notFound: "Page not found",
   meta: "Page details", title: "Title", titleTemplate: "Title ending (after each page name)", description: "Description for search engines",
   nav: "Top menu", footer: "Bottom of the page", cta: "Button", primary: "Main button", secondary: "Second button",
   eyebrow: "Small heading", heading: "Heading", sub: "Text under the heading", intro: "Introduction", lead: "Introduction",

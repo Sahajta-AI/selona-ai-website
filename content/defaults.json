@@ -36,6 +36,10 @@
         {
           "label": "Questions",
           "href": "/#faq"
+        },
+        {
+          "label": "About",
+          "href": "/about"
         }
       ],
       "cta": {
@@ -85,7 +89,7 @@
           "links": [
             {
               "label": "About",
-              "href": ""
+              "href": "/about"
             },
             {
               "label": "Insights",
@@ -1081,7 +1085,7 @@
       "calendar": {
         "lead": "Prefer to pick a time?",
         "label": "Choose a slot in our calendar",
-        "href": ""
+        "href": "https://cal.com/rahuljainselona"
       },
       "form": {
         "name": "Name",
@@ -1385,6 +1389,65 @@
           "Selona Ltd, 1 Fore Street Avenue, London EC2Y 9DT. Email info@selona.ai."
         ],
         "list": []
+      }
+    ]
+  },
+  "about": {
+    "meta": {
+      "title": "About Selona",
+      "description": "Selona Ltd builds privacy-first AI agents for the month-end and quarter-end close. London."
+    },
+    "eyebrow": "ABOUT",
+    "heading": "About Selona",
+    "intro": "Selona builds privacy-first AI agents for the month-end and quarter-end close. It runs your close on your ERP and Excel, learns your rules, handles the routine matching and brings only genuine breaks to a person.",
+    "sections": [
+      {
+        "heading": "Why we built it",
+        "paragraphs": [
+          "Finance wants AI. It also wants to know where the ledger goes.",
+          "So Selona lets you choose where the AI runs: in the cloud, or on-premises with AI in a Box, inside your own network. Either way, the decision about your ledger stays with you."
+        ],
+        "list": []
+      },
+      {
+        "heading": "What we stand for",
+        "paragraphs": [],
+        "list": [
+          "Data security and privacy. Your ledger stays on the infrastructure you choose, and each client’s context is kept separate.",
+          "Data that is traceable and deterministic. Every figure links back to the ledger entry or file it came from, and the same rules on the same data give the same result.",
+          "A person signs off every break. Selona handles the routine matching. Breaks and journals wait for your team’s approval, and nothing is posted without it."
+        ]
+      },
+      {
+        "heading": "Who we work with",
+        "paragraphs": [
+          "CFOs and controllers at companies with £30m–£1.5bn in revenue, and the accounting firms that close the books for their clients."
+        ],
+        "list": []
+      },
+      {
+        "heading": "How we start",
+        "paragraphs": [
+          "Show us one close. We will map it, build your context and deliver your first result within two weeks, with no migration and no disruption. You keep your ERP and your Excel rules."
+        ],
+        "list": []
+      },
+      {
+        "heading": "Where we are",
+        "paragraphs": [
+          "Selona Ltd, 1 Fore Street Avenue, London EC2Y 9DT. Email info@selona.ai."
+        ],
+        "list": []
+      }
+    ],
+    "links": [
+      {
+        "label": "Follow Selona on LinkedIn",
+        "href": "https://www.linkedin.com/company/selona-ai/"
+      },
+      {
+        "label": "Book a walkthrough",
+        "href": "/#book"
       }
     ]
   },

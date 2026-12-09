@@ -898,7 +898,7 @@
           "tag": "On-prem · Hybrid",
           "name": "AI in a Box",
           "body": "The AI infrastructure runs on-premises, inside your network. A frontier model can stand by as backup, with cloud as failover.",
-          "bestFor": "audit firms and regulated teams",
+          "bestFor": "accounting firms and regulated teams",
           "badge": "Most private",
           "highlighted": true
         },
